@@ -1,0 +1,73 @@
+{
+  "eksperimen": "V2-E-053",
+  "pool": "/workspace/poc/pools/pool_C.txt",
+  "n_citra_pool": 8424,
+  "sumber_bobot_awal": "/root/.roboflow/models/rf-detr-large-2026.pth",
+  "param_backbone_dilatih": 7101696,
+  "epoch_setara": 22.79,
+  "durasi_detik": 4085.8,
+  "argumen": {
+    "pool": "/workspace/poc/pools/pool_C.txt",
+    "keluaran": "/workspace/poc/pretrain/C",
+    "combined": "/root/data/SawitMVC-Combined-1716-RGB",
+    "langkah": "3000",
+    "langkah_kepala": "300",
+    "pemanasan_backbone": "200",
+    "beku_prototipe": "150",
+    "batch": "64",
+    "blok_latih": "4",
+    "lr_backbone": "2e-05",
+    "lr_kepala": "0.0005",
+    "wd": "0.04",
+    "momentum_guru": "0.994",
+    "dim_keluar": "4096",
+    "sisi_global": "512",
+    "sisi_lokal": "224",
+    "n_lokal": "6",
+    "probe_setiap": "500",
+    "probe_latih": "4000",
+    "pekerja": "3",
+    "seed": "42"
+  },
+  "probe_knn": [
+    {
+      "langkah": 0,
+      "akurasi": 0.5397003889083862,
+      "f1_makro": 0.39839360162073467
+    },
+    {
+      "langkah": 500,
+      "akurasi": 0.5445693135261536,
+      "f1_makro": 0.40517091168183444
+    },
+    {
+      "langkah": 1000,
+      "akurasi": 0.5655430555343628,
+      "f1_makro": 0.45144773652787634
+    },
+    {
+      "langkah": 1500,
+      "akurasi": 0.5730336904525757,
+      "f1_makro": 0.46816678873243545
+    },
+    {
+      "langkah": 2000,
+      "akurasi": 0.5827715396881104,
+      "f1_makro": 0.4798589504117156
+    },
+    {
+      "langkah": 2500,
+      "akurasi": 0.582022488117218,
+      "f1_makro": 0.4820716899315203
+    },
+    {
+      "langkah": 3000,
+      "akurasi": 0.5827715396881104,
+      "f1_makro": 0.4829096986108705
+    }
+  ],
+  "n_probe": {
+    "latih": 4000,
+    "uji_valid": 2670
+  }
+}

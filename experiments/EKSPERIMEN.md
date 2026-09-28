@@ -3527,3 +3527,151 @@ pencacahan.
 
 **Verdict:** CONFIRMED. Deduplikasi menghasilkan cacah bulat per pohon yang setara
 dengan koefisien untuk cacah per kelas dan lebih tepat untuk jumlah tandan total.
+
+---
+
+## V2-E-053: PoC pretraining lanjutan backbone RF-DETR-L: foto statis menaikkan F1 makro 1,3%, video 45 pohon tidak menambah
+
+**Tanggal:** 27 September 2026 · **Skrip:**
+[`scripts/poc_pool_pretraining.py`](../scripts/poc_pool_pretraining.py),
+[`scripts/poc_pretrain_dino.py`](../scripts/poc_pretrain_dino.py),
+[`scripts/poc_suntik_backbone.py`](../scripts/poc_suntik_backbone.py),
+[`scripts/poc_finetune_rfdetr.py`](../scripts/poc_finetune_rfdetr.py),
+[`scripts/poc_antrean.sh`](../scripts/poc_antrean.sh),
+[`scripts/poc_ringkas.py`](../scripts/poc_ringkas.py)
+
+### Rancangan Eksperimen
+
+Pertanyaan: apakah pretraining lanjutan swaawasan backbone RF-DETR-L dengan frame
+video tanpa label menaikkan F1 makro dan F1 per kelas deteksi kematangan? Hasil PoC
+menjadi dasar keputusan pengambilan video 500–1.000 pohon dan permintaan TPU.
+
+| Arm | Pretraining backbone | Fine-tuning |
+|---|---|---|
+| A | tidak ada (checkpoint COCO `rf-detr-large-2026.pth`) | resep V2-E-035 |
+| B | RGB statis Combined-1716 train + valid (5.992 citra) | resep V2-E-035 |
+| C | pool B + seluruh frame video GMK 2 fps (2.432 frame; total 8.424) | resep V2-E-035 |
+
+1. **Pool.** Partisi uji Combined-1716 tidak masuk pool (0 dari 199 kelompok pohon uji).
+   Frame video berasal dari kebun GMK, Februari 2026; jarak Hamming pHash minimum
+   frame video ke citra uji adalah 8, dan pasangan terdekat diperiksa visual sebagai
+   pohon berbeda. Semua citra pool diubah menjadi persegi 1.280 piksel, sama dengan
+   geometri masukan RF-DETR.
+2. **Pretraining.** DINO guru-murid pada rerata token patch lapisan terakhir backbone
+   DINOv2-S/16 berjendela yang diambil dari checkpoint COCO RF-DETR-L. Blok 9–12 dan
+   layernorm akhir dilatih (7.101.696 parameter); blok lain dibekukan. Kepala DINO
+   (4.096 prototipe) dilatih sendiri 300 langkah pertama. Multi-crop 2 × 512 px dan
+   6 × 224 px; augmentasi warna ringan tanpa grayscale, solarisasi, atau hue.
+   Anggaran B dan C sama: 3.000 langkah, batch 64, lr backbone 2×10⁻⁵, lr kepala
+   5×10⁻⁴, momentum guru 0,994 → 1. Checkpoint akhir (guru) dipakai tanpa seleksi.
+3. **Injeksi.** Backbone guru menggantikan `backbone.0.encoder.*` pada checkpoint COCO;
+   blok beku diverifikasi identik bit demi bit.
+4. **Fine-tuning.** Resep identik dengan V2-E-035: 1.280 px, batch 4 × akumulasi 4,
+   lr 10⁻⁴, cosine, 60 epoch, penghentian dini patience 15. Seed 42, 101, 202.
+   A seed 42 memakai ulang checkpoint V2-E-035 dari bucket; evaluasi ulang pada
+   dataset yang dibangun ulang menghasilkan mAP50 uji 0,5959 (tercatat 0,5960).
+5. **Evaluasi.** `checkpoint_best_ema.pth` setiap run dievaluasi dengan
+   `eval_new763_pycoco.py` pada valid dan uji (1.052 citra, 3.513 kotak).
+6. **Diagnostik.** Probe k-NN kematangan (k = 20) pada citra terpotong kotak acuan:
+   4.000 kotak train sebagai basis, 2.670 kotak valid sebagai kueri. Tidak dipakai untuk
+   seleksi.
+
+### Aturan keputusan (ditetapkan sebelum hasil B dan C tersedia)
+
+Metrik utama: F1 makro 4 kelas pada IoU 0,5 di partisi uji, dengan ambang skor
+keyakinan dipilih per run pada partisi valid. Selisih dihitung dari rerata tiga seed
+per arm; selang kepercayaan 95% dari *bootstrap* 2.000 resampel pohon uji.
+
+- **Terkonfirmasi:** rerata Δ F1 makro > 0 dan selang kepercayaan 95% tidak mencakup
+  nilai nol.
+- **Indikatif:** rerata Δ F1 makro > 0, Δ positif pada minimal 2 dari 3 seed, dan
+  rerata Δ F1 positif pada minimal 3 dari 4 kelas.
+- **Tidak ada kenaikan:** selain dua kondisi di atas.
+
+Perbandingan utama C − B (nilai tambah video). B − A dan C − A menjadi pembanding
+pendamping. mAP50 dilaporkan sebagai metrik pendamping.
+
+| Hasil | Keputusan |
+|---|---|
+| C − B terkonfirmasi atau indikatif | Lanjut: ajukan video 500–1.000 pohon dan TPU |
+| B − A naik, C − B tidak | Pretraining domain membantu, video belum terbukti; perbanyak citra statis |
+| Tidak ada kenaikan | Laporkan sebagai hasil negatif; alihkan ke pelabelan semu |
+
+### Temuan Empiris Terukur
+
+1. **Pretraining berjalan tanpa keruntuhan representasi.** Loss DINO turun dari 8,35 ke
+   ±2,4 dan entropi guru dari 8,2 ke 1,6. Probe k-NN kematangan naik dari F1 makro
+   0,3984 (backbone COCO) ke 0,4768 (B, akurasi 0,5798) dan 0,4829 (C); kenaikan
+   mendatar setelah langkah 1.500. Durasi 3.802 detik (B, 32,0 epoch setara) dan 4.086
+   detik (C, 22,8 epoch setara).
+2. **Injeksi terverifikasi.** 74 kunci berubah (blok 9–12 dan layernorm akhir), 148 kunci
+   identik bit demi bit dengan checkpoint COCO. `pretrain_weights` di checkpoint run B/C
+   menunjuk bobot hasil injeksi, dan bobot akhir run B/C lebih dekat ke bobot SSL-nya
+   daripada ke bobot COCO. Pretraining menggeser bobot blok 9–12 sebesar 2,0% (norma L2
+   relatif), fine-tuning sebesar 4,0–4,9%.
+3. **Hasil uji (1.052 citra, 199 pohon, 3.513 kotak), rerata ± SD tiga seed:**
+
+| Arm | F1 makro | F1 B1 | F1 B2 | F1 B3 | F1 B4 | mAP50 |
+|---|---|---:|---:|---:|---:|---|
+| A | 0,5901 ± 0,0036 | **0,7159** | 0,5429 | **0,6652** | 0,4362 | 0,5929 ± 0,0027 |
+| B | **0,5980 ± 0,0017** | 0,7144 | 0,5587 | 0,6588 | **0,4601** | **0,5992 ± 0,0058** |
+| C | 0,5972 ± 0,0022 | 0,7119 | **0,5633** | 0,6602 | 0,4534 | 0,5942 ± 0,0048 |
+
+   F1 makro per seed (42 / 101 / 202): A 0,5904 / 0,5935 / 0,5864; B 0,5996 / 0,5982 /
+   0,5963; C 0,5949 / 0,5993 / 0,5974.
+
+4. **Selisih (bootstrap 2.000 resampel pohon uji, rerata seed):**
+
+| Perbandingan | Δ F1 makro | Selang kepercayaan 95% | Δ per seed | Kelas signifikan | Putusan |
+|---|---:|---|---|---|---|
+| B − A | +0,0079 (+1,3%) | [+0,0014; +0,0146] | +0,0092 / +0,0047 / +0,0099 | B2 +0,0158 [+0,0011; +0,0307]; B4 +0,0239 [+0,0048; +0,0423] | **terkonfirmasi** |
+| C − A | +0,0071 (+1,2%) | [+0,0009; +0,0131] | +0,0045 / +0,0058 / +0,0110 | B2 +0,0204 [+0,0066; +0,0343]; B4 +0,0171 [+0,0005; +0,0341] | **terkonfirmasi** |
+| C − B | −0,0008 (−0,1%) | [−0,0069; +0,0052] | −0,0047 / +0,0011 / +0,0011 | tidak ada | tidak ada kenaikan |
+
+   B1 dan B3 tidak berubah secara signifikan pada ketiga perbandingan.
+
+### Keputusan Metodologis
+
+Sesuai tabel keputusan: pretraining domain membantu, video 45 pohon belum terbukti.
+Kenaikan pretraining kecil (±0,8 poin F1 makro) dan terpusat pada kelas B2 dan B4.
+Pengajuan video 500–1.000 pohon dan TPU belum didukung oleh PoC ini. Langkah berikut
+yang disarankan adalah uji skala bertahap: video ±150 pohon baru dari kebun
+DAMIMAS/LONSUM, lalu ulangi arm C; bila C − B tetap ±0, alihkan anggaran ke pelabelan.
+
+### Batasan Validitas & Audit
+
+1. **Titik henti tidak seragam.** Seed 42 berhenti dengan penghentian dini patience 15
+   (A epoch 24, B epoch 20, C epoch 22). Untuk mempercepat hasil, seed 101 dihentikan
+   setelah epoch 12 dan seed 202 setelah epoch 11. Pada seed 42, checkpoint terbaik EMA
+   berada di epoch ≤12, dan jadwal cosine 60 epoch membuat epoch awal identik dengan run
+   penuh. Checkpoint A202 dan B202 masih berpindah di epoch 8–11, sehingga hasil seed
+   202 sensitif terhadap titik henti; evaluasi sementara seed 202 (sebelum epoch 11)
+   memberi B − A +0,0036 dan tidak signifikan.
+2. **Selang kepercayaan** dihitung dari resampel pohon uji pada prediksi rerata seed;
+   variasi antar-seed hanya tercermin lewat tiga seed.
+3. **Pool B/C memuat citra valid** (tanpa label). Pemilihan checkpoint dan ambang
+   memakai valid, sehingga B/C sedikit terpapar pada citra valid dibanding A.
+4. **Insiden operasional tanpa pengaruh ke resep:** pretraining C percobaan pertama OOM
+   (dijalankan ulang, B dan C sama-sama 3.000 langkah); A101 percobaan pertama gagal
+   menyimpan checkpoint (`fsspec` lama) dan diulang dari awal; C42 berhenti di epoch 12
+   karena disk kontainer penuh oleh salinan `last.ckpt` Lightning di `/tmp`, lalu
+   dilanjutkan dari `last.ckpt` epoch 10 dengan status optimizer, EMA, dan penghentian
+   dini pulih (`metrics.csv` C42 hanya memuat epoch 11 ke atas; epoch 0–10 ada di log
+   bagian 1 di bucket). `shutil.copy2` di `rfdetr` diganti `copyfile` karena volume
+   jaringan menolak `utime`.
+5. **Perangkat:** pretraining dan fine-tuning di RTX A6000 (RunPod), kuota CPU ±7,6 core;
+   A seed 42 memakai ulang checkpoint V2-E-035 dari mesin lain.
+
+**Artefak:**
+
+- [`results/poc_pretrain_2026-09-28/ringkasan_3seed.json`](../results/poc_pretrain_2026-09-28/ringkasan_3seed.json)
+  (metrik per run, per arm, perbandingan, *bootstrap*)
+- [`results/poc_pretrain_2026-09-28/`](../results/poc_pretrain_2026-09-28/): JSON `pycocotools`
+  per run, *dump* prediksi valid/uji `.npz`, `metrics.csv`, ringkasan pretraining dan
+  injeksi, manifes pool
+- Bucket `ULM-DS-Lab/project-expertise-backup/poc_V2-E-053/`: bobot hasil injeksi,
+  backbone guru/murid, `checkpoint_best_ema.pth` sembilan run, log lengkap
+
+**Verdict:** CONFIRMED (kecil). Pretraining lanjutan dengan foto statis menaikkan F1
+makro deteksi 4 kelas sebesar +0,0079 [+0,0014; +0,0146] pada tiga seed; frame video
+45 pohon tidak menambah kenaikan.

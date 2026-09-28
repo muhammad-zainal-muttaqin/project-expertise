@@ -1,0 +1,26 @@
+{
+  "eksperimen": "V2-E-053",
+  "sisi_persegi": 1280,
+  "pool_B": {
+    "rgb_train": 5184,
+    "rgb_valid": 808,
+    "total": 5992
+  },
+  "pool_C": {
+    "rgb": 5992,
+    "video": 2432,
+    "total": 8424
+  },
+  "video_per_partisi": {
+    "train": 1648,
+    "val": 401,
+    "test": 383
+  },
+  "audit_kebocoran": {
+    "kelompok_pohon_uji": 199,
+    "citra_pool_dari_pohon_uji": 0,
+    "citra_uji_diperiksa": 1052,
+    "jarak_hamming_phash_min_video_ke_uji": 8,
+    "frame_video_jarak_le_8": 1
+  }
+}

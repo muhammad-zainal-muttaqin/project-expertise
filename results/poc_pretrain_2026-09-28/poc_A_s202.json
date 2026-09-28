@@ -1,0 +1,32 @@
+{
+  "run_name": "poc_A_s202",
+  "kind": "rfdetr",
+  "weights": "/workspace/poc/runs/poc_A_s202/checkpoint_best_ema.pth",
+  "dataset": "/root/data/SawitMVC-Combined-1716-RGB",
+  "imgsz": 1280,
+  "evaluator": "pycocotools.COCOeval",
+  "splits": {
+    "val": {
+      "mAP50": 0.594752,
+      "mAP50_95": 0.249864,
+      "per_kelas_AP50": {
+        "B1": 0.756526,
+        "B2": 0.538058,
+        "B3": 0.631682,
+        "B4": 0.452741
+      },
+      "predictions": "/workspace/poc/hasil/prediksi/poc_A_s202__val.npz"
+    },
+    "test": {
+      "mAP50": 0.592138,
+      "mAP50_95": 0.250885,
+      "per_kelas_AP50": {
+        "B1": 0.768018,
+        "B2": 0.525331,
+        "B3": 0.665711,
+        "B4": 0.409493
+      },
+      "predictions": "/workspace/poc/hasil/prediksi/poc_A_s202__test.npz"
+    }
+  }
+}

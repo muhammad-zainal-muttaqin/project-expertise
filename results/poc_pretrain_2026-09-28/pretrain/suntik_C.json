@@ -1,0 +1,21 @@
+{
+  "dasar": "/root/.roboflow/models/rf-detr-large-2026.pth",
+  "backbone": "/workspace/poc/pretrain/C/backbone_guru.pth",
+  "keluaran": "/workspace/poc/weights/pretrain_C.pth",
+  "kunci_backbone": 223,
+  "kunci_berubah": 74,
+  "kunci_identik": 148,
+  "kunci_dipertahankan_dari_dasar": [
+    "encoder.embeddings.position_embeddings"
+  ],
+  "blok_berubah": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "non_blok_berubah": [
+    "encoder.layernorm.weight",
+    "encoder.layernorm.bias"
+  ]
+}
