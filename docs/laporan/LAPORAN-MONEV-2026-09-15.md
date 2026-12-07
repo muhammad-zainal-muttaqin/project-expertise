@@ -9,7 +9,7 @@
 | Tanggal | 15 September 2026 |
 | Cakupan | Artefak repositori `project-expertise` sampai 10 September 2026: `V2-E-001`–`V2-E-048`, `PT-E-000`–`PT-E-036`, `AF-E-001`–`AF-E-016` |
 
-Semua angka berasal dari artefak tanpa pelatihan atau inferensi ulang; aritmetika gambar diverifikasi oleh skrip di [`assets/monev-2026-09-15/`](assets/monev-2026-09-15/).
+Semua angka berasal dari artefak tanpa pelatihan atau inferensi ulang; aritmetika gambar diverifikasi oleh skrip di [`assets/monev-2026-09-15/`](../assets/monev-2026-09-15/).
 
 ---
 
@@ -29,7 +29,7 @@ Semua angka berasal dari artefak tanpa pelatihan atau inferensi ulang; aritmetik
 
 ## 1. Apa yang Diukur?
 
-![Rangkaian sistem](assets/monev-2026-09-15/00_rangkaian_sistem.png)
+![Rangkaian sistem](../assets/monev-2026-09-15/00_rangkaian_sistem.png)
 
 Kedalaman diuji di tiga titik: kanal keempat detektor, fitur *re-ranker* dan pengklasifikasi, serta *prior* posisi pada penautan.
 
@@ -69,17 +69,17 @@ Tiga hal memengaruhi pembacaan hasil:
 
 | Komponen | Status | Bukti |
 |---|---|---|
-| Data RGB dan kedalaman Orbbec + kalibrasi | Sudah | Validitas piksel kedalaman di dalam kotak tandan 95,1% ([DIAGNOSIS-DEPTH.md](DIAGNOSIS-DEPTH.md)) |
-| Reproyeksi kedalaman ke citra RGB | Sudah | Pergeseran median 29 piksel dikoreksi ([NEW763_RGBD4_RESULTS.md](NEW763_RGBD4_RESULTS.md)) |
+| Data RGB dan kedalaman Orbbec + kalibrasi | Sudah | Validitas piksel kedalaman di dalam kotak tandan 95,1% ([DIAGNOSIS-DEPTH.md](../analisis/DIAGNOSIS-DEPTH.md)) |
+| Reproyeksi kedalaman ke citra RGB | Sudah | Pergeseran median 29 piksel dikoreksi ([NEW763_RGBD4_RESULTS.md](../analisis/NEW763_RGBD4_RESULTS.md)) |
 | Tiga detektor | Sudah | RF-DETR-L > RT-DETR-L > YOLO26l, signifikan (`V2-E-038`) |
 | Detektor RGB+D dan fusi prediksi | Sudah | Manfaat belum konsisten (§6) |
-| WBF + *re-ranker* | Sudah | +0,0108 mAP50 signifikan (953); −0,0139 tidak signifikan (763) ([CI_SUMMARY.md](../results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md)) |
+| WBF + *re-ranker* | Sudah | +0,0108 mAP50 signifikan (953); −0,0139 tidak signifikan (763) ([CI_SUMMARY.md](../../results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md)) |
 | Penautan lintas sisi | Sudah | *Prior* arah putar: F1 0,398 → 0,649 (`PT-E-008`) |
 | Kelas per tandan | Sudah, belum memadai | Akurasi tertaut 74,42–81,62% |
 | Pencacahan per kelas | Sudah, bias besar | Rerata mutlak bias 18,78–19,62% |
-| Evaluasi uji + selang kepercayaan | Sudah | Bootstrap 2.000 ulangan ([recap.md §5](../metrics/recap.md)) |
-| Pemeriksaan kualitas foto | Belum | [HANDOFF.md](../HANDOFF.md) |
-| Laporan keyakinan hasil | Belum final | [HANDOFF.md](../HANDOFF.md) |
+| Evaluasi uji + selang kepercayaan | Sudah | Bootstrap 2.000 ulangan ([recap.md §5](../../metrics/recap.md)) |
+| Pemeriksaan kualitas foto | Belum | [HANDOFF.md](../arsitektur/HANDOFF.md) |
+| Laporan keyakinan hasil | Belum final | [HANDOFF.md](../arsitektur/HANDOFF.md) |
 | Uji pada pohon baru | Belum | Partisi uji sudah dibaca berulang (§10) |
 | Reproduksi penuh profil terbaik | Sebagian | Solver GSP MILP tidak ditemukan; `V2-E-046` tidak tereproduksi |
 | Aplikasi mobile dan latensi perangkat | Di luar repositori | — |
@@ -98,8 +98,8 @@ Tiga hal memengaruhi pembacaan hasil:
 
 | AP50 per kelas | B1 | B2 | B3 | B4 | mAP50 |
 |---|---:|---:|---:|---:|---:|
-| YOLO26l, uji 953 ([boot_sel6_vs_sel5.json](../results/boot_sel6_vs_sel5.json)) | 0,7708 | 0,4479 | 0,6051 | 0,3506 | 0,5436 |
-| YOLO26s, uji 763 ([detector_matrix.json](../results/audit_forensik_2026-09-06/detector_matrix.json)) | 0,7268 | 0,6057 | 0,6480 | 0,2476 | 0,5570 |
+| YOLO26l, uji 953 ([boot_sel6_vs_sel5.json](../../results/boot_sel6_vs_sel5.json)) | 0,7708 | 0,4479 | 0,6051 | 0,3506 | 0,5436 |
+| YOLO26s, uji 763 ([detector_matrix.json](../../results/audit_forensik_2026-09-06/detector_matrix.json)) | 0,7268 | 0,6057 | 0,6480 | 0,2476 | 0,5570 |
 
 Lokalisasi berada di atas 0,84, sedangkan mAP50 empat kelas 0,60–0,67. Penurunan terbesar ada pada penentuan kelas; B2 dan B4 paling lemah.
 
@@ -121,9 +121,9 @@ Profil *test-locked* 28 Agustus 2026 memakai tiga detektor `combined1716` → WB
 | Rerata mutlak bias per kelas | 18,78% | 19,62% |
 | Tandan acuan per pohon | 9,94 | 5,08 |
 
-Selang kepercayaan 95% dihitung dengan bootstrap 2.000 ulangan ([953](../results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json), [Depth](../results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json), [recap.md §5](../metrics/recap.md)).
+Selang kepercayaan 95% dihitung dengan bootstrap 2.000 ulangan ([953](../../results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json), [Depth](../../results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json), [recap.md §5](../../metrics/recap.md)).
 
-![Ketepatan pencacahan](assets/monev-2026-09-15/01_ketepatan_pencacahan.png)
+![Ketepatan pencacahan](../assets/monev-2026-09-15/01_ketepatan_pencacahan.png)
 
 *Gambar 1. Ketepatan pencacahan per pohon.*
 
@@ -156,7 +156,7 @@ Tidak ada profil yang unggul di semua metrik: profil acuan unggul pada F1 dan ga
 
 ### 5.1 Alur tandan
 
-![Alur kehilangan tandan](assets/monev-2026-09-15/03_alur_kehilangan_tandan.png)
+![Alur kehilangan tandan](../assets/monev-2026-09-15/03_alur_kehilangan_tandan.png)
 
 *Gambar 2. Jumlah tandan per tahap terhadap tandan acuan.*
 
@@ -165,7 +165,7 @@ Tidak ada profil yang unggul di semua metrik: profil acuan unggul pada F1 dan ga
 
 ### 5.2 Pola salah kelas
 
-![Matriks konfusi per tandan](assets/monev-2026-09-15/04_matriks_konfusi.png)
+![Matriks konfusi per tandan](../assets/monev-2026-09-15/04_matriks_konfusi.png)
 
 *Gambar 3. Matriks konfusi per tandan acuan.*
 
@@ -177,7 +177,7 @@ Tidak ada profil yang unggul di semua metrik: profil acuan unggul pada F1 dan ga
 
 ### 5.3 Jumlah total menutupi salah komposisi
 
-![Bias jumlah per kelas](assets/monev-2026-09-15/02_bias_kelas_rgb.png)
+![Bias jumlah per kelas](../assets/monev-2026-09-15/02_bias_kelas_rgb.png)
 
 *Gambar 4. Bias jumlah per kelas, RGB 953.*
 
@@ -191,13 +191,13 @@ Tidak ada profil yang unggul di semua metrik: profil acuan unggul pada F1 dan ga
 
 Acuan per kelas 763 dari matriks konfusi berjumlah 558, satu kurang dari 559 pada metrik fisik; selisih ini belum dijelaskan.
 
-Jumlah tepat belum berarti tandan yang dihitung benar: 24 dari 37 pohon tepat (953) dan 17 dari 49 (763) memuat tandan terlewat dan prediksi berlebih yang saling meniadakan. Galat ≥ 2 terjadi pada 49 dari 135 pohon (953) dan 16 dari 110 pohon (763). Pada 763, pohon kurang terhitung (46) jauh lebih banyak daripada pohon berlebih (15) ([`count_error_cancellation.json`](../results/audit_2026-09-06/count_error_cancellation.json)).
+Jumlah tepat belum berarti tandan yang dihitung benar: 24 dari 37 pohon tepat (953) dan 17 dari 49 (763) memuat tandan terlewat dan prediksi berlebih yang saling meniadakan. Galat ≥ 2 terjadi pada 49 dari 135 pohon (953) dan 16 dari 110 pohon (763). Pada 763, pohon kurang terhitung (46) jauh lebih banyak daripada pohon berlebih (15) ([`count_error_cancellation.json`](../../results/audit_2026-09-06/count_error_cancellation.json)).
 
 ---
 
 ## 6. Apakah Sensor Kedalaman Bermanfaat?
 
-![Efek informasi kedalaman](assets/monev-2026-09-15/05_bukti_depth.png)
+![Efek informasi kedalaman](../assets/monev-2026-09-15/05_bukti_depth.png)
 
 *Gambar 5. Selisih berpasangan terhadap kontrol. Titik terisi menandakan selang kepercayaan 95% tidak mencakup nol.*
 
@@ -236,22 +236,22 @@ Uji 352 hanya memuat 410 kotak, sehingga lebar selang mAP50 sekitar 0,12. Efek 0
 
 ## 7. Apa yang Sudah Dicoba?
 
-Repositori mencatat 48 simpul `V2-E`, 36 simpul `PT-E`, 16 simpul `AF-E`, dan 2.893 baris evaluasi gelombang validasi ([`07_buku_besar_eksperimen.md`](../metrics/07_buku_besar_eksperimen.md)).
+Repositori mencatat 48 simpul `V2-E`, 36 simpul `PT-E`, 16 simpul `AF-E`, dan 2.893 baris evaluasi gelombang validasi ([`07_buku_besar_eksperimen.md`](../../metrics/07_buku_besar_eksperimen.md)).
 
 | Pendekatan | Varian | Hasil | Simpul |
 |---|---|---|---|
 | Detektor | YOLO26l/s/m, RT-DETR-L, RF-DETR-L; 960–1.280 px | RF-DETR-L terbaik signifikan; data 9,8 kali lebih banyak tidak menaikkan AP50 (0,7374 terhadap 0,7330) | `V2-E-001`, `017`, `034`–`038` |
 | Fusi kedalaman | Invers, Sobel `edge`, *mid-fusion*, monokular, lima kanal, RGBD4, *late fusion* | Tidak signifikan pada data uji (§6) | `V2-E-005`–`011`, `024`, `027`–`032` |
-| Pascaproses deteksi | WBF, *re-ranker* 30–37 fitur, sapuan ambang dan resolusi | +0,0108 mAP50 signifikan (953); −0,0139 tidak signifikan (763) | `V2-E-019`, `039`; [MAP_BOOST.md](../results/remote_eval_2026-08-28/MAP_BOOST.md) |
+| Pascaproses deteksi | WBF, *re-ranker* 30–37 fitur, sapuan ambang dan resolusi | +0,0108 mAP50 signifikan (953); −0,0139 tidak signifikan (763) | `V2-E-019`, `039`; [MAP_BOOST.md](../../results/remote_eval_2026-08-28/MAP_BOOST.md) |
 | Pengklasifikasi | ConvNeXt, Swin, EfficientNetV2, ResNet-18, DINOv2; CE, CORAL, CORN; multi-tampak; spesialis batas; MoE; *stacking*; ansambel | Akurasi per tandan 0,734–0,744; CORAL 0,3305 dan CORN 0,6983 | `PT-E-012`, `014`, `015`, `018`, `023`, `029`–`036`; `V2-E-015`, `044`, `046` |
-| Praproses warna | Hue, *sharpening*, CLAHE, *gray-world*, *white balance*, gamma, TTA | Tidak ada perbaikan menyeluruh | [HANDOFF.md](../HANDOFF.md) |
-| Resolusi *crop* | 32–320 px | Jenuh pada 96 px | `V2-E-048` ([ABLASI-ANGGARAN-PIKSEL.md](ABLASI-ANGGARAN-PIKSEL.md)) |
+| Praproses warna | Hue, *sharpening*, CLAHE, *gray-world*, *white balance*, gamma, TTA | Tidak ada perbaikan menyeluruh | [HANDOFF.md](../arsitektur/HANDOFF.md) |
+| Resolusi *crop* | 32–320 px | Jenuh pada 96 px | `V2-E-048` ([ABLASI-ANGGARAN-PIKSEL.md](../analisis/ABLASI-ANGGARAN-PIKSEL.md)) |
 | Penautan lintas sisi | Geometri, re-ID, GNN, *prior* arah putar, ExtraTrees, Hungarian, GSP MILP, *greedy*, 3D | *Prior* arah putar: F1 0,398 → 0,649; latih di ruang deteksi: 0,1492 → 0,3788; 3D gugur | `PT-E-002`, `008`, `013`, `016`, `017`, `020`, `022`; `V2-E-043` |
 | Pencacahan | Ridge, CatBoost, meta-ansambel, rekonsiliasi | Makro-MAE per kelas tidak turun di bawah sekitar 1,00 | `PT-E-004`, `026`, `028`; `V2-E-045` |
 | Data dan domain | Latih gabungan 953 + 352, Combined-1716, lintas kampanye | Model 763 pada uji 953: mAP50 0,1776 | `V2-E-021`, `035`, `040`–`042` |
 | Struktur pohon | Peringkat vertikal tandan (Spearman −0,616) | +0,0058 makro-F1 | `AF-E-003`, `009` |
 | Gelombang validasi | Pipeline V2, lintas lapis, *head* komposisi, *attention* | Tidak ada kandidat unggul di semua metrik | `V2-E-046`–`048` |
-| Verifikasi lokal beku | Pemeriksaan ulang kandidat pada potongan 384 px | mAP50 0,4470 terhadap 0,4647 (12 citra) | [val_12images.json](../results/verifikasi_lokal_beku_2026-09-08/val_12images.json) |
+| Verifikasi lokal beku | Pemeriksaan ulang kandidat pada potongan 384 px | mAP50 0,4470 terhadap 0,4647 (12 citra) | [val_12images.json](../../results/verifikasi_lokal_beku_2026-09-08/val_12images.json) |
 
 Perubahan besar hanya muncul saat struktur masalah berubah: *prior* arah putar (+0,25 F1), fusi detektor untuk lokalisasi, dan taksonomi dua kelas (+0,2321 mAP50). Penggantian *backbone*, fungsi rugi, praproses warna, dan ansambel hanya menggeser hasil dalam rentang variasi seleksi, sekitar 2 poin persentase.
 
@@ -259,16 +259,16 @@ Perubahan besar hanya muncul saat struktur masalah berubah: *prior* arah putar (
 
 ## 8. Apakah Batas Kemampuan Sudah Tercapai?
 
-![mAP50 model dan diagnostik](assets/monev-2026-09-15/06_capaian_dan_diagnostik.png)
+![mAP50 model dan diagnostik](../assets/monev-2026-09-15/06_capaian_dan_diagnostik.png)
 
 *Gambar 6. mAP50 pada uji 953. Batang berarsir membaca anotasi dan bukan hasil model.*
 
 | Klaim | Bukti | Status |
 |---|---|---|
-| mAP50 empat kelas maksimal 0,6569 | Satu pengklasifikasi ConvNeXt (akurasi per tampak 0,6612) pada kotak acuan ([exp_ceiling.log](../logs_ringkas/audit_forensik_2026-09-06/exp_ceiling.log)) | Belum terbukti |
+| mAP50 empat kelas maksimal 0,6569 | Satu pengklasifikasi ConvNeXt (akurasi per tampak 0,6612) pada kotak acuan ([exp_ceiling.log](../../logs_ringkas/audit_forensik_2026-09-06/exp_ceiling.log)) | Belum terbukti |
 | Target 0,85 butuh akurasi 0,90 | Simulasi dengan skor buatan | Hanya berlaku pada simulasi |
 | Resolusi *crop* lebih tinggi membantu | Akurasi jenuh pada 96 px | Tidak didukung (*probe* linear) |
-| Prediksi benar sudah tersedia | Penyaringan berbantuan anotasi 0,9752; penggantian kelas 0,7944 ([BUKTI-BATAS-KOREKSI-MAP50.md](BUKTI-BATAS-KOREKSI-MAP50.md)) | Didukung; pemilih otomatis belum ada |
+| Prediksi benar sudah tersedia | Penyaringan berbantuan anotasi 0,9752; penggantian kelas 0,7944 ([BUKTI-BATAS-KOREKSI-MAP50.md](../analisis/BUKTI-BATAS-KOREKSI-MAP50.md)) | Didukung; pemilih otomatis belum ada |
 | Verifikasi lokal beku membantu | 12 citra validasi: 0,4470 terhadap 0,4647 | Tidak lebih baik |
 | Ansambel dapat mencapai 0,80 per tandan | Pita 0,734–0,744; *oracle* 0,8739; korelasi keyakinan +0,1185 | Informasi ada, tetapi tidak terbaca dari skor keyakinan |
 
@@ -288,11 +288,11 @@ Target proposal hibah tidak ada di repositori; tabel memakai target internal.
 
 | Target | Sumber | Capaian | Status |
 |---|---|---|---|
-| mAP50 empat kelas ≥ 0,75 dan ≥ 0,85 | [BUKTI-BATAS-KOREKSI-MAP50.md](BUKTI-BATAS-KOREKSI-MAP50.md), [report-source.md](research_2026-09-06/report-source.md) | 0,6012 (953); 0,6711 (763) | Belum |
-| Akurasi kelas sekitar 75% | [HANDOFF.md](../HANDOFF.md) | 74,42% [71,12%; 77,35%] (953); 81,62% (763); hanya tandan tertaut | 953 belum pasti; 763 tercapai |
-| Lokalisasi sekitar 90% | [HANDOFF.md](../HANDOFF.md) | AP50 0,8419 (953); 0,8783 (763) | Belum |
-| Akurasi per tandan 0,80 | [pipeline-pertandan/STATUS.md](../pipeline-pertandan/STATUS.md) | 0,7439 | Belum |
-| Konsistensi pencacahan > 95% | [report-source.md](research_2026-09-06/report-source.md) | Total ±1: 63,70% (953), 85,45% (763); B1 ±1: 97,0% | Hanya B1 |
+| mAP50 empat kelas ≥ 0,75 dan ≥ 0,85 | [BUKTI-BATAS-KOREKSI-MAP50.md](../analisis/BUKTI-BATAS-KOREKSI-MAP50.md), [report-source.md](../analisis/research_2026-09-06/report-source.md) | 0,6012 (953); 0,6711 (763) | Belum |
+| Akurasi kelas sekitar 75% | [HANDOFF.md](../arsitektur/HANDOFF.md) | 74,42% [71,12%; 77,35%] (953); 81,62% (763); hanya tandan tertaut | 953 belum pasti; 763 tercapai |
+| Lokalisasi sekitar 90% | [HANDOFF.md](../arsitektur/HANDOFF.md) | AP50 0,8419 (953); 0,8783 (763) | Belum |
+| Akurasi per tandan 0,80 | [pipeline-pertandan/STATUS.md](../../pipeline-pertandan/STATUS.md) | 0,7439 | Belum |
+| Konsistensi pencacahan > 95% | [report-source.md](../analisis/research_2026-09-06/report-source.md) | Total ±1: 63,70% (953), 85,45% (763); B1 ±1: 97,0% | Hanya B1 |
 
 Selang kepercayaan akurasi 953 mencakup 75%, sehingga target itu belum dapat dinyatakan tercapai maupun gagal. "Standar industri" belum memiliki angka acuan; kriteria penerimaan perlu disepakati dengan pengguna kebun.
 
@@ -301,19 +301,19 @@ Selang kepercayaan akurasi 953 mencakup 75%, sehingga target itu belum dapat din
 ## 10. Batasan Validitas
 
 1. **Partisi uji dibaca berulang.** Angka uji adalah *benchmark* pengembangan, bukan kinerja pada pohon baru.
-2. **Potensi kebocoran Depth.** Sebanyak 39 pohon uji Depth masuk partisi latih `combined1716` dan 5 pohon masuk validasi. Profil Depth terbaik memakai detektor `combined1716`; paparannya belum dapat dipastikan ([report-source.md §4](research_2026-09-06/report-source.md)).
+2. **Potensi kebocoran Depth.** Sebanyak 39 pohon uji Depth masuk partisi latih `combined1716` dan 5 pohon masuk validasi. Profil Depth terbaik memakai detektor `combined1716`; paparannya belum dapat dipastikan ([report-source.md §4](../analisis/research_2026-09-06/report-source.md)).
 3. **Kebocoran lama sudah dikoreksi.** Sebanyak 122 dari 141 pohon uji 953 terpakai pada prapelatihan `agn953_full`, dan 44 dari 55 pohon uji 352 ada di partisi latih 953 (`V2-E-025`, `V2-E-033`).
 4. **Protokol anotasi antarkampanye berbeda** (§2).
 5. **Keterbatasan evaluator.** F1 fisik belum mengukur kemurnian klaster; tiga pohon kosong tidak ikut evaluasi Pipeline Panen; prediksi kosong memicu galat.
-6. **Cacat implementasi belum diukur dampaknya:** normalisasi skor WBF, peringkat klaster tanpa probabilitas kepala kelas, identitas proposal tidak diperiksa, bobot kelas ExtraTrees ganda, dan normalisasi BGR dengan statistik RGB ([`implementation_probes.json`](../results/audit_2026-09-06/implementation_probes.json)).
+6. **Cacat implementasi belum diukur dampaknya:** normalisasi skor WBF, peringkat klaster tanpa probabilitas kepala kelas, identitas proposal tidak diperiksa, bobot kelas ExtraTrees ganda, dan normalisasi BGR dengan statistik RGB ([`implementation_probes.json`](../../results/audit_2026-09-06/implementation_probes.json)).
 7. **Reproduksi belum lengkap.** Bobot asli RT-DETR-L dan RF-DETR-L 953 hilang; latih ulang menghasilkan 0,5718 dan 0,5965 dibanding 0,5781 dan 0,6012. `link_global_setpartition.py` tidak ditemukan, dan `V2-E-046` tidak tereproduksi.
 8. **Definisi kelas tidak konsisten.** `DATASET.md` menyebut B1 lewat matang dan B2 matang optimal, sedangkan audit mengutip kartu dataset yang menyebut B1 tahap panen optimal dan B2 transisi. Definisi ini perlu dikonfirmasi ke pemilik data.
 9. **Dokumen yang perlu dikoreksi:**
-   - [LAPORAN-AKHIR.md](LAPORAN-AKHIR.md) dan [README.md](../README.md) menulis "terbukti meningkatkan lokalisasi", padahal selangnya mencakup nol.
-   - [AUDIT-FORENSIK-2026-09-06.md §1](AUDIT-FORENSIK-2026-09-06.md) menulis target empat kelas "tidak terjangkau", padahal belum terbukti.
-   - [`metrics/07_buku_besar_eksperimen.md`](../metrics/07_buku_besar_eksperimen.md) mencantumkan selang `V2-E-030` dan `V2-E-031` yang berbeda dari sumber: [−0,0270; +0,0739] ([`results/boot_sel3_vs_sel1.json`](../results/boot_sel3_vs_sel1.json)) dan [−0,1038; −0,0015] ([`results/boot_sel4_vs_sel2.json`](../results/boot_sel4_vs_sel2.json)).
+   - [LAPORAN-AKHIR.md](LAPORAN-AKHIR.md) dan [README.md](../../README.md) menulis "terbukti meningkatkan lokalisasi", padahal selangnya mencakup nol.
+   - [AUDIT-FORENSIK-2026-09-06.md §1](../analisis/AUDIT-FORENSIK-2026-09-06.md) menulis target empat kelas "tidak terjangkau", padahal belum terbukti.
+   - [`metrics/07_buku_besar_eksperimen.md`](../../metrics/07_buku_besar_eksperimen.md) mencantumkan selang `V2-E-030` dan `V2-E-031` yang berbeda dari sumber: [−0,0270; +0,0739] ([`results/boot_sel3_vs_sel1.json`](../../results/boot_sel3_vs_sel1.json)) dan [−0,1038; −0,0015] ([`results/boot_sel4_vs_sel2.json`](../../results/boot_sel4_vs_sel2.json)).
    - ID `V2-E-048` dipakai dua kali (28 Agustus dan 10 September 2026).
-   - [README.md](../README.md) mencantumkan AP50 0,8372; nilai terkoreksi 0,8350.
+   - [README.md](../../README.md) mencantumkan AP50 0,8372; nilai terkoreksi 0,8350.
 
 ---
 
@@ -401,26 +401,26 @@ Opsi A, B, dan D menjadi prasyarat keputusan, opsi C menjadi keluaran jangka dek
 | B3 | Matang awal | Ungu kemerahan kehitaman | 107 px |
 | B4 | Mentah | Hitam kehijauan, di sela pelepah | 93 px |
 
-Sumber: [DATASET.md](DATASET.md), [recap.md §4](../metrics/recap.md). Definisi B1 dan B2 perlu dikonfirmasi (§10 butir 8).
+Sumber: [DATASET.md](../panduan/DATASET.md), [recap.md §4](../../metrics/recap.md). Definisi B1 dan B2 perlu dikonfirmasi (§10 butir 8).
 
 ## Lampiran C. Artefak
 
 | Berkas | Isi |
 |---|---|
-| [`results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json`](../results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json) | Profil acuan RGB 953 |
-| [`results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json`](../results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json) | Profil acuan Depth 763 |
-| [`metrics/recap.md`](../metrics/recap.md) | Leaderboard, bias per kelas, selang kepercayaan |
-| [`results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md`](../results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md) | Selang WBF dan *re-ranker* |
-| [`results/audit_2026-09-06/count_error_cancellation.json`](../results/audit_2026-09-06/count_error_cancellation.json) | Pembatalan galat pencacahan |
-| [`results/bootstrap_lokalisasi.json`](../results/bootstrap_lokalisasi.json), [`results/bootstrap_map_awal.json`](../results/bootstrap_map_awal.json) | Uji kanal kedalaman, 352 |
-| [`results/boot_sel6_vs_sel5.json`](../results/boot_sel6_vs_sel5.json), [`results/boot_sel3_vs_sel1.json`](../results/boot_sel3_vs_sel1.json), [`results/boot_sel4_vs_sel2.json`](../results/boot_sel4_vs_sel2.json) | Uji depth monokular |
-| [`docs/NEW763_RGBD4_RESULTS.md`](NEW763_RGBD4_RESULTS.md) | *Early* dan *late fusion* RGB+D4 |
-| [`docs/DIAGNOSIS-DEPTH.md`](DIAGNOSIS-DEPTH.md) | Sinyal relief dan redundansi kedalaman |
-| [`results/audit_forensik_2026-09-06/detector_matrix.json`](../results/audit_forensik_2026-09-06/detector_matrix.json) | Detektor empat, dua, dan satu kelas |
-| [`logs_ringkas/audit_forensik_2026-09-06/exp_ceiling.log`](../logs_ringkas/audit_forensik_2026-09-06/exp_ceiling.log) | Plafon mAP50 dengan kotak acuan |
-| [`results/audit_batas_koreksi_map50_2026-09-08.json`](../results/audit_batas_koreksi_map50_2026-09-08.json) | Koreksi berbantuan anotasi |
-| [`results/verifikasi_lokal_beku_2026-09-08/val_12images.json`](../results/verifikasi_lokal_beku_2026-09-08/val_12images.json) | Verifikasi lokal beku |
-| [`docs/ABLASI-ANGGARAN-PIKSEL.md`](ABLASI-ANGGARAN-PIKSEL.md) | Ablasi anggaran piksel |
-| [`docs/AUDIT-FORENSIK-2026-09-06.md`](AUDIT-FORENSIK-2026-09-06.md), [`docs/research_2026-09-06/report-source.md`](research_2026-09-06/report-source.md) | Audit data, evaluator, implementasi |
-| [`metrics/07_buku_besar_eksperimen.md`](../metrics/07_buku_besar_eksperimen.md) | Buku besar simpul eksperimen |
-| [`docs/assets/monev-2026-09-15/`](assets/monev-2026-09-15/) | Skrip gambar, gambar, verifikasi aritmetika |
+| [`results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json`](../../results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json) | Profil acuan RGB 953 |
+| [`results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json`](../../results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json) | Profil acuan Depth 763 |
+| [`metrics/recap.md`](../../metrics/recap.md) | Leaderboard, bias per kelas, selang kepercayaan |
+| [`results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md`](../../results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md) | Selang WBF dan *re-ranker* |
+| [`results/audit_2026-09-06/count_error_cancellation.json`](../../results/audit_2026-09-06/count_error_cancellation.json) | Pembatalan galat pencacahan |
+| [`results/bootstrap_lokalisasi.json`](../../results/bootstrap_lokalisasi.json), [`results/bootstrap_map_awal.json`](../../results/bootstrap_map_awal.json) | Uji kanal kedalaman, 352 |
+| [`results/boot_sel6_vs_sel5.json`](../../results/boot_sel6_vs_sel5.json), [`results/boot_sel3_vs_sel1.json`](../../results/boot_sel3_vs_sel1.json), [`results/boot_sel4_vs_sel2.json`](../../results/boot_sel4_vs_sel2.json) | Uji depth monokular |
+| [`docs/NEW763_RGBD4_RESULTS.md`](../analisis/NEW763_RGBD4_RESULTS.md) | *Early* dan *late fusion* RGB+D4 |
+| [`docs/DIAGNOSIS-DEPTH.md`](../analisis/DIAGNOSIS-DEPTH.md) | Sinyal relief dan redundansi kedalaman |
+| [`results/audit_forensik_2026-09-06/detector_matrix.json`](../../results/audit_forensik_2026-09-06/detector_matrix.json) | Detektor empat, dua, dan satu kelas |
+| [`logs_ringkas/audit_forensik_2026-09-06/exp_ceiling.log`](../../logs_ringkas/audit_forensik_2026-09-06/exp_ceiling.log) | Plafon mAP50 dengan kotak acuan |
+| [`results/audit_batas_koreksi_map50_2026-09-08.json`](../../results/audit_batas_koreksi_map50_2026-09-08.json) | Koreksi berbantuan anotasi |
+| [`results/verifikasi_lokal_beku_2026-09-08/val_12images.json`](../../results/verifikasi_lokal_beku_2026-09-08/val_12images.json) | Verifikasi lokal beku |
+| [`docs/ABLASI-ANGGARAN-PIKSEL.md`](../analisis/ABLASI-ANGGARAN-PIKSEL.md) | Ablasi anggaran piksel |
+| [`docs/AUDIT-FORENSIK-2026-09-06.md`](../analisis/AUDIT-FORENSIK-2026-09-06.md), [`docs/research_2026-09-06/report-source.md`](../analisis/research_2026-09-06/report-source.md) | Audit data, evaluator, implementasi |
+| [`metrics/07_buku_besar_eksperimen.md`](../../metrics/07_buku_besar_eksperimen.md) | Buku besar simpul eksperimen |
+| [`docs/assets/monev-2026-09-15/`](../assets/monev-2026-09-15/) | Skrip gambar, gambar, verifikasi aritmetika |

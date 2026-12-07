@@ -19,7 +19,7 @@ from kalibrasi_koefisien_pencacahan import muat_gt_763, muat_gt_953
 from kalibrasi_pencacahan_perkorpus import basis_1716_bersih, gt_korpus, pohon_bocor_763, pohon_uji_1716
 
 B = chr(92)
-GAMBAR = "assets/laporan-pencacahan-2026-09-16"
+GAMBAR = "../assets/laporan-pencacahan-2026-09-16"
 KOR = ["953", "763", "1716"]
 DET = ["YOLO26l", "RT-DETR-L", "RF-DETR-L"]
 KLS = ["B1", "B2", "B3", "B4"]
@@ -170,8 +170,8 @@ def bagian_identitas() -> list[str]:
         "| Model pencacahan | $" + B + "hat{y}_c(t) = " + B + "operatorname{round}(k_c " + B + "cdot n_c(t))$ |",
         "| Kalibrasi | Validasi silang 5 lipatan pada pohon partisi uji, tanpa pelatihan ulang detektor |",
         "| Metrik pencacahan | $MAE$ makro, $MAE$ relatif, $RMSE$ makro, " + BIAS_KECIL + ", akurasi ±1 makro |",
-        "| Skrip | [`susun_laporan_pencacahan.py`](../scripts/susun_laporan_pencacahan.py), [`metrik_deteksi_perkorpus.py`](../scripts/metrik_deteksi_perkorpus.py), [`kalibrasi_pencacahan_perkorpus.py`](../scripts/kalibrasi_pencacahan_perkorpus.py), [`permutasi_koefisien_pencacahan.py`](../scripts/permutasi_koefisien_pencacahan.py), [`inferensi_953_ke_763.py`](../scripts/inferensi_953_ke_763.py), [`gabung_dump_1716.py`](../scripts/gabung_dump_1716.py) |",
-        "| Artefak angka | [`metrik_deteksi_perkorpus.json`](../results/counting_koefisien_2026-09-16/metrik_deteksi_perkorpus.json), [`pencacahan_perkorpus.json`](../results/counting_koefisien_2026-09-16/pencacahan_perkorpus.json), [`permutasi_koefisien.json`](../results/counting_koefisien_2026-09-16/permutasi_koefisien.json), [`gabungan_1716_manifest.json`](../results/cross_eval/predictions/gabungan_1716_manifest.json) |",
+        "| Skrip | [`susun_laporan_pencacahan.py`](../../scripts/susun_laporan_pencacahan.py), [`metrik_deteksi_perkorpus.py`](../../scripts/metrik_deteksi_perkorpus.py), [`kalibrasi_pencacahan_perkorpus.py`](../../scripts/kalibrasi_pencacahan_perkorpus.py), [`permutasi_koefisien_pencacahan.py`](../../scripts/permutasi_koefisien_pencacahan.py), [`inferensi_953_ke_763.py`](../../scripts/inferensi_953_ke_763.py), [`gabung_dump_1716.py`](../../scripts/gabung_dump_1716.py) |",
+        "| Artefak angka | [`metrik_deteksi_perkorpus.json`](../../results/counting_koefisien_2026-09-16/metrik_deteksi_perkorpus.json), [`pencacahan_perkorpus.json`](../../results/counting_koefisien_2026-09-16/pencacahan_perkorpus.json), [`permutasi_koefisien.json`](../../results/counting_koefisien_2026-09-16/permutasi_koefisien.json), [`gabungan_1716_manifest.json`](../../results/cross_eval/predictions/gabungan_1716_manifest.json) |",
         "",
     ]
 
@@ -469,7 +469,7 @@ def main() -> None:
     ap.add_argument("--hasil", default="results/counting_koefisien_2026-09-16")
     ap.add_argument("--baseline-root", default="D:/Work/Assisten-Dosen/Baseline-SawitMVC")
     ap.add_argument("--depth-root", default="D:/Work/Assisten-Dosen/SawitMVC-Depth/SawitMVC-Depth-YOLO")
-    ap.add_argument("--out", default="docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md")
+    ap.add_argument("--out", default="docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md")
     arg = ap.parse_args()
 
     s = Sumber(Path(arg.hasil), Path(arg.baseline_root), Path(arg.depth_root))

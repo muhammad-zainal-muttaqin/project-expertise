@@ -42,10 +42,10 @@ python scripts/build_combined_rgb_dataset.py \
 
 Rasio kelas mayoritas terhadap minoritas mencapai **$3,8\times$** (B3 terhadap B1). Kelas B1 merupakan kelas paling langka pada ketiga partisi, selaras dengan fenomena agronomi di mana tandan yang sudah siap panen segera dipanen sehingga jarang terekam.
 
-![Distribusi Kelas](eda_figures_combined1716/01_distribusi_kelas.png)
+![Distribusi Kelas](../assets/eda_figures_combined1716/01_distribusi_kelas.png)
 *Gambar 1: Distribusi frekuensi total kotak pembatas per kelas kematangan.*
 
-![Distribusi Kelas per Split](eda_figures_combined1716/02_distribusi_kelas_per_split.png)
+![Distribusi Kelas per Split](../assets/eda_figures_combined1716/02_distribusi_kelas_per_split.png)
 *Gambar 2: Distribusi proporsi kelas kematangan terstratifikasi pada partisi latih, validasi, dan uji.*
 
 ---
@@ -59,7 +59,7 @@ Rasio kelas mayoritas terhadap minoritas mencapai **$3,8\times$** (B3 terhadap B
 | Matang Awal / Mengkal (B3) | 9.701 ($52,3\%$) | 2.251 ($38,3\%$) |
 | Mentah / Muda (B4) | 3.307 ($17,8\%$) | 429 ($7,3\%$) |
 
-![Distribusi Kelas per Sumber](eda_figures_combined1716/03_distribusi_kelas_per_sumber.png)
+![Distribusi Kelas per Sumber](../assets/eda_figures_combined1716/03_distribusi_kelas_per_sumber.png)
 *Gambar 3: Perbandingan proporsi kelas kematangan antara sumber SawitMVC dan Depth-RGB.*
 
 Perbedaan proporsi ini mencerminkan dinamika fenologi kebun riil akibat jeda waktu pengambilan data.
@@ -75,10 +75,10 @@ Perbedaan proporsi ini mencerminkan dinamika fenologi kebun riil akibat jeda wak
 * **Luas Kotak Ternormalisasi ($w \times h$)**: Median **$0,0121$** (rentang $[0,00002; 0,1338]$).
 * **Rasio Aspek Kotak ($w / h$)**: Median **$1,16$** (rentang $[0,17; 10,00]$).
 
-![Kepadatan Objek](eda_figures_combined1716/04_box_per_gambar.png)
+![Kepadatan Objek](../assets/eda_figures_combined1716/04_box_per_gambar.png)
 *Gambar 4: Histogram frekuensi jumlah kotak pembatas per citra.*
 
-![Ukuran Geometri Kotak](eda_figures_combined1716/05_ukuran_box.png)
+![Ukuran Geometri Kotak](../assets/eda_figures_combined1716/05_ukuran_box.png)
 *Gambar 5: Sebaran luas ternormalisasi dan rasio aspek kotak pembatas objek.*
 
 ---
@@ -94,4 +94,4 @@ Perbedaan proporsi ini mencerminkan dinamika fenologi kebun riil akibat jeda wak
 Dari 953 pohon `sawitmvc`, 99 pohon berasal dari perkebunan LONSUM dengan karakteristik ekologis khusus:
 * Total 396 citra ($1.095\text{ kotak pembatas}$, rerata $2,77\text{ kotak/citra}$).
 * **Dominasi Ekstrem Kelas B3**: B3 mencapai **$69,5\%$** ($761\text{ kotak}$), B2 $14,5\%$, B4 $14,4\%$, dan B1 hanya $1,6\%$ ($17\text{ kotak}$).
-* Evaluasi pada [`results/local_eval_combined1716_no_lonsum/`](file:///D:/Work/Assisten-Dosen/project-expertise/results/local_eval_combined1716_no_lonsum/) secara terpisah menguji performa tanpa subset LONSUM untuk mengisolasi variasi agronomi regional.
+* Evaluasi pada [`results/local_eval_combined1716_no_lonsum/`](../../results/local_eval_combined1716_no_lonsum/) secara terpisah menguji performa tanpa subset LONSUM untuk mengisolasi variasi agronomi regional.

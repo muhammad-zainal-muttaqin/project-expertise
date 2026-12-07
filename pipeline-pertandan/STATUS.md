@@ -1,7 +1,7 @@
 # STATUS: lacakan kerja `pipeline-pertandan`
 
 Diperbarui: 2026-08-18 (PT-E-012..024 masuk; lihat bagian baru di bawah). **Berkas ini hidup**, dicentang saat langkah selesai.
-Aturan mainnya di [`CLAUDE.md`](CLAUDE.md), rencananya di
+Aturan kerja terpusat di [`../AGENTS.md`](../AGENTS.md#ketentuan-khusus-subproyek-pipeline-pertandan), rencananya di
 [`docs/PROPOSAL.md`](docs/PROPOSAL.md), catatan hasilnya di
 [`EKSPERIMEN.md`](EKSPERIMEN.md).
 
@@ -386,3 +386,32 @@ pada prediksi out-of-fold (tiap anggota dilatih ulang K kali). Itu biaya GPU dan
 belum dijalankan.
 
 **Seluruh temuan sesi ini, termasuk yang tidak punya entri `PT-E-*` sendiri, dirangkum di [`docs/RINGKASAN-SESI-2026-08-18.md`](docs/RINGKASAN-SESI-2026-08-18.md).**
+
+---
+
+## Arsip Catatan Diagnosis & Daftar Jalur Tertutup (Dipindahkan dari `pipeline-pertandan/CLAUDE.md`)
+
+> Bagian ini menyimpan catatan diagnosis historis (2026-08-17) dan empat contoh kesalahan penyebut yang sebelumnya tersimpan di `pipeline-pertandan/CLAUDE.md` sebelum aturan operasional disatukan ke [`../AGENTS.md`](../AGENTS.md).
+
+### Evolusi diagnosis penautan (per 2026-08-17; diperbarui oleh PT-E-017 di atas)
+
+1. ~~"Penaut berhenti terlalu cepat, tinggal setel ambangnya"~~ — **dipalsukan** `PT-E-007`. Memaksa menggabung lebih banyak, bahkan sampai cacah yang sempurna benar, menurunkan akurasi secara monoton (`0,7139 → 0,6454`). Yang salah urutan skornya, bukan kapan berhenti.
+2. ~~"Urutan skornya lemah, tidak ada yang bisa menolong"~~ — **dipatahkan** `PT-E-008`. Fitur arah putar menaikkan F1 `0,398 → 0,649`.
+3. ~~"Hambatannya mutu detektor"~~ — **dipalsukan** `PT-E-011`. Presisi deteksi `0,584` (953) lawan `0,639` (352), dan *recall* 953 justru lebih baik. Kedua detektor setara.
+4. **Diagnosis kepadatan adegan & koreksi `PT-E-017`:** 953 memiliki ~235 pasangan lintas-sisi per pohon dengan prevalensi benar ~4%, sedangkan 352 memiliki ~28 pasangan dengan prevalensi ~21% (mengganti *backbone* tidak mengubah jumlah tandan per pohon). Obat utamanya adalah *prior* yang memangkas ruang kandidat (seperti arah putar) **serta** melatih penaut di ruang deteksi nyata (`PT-E-017`), bukan di kotak GT saja.
+
+### Pendekatan yang tidak perlu diulang (terbukti gagal/tertutup)
+
+- Mengganti detektor semata untuk mengatasi kepadatan penautan (`PT-E-011`).
+- Menyetel ambang penaut di ruang skor lama (`PT-E-007`).
+- Deskriptor penampilan buatan tangan (*hand-crafted*, `PT-E-002a`).
+- Algoritma dedup `Baseline-SawitMVC` sebagai penaut maupun sebagai rem (`PT-E-006`, `PT-E-007`).
+- Menaikkan ambang deteksi `conf` di atas `0,10` (`PT-E-009`).
+- Rekonstruksi 3D berbasis *depth* tanpa kontrol geometri pengambilan (`PT-E-013`) dan *classifier* multi-tampak C3 pengganti C1 secara tunggal (`PT-E-012`, `PT-E-014`).
+
+### Empat kesalahan penyebut yang pernah hampir menghasilkan klaim palsu
+
+1. Rekalibrasi ambang tersamar sebagai keuntungan agregasi (`+4,9 pp` palsu pada versi awal G0).
+2. *Recall* per citra dibandingkan dengan *recall* per tandan.
+3. Sapuan `conf`: akurasi `0,8107` pada 243 tandan mudah, bukan seluruh 890 tandan.
+4. Deteksi per citra dibandingkan antarkorpus tanpa menormalkan terhadap jumlah objek yang seharusnya ada (yang sempat melahirkan diagnosis detektor yang keliru sebelum `PT-E-011`).

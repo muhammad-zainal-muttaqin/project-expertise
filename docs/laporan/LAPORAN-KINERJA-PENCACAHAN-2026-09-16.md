@@ -31,8 +31,8 @@ Metode kalibrasi dipilih dari dua varian per kelas; $k$ global dibandingkan di �
 | Model pencacahan | $\hat{y}_c(t) = \operatorname{round}(k_c \cdot n_c(t))$ |
 | Kalibrasi | Validasi silang 5 lipatan pada pohon partisi uji, tanpa pelatihan ulang detektor |
 | Metrik pencacahan | $MAE$ makro, $MAE$ relatif, $RMSE$ makro, \|bias\| makro, akurasi ±1 makro |
-| Skrip | [`susun_laporan_pencacahan.py`](../scripts/susun_laporan_pencacahan.py), [`metrik_deteksi_perkorpus.py`](../scripts/metrik_deteksi_perkorpus.py), [`kalibrasi_pencacahan_perkorpus.py`](../scripts/kalibrasi_pencacahan_perkorpus.py), [`permutasi_koefisien_pencacahan.py`](../scripts/permutasi_koefisien_pencacahan.py), [`inferensi_953_ke_763.py`](../scripts/inferensi_953_ke_763.py), [`gabung_dump_1716.py`](../scripts/gabung_dump_1716.py) |
-| Artefak angka | [`metrik_deteksi_perkorpus.json`](../results/counting_koefisien_2026-09-16/metrik_deteksi_perkorpus.json), [`pencacahan_perkorpus.json`](../results/counting_koefisien_2026-09-16/pencacahan_perkorpus.json), [`permutasi_koefisien.json`](../results/counting_koefisien_2026-09-16/permutasi_koefisien.json), [`gabungan_1716_manifest.json`](../results/cross_eval/predictions/gabungan_1716_manifest.json) |
+| Skrip | [`susun_laporan_pencacahan.py`](../../scripts/susun_laporan_pencacahan.py), [`metrik_deteksi_perkorpus.py`](../../scripts/metrik_deteksi_perkorpus.py), [`kalibrasi_pencacahan_perkorpus.py`](../../scripts/kalibrasi_pencacahan_perkorpus.py), [`permutasi_koefisien_pencacahan.py`](../../scripts/permutasi_koefisien_pencacahan.py), [`inferensi_953_ke_763.py`](../../scripts/inferensi_953_ke_763.py), [`gabung_dump_1716.py`](../../scripts/gabung_dump_1716.py) |
+| Artefak angka | [`metrik_deteksi_perkorpus.json`](../../results/counting_koefisien_2026-09-16/metrik_deteksi_perkorpus.json), [`pencacahan_perkorpus.json`](../../results/counting_koefisien_2026-09-16/pencacahan_perkorpus.json), [`permutasi_koefisien.json`](../../results/counting_koefisien_2026-09-16/permutasi_koefisien.json), [`gabungan_1716_manifest.json`](../../results/cross_eval/predictions/gabungan_1716_manifest.json) |
 
 ## 3. Karakteristik Partisi Uji
 
@@ -54,9 +54,9 @@ Metode kalibrasi dipilih dari dua varian per kelas; $k$ global dibandingkan di �
 
 ## 4. Deteksi per Korpus Latih
 
-![Metrik deteksi makro per korpus](assets/laporan-pencacahan-2026-09-16/deteksi_makro.png)
+![Metrik deteksi makro per korpus](../assets/laporan-pencacahan-2026-09-16/deteksi_makro.png)
 
-![F1 per kelas, tiga korpus](assets/laporan-pencacahan-2026-09-16/deteksi_perkelas.png)
+![F1 per kelas, tiga korpus](../assets/laporan-pencacahan-2026-09-16/deteksi_perkelas.png)
 
 Presisi, *recall*, dan F1 diukur pada ambang $\text{conf}^{*}$ masing-masing detektor. Tebal: nilai tertinggi tiap korpus.
 
@@ -134,7 +134,7 @@ Presisi, *recall*, dan F1 diukur pada ambang $\text{conf}^{*}$ masing-masing det
 
 ## 5. Pencacahan per Korpus Latih
 
-![Galat dan akurasi pencacahan per korpus latih](assets/laporan-pencacahan-2026-09-16/pencacahan_makro.png)
+![Galat dan akurasi pencacahan per korpus latih](../assets/laporan-pencacahan-2026-09-16/pencacahan_makro.png)
 
 Setiap baris memakai varian per kelas dengan $MAE$ terendah. Tebal: nilai terbaik tiap korpus.
 
@@ -152,7 +152,7 @@ Setiap baris memakai varian per kelas dengan $MAE$ terendah. Tebal: nilai terbai
 
 ## 6. Koefisien Terbaik RF-DETR-L
 
-![Koefisien pengali dan ambang per kelas](assets/laporan-pencacahan-2026-09-16/koefisien.png)
+![Koefisien pengali dan ambang per kelas](../assets/laporan-pencacahan-2026-09-16/koefisien.png)
 
 Nilai $k$ dan $\tau$ merupakan rerata lima lipatan dari varian per kelas ber-$MAE$ terendah. Hitungan $n_c(t)$ menjumlahkan deteksi dari semua sisi pohon, sehingga satu tandan dapat terhitung lebih dari sekali; $k$ di bawah 1 mengoreksi kelebihan itu.
 
@@ -164,7 +164,7 @@ Nilai $k$ dan $\tau$ merupakan rerata lima lipatan dari varian per kelas ber-$MA
 
 ### 6.1 Rincian per Kelas RF-DETR-L
 
-![MAE, bias, dan akurasi ±1 per kelas, RF-DETR-L](assets/laporan-pencacahan-2026-09-16/pencacahan_perkelas.png)
+![MAE, bias, dan akurasi ±1 per kelas, RF-DETR-L](../assets/laporan-pencacahan-2026-09-16/pencacahan_perkelas.png)
 
 Detektor dan metode sama dengan §6. Tiap pohon dihitung dengan koefisien dari empat lipatan lain, bukan dengan rerata pada §6.
 
@@ -182,7 +182,7 @@ Detektor dan metode sama dengan §6. Tiap pohon dihitung dengan koefisien dari e
 
 ## 7. Efek Kalibrasi
 
-![Penurunan MAE dan kenaikan akurasi ±1, sembilan kombinasi](assets/laporan-pencacahan-2026-09-16/efek_kalibrasi_penuh.png)
+![Penurunan MAE dan kenaikan akurasi ±1, sembilan kombinasi](../assets/laporan-pencacahan-2026-09-16/efek_kalibrasi_penuh.png)
 
 Penurunan pada gambar dan §7.1 dihitung terhadap garis dasar naif berikut.
 
@@ -200,7 +200,7 @@ Penurunan pada gambar dan §7.1 dihitung terhadap garis dasar naif berikut.
 
 ### 7.1 Perbandingan Metode
 
-![Perbandingan metode kalibrasi](assets/laporan-pencacahan-2026-09-16/metode_kalibrasi.png)
+![Perbandingan metode kalibrasi](../assets/laporan-pencacahan-2026-09-16/metode_kalibrasi.png)
 
 Kolom penurunan dan kenaikan dihitung terhadap garis dasar naif pada §7. Tebal: nilai terbaik tiap pasangan korpus dan detektor; nama metode tebal menandai $MAE$ terendah. §1, §5, dan §6 hanya memilih varian per kelas, sehingga $k$ global yang lebih rendah tidak terpilih.
 
@@ -236,7 +236,7 @@ Kolom penurunan dan kenaikan dihitung terhadap garis dasar naif pada §7. Tebal:
 
 ## 8. Uji Silang Detektor
 
-![Dalam domain berbanding lintas korpus, RF-DETR-L](assets/laporan-pencacahan-2026-09-16/uji_silang.png)
+![Dalam domain berbanding lintas korpus, RF-DETR-L](../assets/laporan-pencacahan-2026-09-16/uji_silang.png)
 
 Setiap detektor diuji pada ketiga partisi uji, dan koefisiennya dipasang pada partisi uji sasaran. Tebal: nilai terbaik tiap pasangan korpus uji dan detektor.
 
@@ -290,7 +290,7 @@ Ketiga korpus latih diuji pada 207 pohon uji `1716` yang sama: 141 SAWIT dan 66 
 
 ## 9. Uji Silang Koefisien
 
-![Matriks permutasi koefisien](assets/laporan-pencacahan-2026-09-16/permutasi_koefisien.png)
+![Matriks permutasi koefisien](../assets/laporan-pencacahan-2026-09-16/permutasi_koefisien.png)
 
 Semua sel memakai $k$ per kelas. Pasangan `1716` dengan `953` atau `763` memasang koefisien sumber tanpa pohon sasaran yang identik. Diagonal tebal: koefisien milik kombinasi itu sendiri.
 

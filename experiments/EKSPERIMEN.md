@@ -2837,7 +2837,7 @@ statusnya kandidat validation-selected, bukan temuan terkonfirmasi.
 
 **Artefak:**
 
-- [`docs/ABLASI-ANGGARAN-PIKSEL.md`](../docs/ABLASI-ANGGARAN-PIKSEL.md)
+- [`docs/ABLASI-ANGGARAN-PIKSEL.md`](../docs/analisis/ABLASI-ANGGARAN-PIKSEL.md)
 - [`scripts/ablasi_anggaran_piksel.py`](../scripts/ablasi_anggaran_piksel.py)
 - [`results/ablasi_piksel_2026-09-10/ablasi_anggaran_piksel.json`](../results/ablasi_piksel_2026-09-10/ablasi_anggaran_piksel.json)
 - [`results/ablasi_piksel_2026-09-10/sisi_crop_native.json`](../results/ablasi_piksel_2026-09-10/sisi_crop_native.json)
@@ -2917,7 +2917,7 @@ ambang, bukan oleh kualitas deteksi.
 
 **Artefak:**
 
-- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
+- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
 - [`results/counting_koefisien_2026-09-16/koefisien_pencacahan.json`](../results/counting_koefisien_2026-09-16/koefisien_pencacahan.json)
 
 **Verdict:** CONFIRMED. Koreksi bias per kelas terbukti meningkatkan akurasi
@@ -2975,7 +2975,7 @@ makro terendah, bukan satu metode seragam.
 
 **Artefak:**
 
-- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
+- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
 - [`results/counting_koefisien_2026-09-16/pencacahan_perkorpus.json`](../results/counting_koefisien_2026-09-16/pencacahan_perkorpus.json)
 
 **Verdict:** CONFIRMED. Kinerja ketiga korpus terukur pada protokol yang setara,
@@ -3028,7 +3028,7 @@ langsung pada lembar bukti.
 **Artefak:**
 
 - [`results/counting_koefisien_2026-09-16/metrik_deteksi_perkorpus.json`](../results/counting_koefisien_2026-09-16/metrik_deteksi_perkorpus.json)
-- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
+- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
 
 **Verdict:** CONFIRMED. Metrik deteksi lengkap tersedia untuk seluruh kombinasi
 dan konsisten dengan angka `pycocotools` yang sudah terlacak.
@@ -3082,7 +3082,7 @@ dengan konsekuensi kenaikan galat sekitar sepersepuluh.
 **Artefak:**
 
 - [`results/counting_koefisien_2026-09-16/permutasi_koefisien.json`](../results/counting_koefisien_2026-09-16/permutasi_koefisien.json)
-- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
+- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
 
 **Verdict:** CONFIRMED. Ketergantungan koefisien terhadap arsitektur detektor
 terukur satu tingkat lebih besar daripada ketergantungannya terhadap korpus.
@@ -3125,7 +3125,7 @@ yaitu jumlah citra, jumlah objek, ambang optimal, nama metode, dan angka
 **Artefak:**
 
 - [`docs/assets/laporan-pencacahan-2026-09-16/`](../docs/assets/laporan-pencacahan-2026-09-16/)
-- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.pdf`](../docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.pdf)
+- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.pdf`](../docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.pdf)
 
 **Verdict:** CONFIRMED. Seluruh matriks tersaji sebagai gambar beranotasi tanpa
 kehilangan satu pun nilai numerik.
@@ -3186,7 +3186,7 @@ berkas JSON hasil, sehingga penyalinan manual tidak lagi terjadi.
 
 **Artefak:**
 
-- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
+- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
 - [`results/cross_eval/predictions/v2repro953_*__on_763__test.npz`](../results/cross_eval/predictions/)
 - [`results/counting_koefisien_2026-09-16/`](../results/counting_koefisien_2026-09-16/)
 
@@ -3270,7 +3270,7 @@ ditulis tetap di kode.
 
 **Artefak:**
 
-- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
+- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
 - [`results/cross_eval/predictions/v2repro953_*__on_1716_depth50__test.npz`](../results/cross_eval/predictions/)
 - [`results/cross_eval/predictions/v2repro953_*__on_1716__test.npz`](../results/cross_eval/predictions/),
   [`new763_*__on_1716__test.npz`](../results/cross_eval/predictions/),
@@ -3346,7 +3346,7 @@ detektor dipindahkan antarkorpus.
 **Artefak:**
 
 - [`results/counting_koefisien_2026-09-16/permutasi_koefisien.json`](../results/counting_koefisien_2026-09-16/permutasi_koefisien.json)
-- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
+- [`docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md`](../docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md)
 
 **Verdict:** CONFIRMED. Kebocoran pohon pada 36 sel permutasi ditutup tanpa
 mengubah kesimpulan bahwa koefisien terikat pada arsitektur detektor.

@@ -6,7 +6,7 @@ sebutkan nomornya. Hasil negatif dicatat dengan bobot yang sama dengan hasil
 positif.
 
 Penomoran `PT-E-*`, terpisah dari deret `V2-E-*` di `../experiments/EKSPERIMEN.md`.
-Alasannya di [`CLAUDE.md`](CLAUDE.md) §1.
+Alasannya di [`../AGENTS.md`](../AGENTS.md#ketentuan-khusus-subproyek-pipeline-pertandan).
 
 ## Template entri
 

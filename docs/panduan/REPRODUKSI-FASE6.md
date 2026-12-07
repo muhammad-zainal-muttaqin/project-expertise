@@ -14,7 +14,7 @@ python3 -m venv .venv --system-site-packages
 ```
 
 > [!NOTE]
-> Lingkungan komputasi acuan menggunakan **Python 3.12.3** dengan 181 pustaka ter-pin pada [`requirements-freeze.txt`](file:///D:/Work/Assisten-Dosen/project-expertise/requirements-freeze.txt).
+> Lingkungan komputasi acuan menggunakan **Python 3.12.3** dengan 181 pustaka ter-pin pada [`requirements-freeze.txt`](../../requirements-freeze.txt).
 
 ---
 

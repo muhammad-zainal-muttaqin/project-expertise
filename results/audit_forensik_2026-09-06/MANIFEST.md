@@ -1,6 +1,6 @@
 # Manifest Artefak: Audit Forensik 6 September 2026
 
-Rujukan naratif: [`docs/AUDIT-FORENSIK-2026-09-06.md`](../../docs/AUDIT-FORENSIK-2026-09-06.md).
+Rujukan naratif: [`docs/AUDIT-FORENSIK-2026-09-06.md`](../../docs/analisis/AUDIT-FORENSIK-2026-09-06.md).
 Log eksperimen: [`experiments/AUDIT-FORENSIK-2026-09-06.md`](../../experiments/AUDIT-FORENSIK-2026-09-06.md).
 
 ## 1. Lingkungan

@@ -1,7 +1,7 @@
 # Analisis Mendalam Eksperimen Pipeline Pencacahan Tandan per Pohon
 
 Dokumen ini menganalisis seluruh eksperimen yang dirujuk oleh
-[`PROPOSAL-Pipeline.md`](../PROPOSAL-Pipeline.md) pada tiga jalur: **V1
+[`PROPOSAL-Pipeline.md`](../arsitektur/PROPOSAL-Pipeline.md) pada tiga jalur: **V1
 (*baseline*/original)**, **V2 (*learned*/*re-ranked*)**, dan ***follow-up*
 modalitas RGB+D4 pada `new763`**. Analisis disusun dari berkas log dan artefak
 JSON di dalam repositori. Setiap angka kuantitatif disertai berkas sumbernya.

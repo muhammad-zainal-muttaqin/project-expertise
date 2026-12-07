@@ -182,10 +182,10 @@ Berikut adalah intisari perbandingan kuantitatif pada simpul-simpul eksperimen k
 ## 6. Peta Tautan Artefak dan Skrip Terkait
 
 - **Dokumentasi Metodologi & Sintesis:**
-  - [`docs/LAPORAN-AKHIR.md`](../docs/LAPORAN-AKHIR.md): Laporan akhir resmi Volume 2.
-  - [`docs/WORKFLOW_KRONOLOGIS.md`](../docs/WORKFLOW_KRONOLOGIS.md): Rekonstruksi kronologis per simpul eksperimen.
-  - [`docs/DIAGNOSIS-DEPTH.md`](../docs/DIAGNOSIS-DEPTH.md): Analisis diagnostik fisik sinyal kedalaman.
-  - [`docs/ANALISIS_PIPELINE_MENDALAM.md`](../docs/ANALISIS_PIPELINE_MENDALAM.md): Analisis mendalam seluruh jalur pipeline.
+  - [`docs/LAPORAN-AKHIR.md`](../docs/laporan/LAPORAN-AKHIR.md): Laporan akhir resmi Volume 2.
+  - [`docs/WORKFLOW_KRONOLOGIS.md`](../docs/analisis/WORKFLOW_KRONOLOGIS.md): Rekonstruksi kronologis per simpul eksperimen.
+  - [`docs/DIAGNOSIS-DEPTH.md`](../docs/analisis/DIAGNOSIS-DEPTH.md): Analisis diagnostik fisik sinyal kedalaman.
+  - [`docs/ANALISIS_PIPELINE_MENDALAM.md`](../docs/analisis/ANALISIS_PIPELINE_MENDALAM.md): Analisis mendalam seluruh jalur pipeline.
 - **Skrip Evaluasi & Reproduksi:**
   - [`scripts/eval_new763_pycoco.py`](../scripts/eval_new763_pycoco.py) & [`scripts/eval_pycoco_352.py`](../scripts/eval_pycoco_352.py): Evaluasi deteksi pycocotools standar.
   - [`scripts/bootstrap_map.py`](../scripts/bootstrap_map.py): Pengujian selang kepercayaan dan uji signifikansi statistik.

@@ -9,9 +9,9 @@
 
 | Revisi | Jalur utama | Status dan rujukan |
 |---|---|---|
-| **V1, garis dasar pembanding (*baseline*)/original** | WBF proposal class-agnostic → linker awal (Hungarian/Union-Find dan prior rotasi) → pengklasifikasi per tandan → pencacahan (*counting*) Ridge/reconciliation | Garis dasar pembanding end-to-end dan eksperimen awal tercatat di [`HANDOFF.md`](HANDOFF.md), [`experiments/EKSPERIMEN.md`](experiments/EKSPERIMEN.md), dan [`PIPELINE_EXPERIMENTS_V3.md`](results/remote_eval_2026-08-27/PIPELINE_EXPERIMENTS_V3.md). |
-| **V2, learned/re-ranked** | Proposal deep-tail → skor `p_tp` → learned edge linker → GSP MILP set-partition → count/class layer dan residual/skip composition | Implementasi, konfigurasi, ablasi, dan hasil TRAIN/VAL tercatat di [`GSP_LINKER.md`](results/remote_eval_2026-08-28/GSP_LINKER.md), [`MAP_BOOST.md`](results/remote_eval_2026-08-28/MAP_BOOST.md), dan [`WAVE2_RECAP.md`](results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md). V2 terbaru belum menggantikan hasil test-locked. |
-| **Modality follow-up** | RGB+D4 native dan fixed late fusion pada `new763` | Ablasi terkontrol, bukan revisi V2 production; hasilnya ada di [`NEW763_RGBD4_RESULTS.md`](docs/NEW763_RGBD4_RESULTS.md). |
+| **V1, garis dasar pembanding (*baseline*)/original** | WBF proposal class-agnostic → linker awal (Hungarian/Union-Find dan prior rotasi) → pengklasifikasi per tandan → pencacahan (*counting*) Ridge/reconciliation | Garis dasar pembanding end-to-end dan eksperimen awal tercatat di [`HANDOFF.md`](HANDOFF.md), [`experiments/EKSPERIMEN.md`](../../experiments/EKSPERIMEN.md), dan [`PIPELINE_EXPERIMENTS_V3.md`](../../results/remote_eval_2026-08-27/PIPELINE_EXPERIMENTS_V3.md). |
+| **V2, learned/re-ranked** | Proposal deep-tail → skor `p_tp` → learned edge linker → GSP MILP set-partition → count/class layer dan residual/skip composition | Implementasi, konfigurasi, ablasi, dan hasil TRAIN/VAL tercatat di [`GSP_LINKER.md`](../../results/remote_eval_2026-08-28/GSP_LINKER.md), [`MAP_BOOST.md`](../../results/remote_eval_2026-08-28/MAP_BOOST.md), dan [`WAVE2_RECAP.md`](../../results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md). V2 terbaru belum menggantikan hasil test-locked. |
+| **Modality follow-up** | RGB+D4 native dan fixed late fusion pada `new763` | Ablasi terkontrol, bukan revisi V2 production; hasilnya ada di [`NEW763_RGBD4_RESULTS.md`](../analisis/NEW763_RGBD4_RESULTS.md). |
 
 ### Keputusan versi saat ini
 

@@ -37,10 +37,10 @@ Hasil evaluasi pada partisi uji (440 citra, 891 kotak anotasi):
 | YOLO26l | 0,5163 | 0,1906 | 0,4019 | 0,4179 | 0,5044 |
 
 > [!NOTE]
-> **Sumber otoritatif stratifikasi kampanye**: [`results/new763_campaigns.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/new763_campaigns.json).
+> **Sumber otoritatif stratifikasi kampanye**: [`results/new763_campaigns.json`](../../results/new763_campaigns.json).
 > Revisi 2026-08-26 memperbaiki tujuh dari sembilan sel kolom kampanye beserta label ukuran sampelnya,
 > yang sebelumnya tidak sesuai dengan berkas hasil evaluasi. Angka pada simpul `V2-E-034`
-> ([`experiments/EKSPERIMEN.md`](file:///D:/Work/Assisten-Dosen/project-expertise/experiments/EKSPERIMEN.md))
+> ([`experiments/EKSPERIMEN.md`](../../experiments/EKSPERIMEN.md))
 > sudah sesuai sejak semula dan tidak diubah. Ukuran sampel dinyatakan dalam satuan citra uji;
 > jumlah pohon uji yang bersesuaian adalah 52 (DAMIMAS), 11 (MARIHAT), dan 47 (TOPAZ).
 > RT-DETR-L menunjukkan keunggulan tipis atas RF-DETR-L pada kampanye MARIHAT, namun kampanye tersebut
@@ -56,9 +56,9 @@ Hasil evaluasi pada partisi uji (440 citra, 891 kotak anotasi):
 
 ## 4. Artefak Berkas Terkait
 
-* Audit Partisi Dataset: [`results/new763_dataset_audit.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/new763_dataset_audit.json)
-* Ringkasan Hasil Terstruktur: [`results/new763_summary.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/new763_summary.json)
-* Log Pelatihan: [`results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log`](file:///D:/Work/Assisten-Dosen/project-expertise/results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log)
+* Audit Partisi Dataset: [`results/new763_dataset_audit.json`](../../results/new763_dataset_audit.json)
+* Ringkasan Hasil Terstruktur: [`results/new763_summary.json`](../../results/new763_summary.json)
+* Log Pelatihan: [`results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log`](../../results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log)
 
 ---
 
@@ -74,4 +74,4 @@ secara agnostik. Pada test SawitMVC-YOLO 953, nilainya turun menjadi `0,1776`,
 Hasil tersebut adalah verifikasi engineering, bukan pengganti angka garis dasar pembanding (*baseline*)
 kanonik pada bagian sebelumnya. Laporan lengkap, metrik per kelas, *dump*
 prediksi, dan perbandingan dengan `combined1716` tersedia di
-[`results/remote_eval_2026-08-27/README.md`](../results/remote_eval_2026-08-27/README.md).
+[`results/remote_eval_2026-08-27/README.md`](../../results/remote_eval_2026-08-27/README.md).

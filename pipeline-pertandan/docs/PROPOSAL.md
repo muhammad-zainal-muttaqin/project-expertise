@@ -8,7 +8,7 @@ Asal-usul: sketsa tangan 22 Juli 2026,
 
 > **Posisi dokumen ini.** Ini adalah *design record* historis untuk proposal
 > per-tandan, bukan satu-satunya sumber status implementasi. Peta versi dan
-> arsitektur terkini ada di [`PROPOSAL-Pipeline.md`](../../PROPOSAL-Pipeline.md).
+> arsitektur terkini ada di [`PROPOSAL-Pipeline.md`](../../docs/arsitektur/PROPOSAL-Pipeline.md).
 > V1 berarti jalur garis dasar pembanding (*baseline*)/original; V2 berarti jalur learned proposal,
 > re-ranking, dan GSP. Hasil rinci tetap berada di
 > [`experiments/EKSPERIMEN.md`](../../experiments/EKSPERIMEN.md) dan laporan
@@ -17,7 +17,7 @@ Asal-usul: sketsa tangan 22 Juli 2026,
 Semua angka "bukti awal" di §4 terlacak ke
 [`results/probe_penautan_953.json`](../results/probe_penautan_953.json),
 dihasilkan oleh [`scripts/probe_penautan_953.py`](../scripts/probe_penautan_953.py).
-Konvensi kerja folder ini: [`../CLAUDE.md`](../CLAUDE.md).
+Konvensi kerja folder ini dipusatkan di [`../../AGENTS.md`](../../AGENTS.md#ketentuan-khusus-subproyek-pipeline-pertandan).
 Log append-only: [`../EKSPERIMEN.md`](../EKSPERIMEN.md).
 
 ---

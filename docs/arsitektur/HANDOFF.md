@@ -19,6 +19,8 @@ setelah model dan profile dikunci dari train/validation.
 
 ## Boundary dan aturan
 
+> *Aturan kanonik seluruh repositori kini dipusatkan di [`AGENTS.md`](../../AGENTS.md); butir di bawah dipertahankan sebagai konteks historis sesi handoff.*
+
 - Model inference tidak boleh menerima ground-truth box, count, class, atau
   identity tandan.
 - Semua fitting dilakukan pada train; pemilihan threshold/profile dilakukan
@@ -47,9 +49,9 @@ Dasar desain adalah [`PROPOSAL-Pipeline.md`](PROPOSAL-Pipeline.md):
 
 | Revisi | Komponen | Dokumen hasil |
 |---|---|---|
-| **V1/original** | WBF proposal, prior rotasi, linker awal, pengklasifikasi per tandan, pencacahan/reconciliation | [`PIPELINE_EXPERIMENTS_V3.md`](results/remote_eval_2026-08-27/PIPELINE_EXPERIMENTS_V3.md), [`experiments/EKSPERIMEN.md`](experiments/EKSPERIMEN.md) |
-| **V2** | Deep-tail proposal, `p_tp` re-ranker, learned edge linker, GSP MILP, V2 count/class composition | [`GSP_LINKER.md`](results/remote_eval_2026-08-28/GSP_LINKER.md), [`MAP_BOOST.md`](results/remote_eval_2026-08-28/MAP_BOOST.md), [`WAVE2_RECAP.md`](results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md) |
-| **RGB+D4 follow-up** | Ablasi modalitas dan fixed late fusion pada `new763` | [`NEW763_RGBD4_RESULTS.md`](docs/NEW763_RGBD4_RESULTS.md) |
+| **V1/original** | WBF proposal, prior rotasi, linker awal, pengklasifikasi per tandan, pencacahan/reconciliation | [`PIPELINE_EXPERIMENTS_V3.md`](../../results/remote_eval_2026-08-27/PIPELINE_EXPERIMENTS_V3.md), [`experiments/EKSPERIMEN.md`](../../experiments/EKSPERIMEN.md) |
+| **V2** | Deep-tail proposal, `p_tp` re-ranker, learned edge linker, GSP MILP, V2 count/class composition | [`GSP_LINKER.md`](../../results/remote_eval_2026-08-28/GSP_LINKER.md), [`MAP_BOOST.md`](../../results/remote_eval_2026-08-28/MAP_BOOST.md), [`WAVE2_RECAP.md`](../../results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md) |
+| **RGB+D4 follow-up** | Ablasi modalitas dan fixed late fusion pada `new763` | [`NEW763_RGBD4_RESULTS.md`](../analisis/NEW763_RGBD4_RESULTS.md) |
 
 V2 dan RGB+D4 follow-up berstatus validation-only untuk konfigurasi terbaru;
 hasil test-locked sebelumnya tidak ditimpa.
@@ -159,7 +161,7 @@ ordinal, KNN/prototype, attention GPU, selector Hungarian–GSP, serta regresor
 pencacahan kaya fitur dicatat sebagai ablasi; tidak ada yang memenuhi kriteria
 all-round pada validation. Rincian angka, konfigurasi, skrip reproduksi, dan
 checksum tersedia di
-[`PERFORMANCE_WAVE_2026-08-28`](results/remote_eval_2026-08-28/PERFORMANCE_WAVE_2026-08-28.md).
+[`PERFORMANCE_WAVE_2026-08-28`](../../results/remote_eval_2026-08-28/PERFORMANCE_WAVE_2026-08-28.md).
 
 Follow-up ConvNeXt/Swin/EfficientNet independen hanya memberi fusion nominal
 `0,7697` matched dan `0,6166` macro-F1 pada validation 953, satu pohon lebih
@@ -229,7 +231,7 @@ Bootstrap class calibration 953 untuk kandidat robust memberi matched delta
 dengan CI `[+0,001266; +0,030756]`. Anchor gate train/VAL tetap lulus dengan
 selisih maksimum kurang dari `5×10⁻⁵`. Rincian tabel, jumlah percobaan,
 konfigurasi, dan artefak ada di
-[`WAVE2_RECAP.md`](results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md).
+[`WAVE2_RECAP.md`](../../results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md).
 
 Keputusan operasional tidak berubah: jangan menimpa hasil test-locked dengan
 kandidat VAL baru. Kandidat macro/matched yang mengorbankan count tetap
@@ -782,9 +784,9 @@ sekadar menambah channel, threshold, atau head lain.
 - Checkpoint RT seed-1337 yang dihentikan adalah intermediate dan bukan hasil
   resmi.
 - Seluruh hasil, failure ledger, artefak, dan keputusan ada di repository;
-  laporan rinci berada di [`experiments/EKSPERIMEN.md`](experiments/EKSPERIMEN.md),
-  [`results/remote_eval_2026-08-28/PERFORMANCE_WAVE_2026-08-28.md`](results/remote_eval_2026-08-28/PERFORMANCE_WAVE_2026-08-28.md),
-  dan [`results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md`](results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md).
+  laporan rinci berada di [`experiments/EKSPERIMEN.md`](../../experiments/EKSPERIMEN.md),
+  [`results/remote_eval_2026-08-28/PERFORMANCE_WAVE_2026-08-28.md`](../../results/remote_eval_2026-08-28/PERFORMANCE_WAVE_2026-08-28.md),
+  dan [`results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md`](../../results/remote_eval_2026-08-28/validation_wave/WAVE2_RECAP.md).
 
 Catatan terakhir saya: kita tidak kehabisan ide; kita kehabisan alasan untuk
 mempercayai setiap angka validation tanpa audit. Itu frustrasi yang sehat untuk

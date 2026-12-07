@@ -35,7 +35,6 @@ Proses kerja mencakup: pendeteksian per sisi pandang pohon, penautan asosiasi li
 ```
 pipeline-pertandan/
 ├── README.md                  ← Dokumen pengantar ini
-├── CLAUDE.md                  Pedoman operasional subproyek
 ├── EKSPERIMEN.md              Log append-only PT-E-000 s.d. PT-E-036
 ├── STATUS.md                  Status verifikasi dan rekapitulasi gerbang
 ├── docs/
@@ -48,10 +47,12 @@ pipeline-pertandan/
     └── probe_penautan_953.json
 ```
 
+> Pedoman operasional dan ketentuan khusus subproyek ini dipusatkan di [`../AGENTS.md`](../AGENTS.md#ketentuan-khusus-subproyek-pipeline-pertandan).
+
 ---
 
 ## 4. Aset Bersama dari Repositori Utama
 
-* **Model Detektor Dasar**: [`../models/yolo26l_e60_i1280_v2repro/best.pt`](file:///D:/Work/Assisten-Dosen/project-expertise/models/yolo26l_e60_i1280_v2repro/best.pt) (Sel 5, dilatih pada 716 pohon kanonik).
-* **Dump Prediksi Uji**: [`../results/pred_sel5_953_rgb_test.npz`](file:///D:/Work/Assisten-Dosen/project-expertise/results/pred_sel5_953_rgb_test.npz).
-* **Lingkungan Python & Skrip Evaluasi**: [`../scripts/bootstrap_ci.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/bootstrap_ci.py).
+* **Model Detektor Dasar**: [`../models/yolo26l_e60_i1280_v2repro/best.pt`](../models/yolo26l_e60_i1280_v2repro/best.pt) (Sel 5, dilatih pada 716 pohon kanonik).
+* **Dump Prediksi Uji**: [`../results/pred_sel5_953_rgb_test.npz`](../results/pred_sel5_953_rgb_test.npz).
+* **Lingkungan Python & Skrip Evaluasi**: [`../scripts/bootstrap_ci.py`](../scripts/bootstrap_ci.py).

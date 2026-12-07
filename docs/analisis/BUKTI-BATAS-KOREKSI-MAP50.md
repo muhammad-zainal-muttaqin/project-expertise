@@ -9,10 +9,10 @@ tersebut tidak boleh dilaporkan sebagai hasil inferensi model.
 
 Audit memeriksa apakah kotak prediksi yang sudah tersedia masih memungkinkan
 mAP50 melampaui 0,75. Skrip
-[`audit_batas_koreksi_map50.py`](../scripts/audit_batas_koreksi_map50.py)
+[`audit_batas_koreksi_map50.py`](../../scripts/audit_batas_koreksi_map50.py)
 membaca tiga *dump* RF-DETR tanpa pelatihan atau inferensi GPU. Angka lengkap,
 versi perangkat lunak, lokasi masukan, dan hash SHA-256 disimpan dalam
-[`audit_batas_koreksi_map50_2026-09-08.json`](../results/audit_batas_koreksi_map50_2026-09-08.json).
+[`audit_batas_koreksi_map50_2026-09-08.json`](../../results/audit_batas_koreksi_map50_2026-09-08.json).
 
 Dataset acuan adalah SawitMVC RGB 953 pohon. Partisi berasal dari
 `Baseline-SawitMVC/ground_truth/split_manifest.csv`; anotasi berasal dari
@@ -81,10 +81,10 @@ populasi yang sama di dalam setiap baris.
 | RF-DETR pada artefak pelatihan ulang 7 September, TEST | 0,5965 | 0,7837 | 0,9802 | 0,9827 |
 
 Hasil aktual TEST pertama mereproduksi mAP50 dan AP50 per kelas dalam
-[`remote_combined1716_rfdetr_l_953_test.json`](../results/remote_eval_2026-08-27/metrics/remote_combined1716_rfdetr_l_953_test.json)
+[`remote_combined1716_rfdetr_l_953_test.json`](../../results/remote_eval_2026-08-27/metrics/remote_combined1716_rfdetr_l_953_test.json)
 dengan galat absolut di bawah 0,000001. Hasil aktual TEST kedua mereproduksi
 nilai 0,596470002851234 dalam
-[`rfdetr_l_v2repro_953_retrain_2026-09-07.json`](../results/rfdetr_l_v2repro_953_retrain_2026-09-07.json).
+[`rfdetr_l_v2repro_953_retrain_2026-09-07.json`](../../results/rfdetr_l_v2repro_953_retrain_2026-09-07.json).
 Artefak kedua mencatat checkpoint `best_ema` epoch 5 saat pelatihan historis
 masih berjalan. *Dump* ini **bukan** *dump* asli yang menghasilkan angka
 historis 0,6012. Sesi audit ini tidak melanjutkan pelatihan tersebut.
@@ -142,15 +142,15 @@ Rancangan konkretnya sebagai berikut:
    parameter atau merancang aturan per citra.
 
 Perbedaan yang harus diterapkan dapat ditelusuri pada kode lama.
-[`train_proposal_crop_head.py`](../scripts/train_proposal_crop_head.py)
+[`train_proposal_crop_head.py`](../../scripts/train_proposal_crop_head.py)
 menyaring sampel pelatihan dan validasi menjadi `label >= 0`, yaitu proposal
 yang cocok dengan objek acuan. Sementara itu, fitur pemeringkat untuk
 dataset 953 dalam
-[`rank_and_emit.py`](../results/remote_eval_2026-08-28/scripts/rank_and_emit.py)
+[`rank_and_emit.py`](../../results/remote_eval_2026-08-28/scripts/rank_and_emit.py)
 berasal dari skor, geometri, dan dukungan lintas tampak, tanpa representasi
 lokal RGB sebagai masukan langsung. Pemeringkat historis tersebut telah
 menghasilkan mAP50 TEST 0,5970 menurut
-[`MAP_BOOST.md`](../results/remote_eval_2026-08-28/MAP_BOOST.md).
+[`MAP_BOOST.md`](../../results/remote_eval_2026-08-28/MAP_BOOST.md).
 Usulan di sini mensyaratkan bukti visual lokal dan supervisi kelayakan
 deteksi akhir hadir dalam modul yang sama. Menambahkan pemeringkat skor
 biasa akan mengulang arah yang sudah diuji. Audit ini tidak membuktikan
@@ -212,11 +212,11 @@ syarat itu dan mempertahankannya pada pohon baru.
 
 Kesimpulan bahwa model atau dataset telah mencapai batas informasinya belum
 terbukti. Angka 0,6569 dari
-[`exp_ceiling.py`](../scripts/audit_forensik/exp_ceiling.py)
+[`exp_ceiling.py`](../../scripts/audit_forensik/exp_ceiling.py)
 berasal dari pengklasifikasi dan prosedur tertentu pada kotak acuan, sehingga
 bukan batas semua pengklasifikasi. Hubungan akurasi 0,90 dengan mAP sekitar
 0,847 dalam
-[`exp_sensitivity.py`](../scripts/audit_forensik/exp_sensitivity.py)
+[`exp_sensitivity.py`](../../scripts/audit_forensik/exp_sensitivity.py)
 bergantung pada simulasi kesalahan dan skor buatan. Keduanya tidak
 memberikan jaminan mAP50 pipeline yang diusulkan. Ambang akurasi 0,90 dan
 makro-AP 0,88 yang sebelumnya diajukan dalam percakapan juga tidak memiliki

@@ -73,7 +73,7 @@ runs/detect/runs_combined1716_quicktest/
 .boot6_dilaporkan
 .build352.log
 # Log mentah ~12 MB, penuh progress bar. Versi ringkasnya ada di
-# logs_ringkas/ dan ITU yang ikut ter-commit (lihat CLAUDE.md).
+# logs_ringkas/ dan ITU yang ikut ter-commit (lihat AGENTS.md).
 logs/
 
 # Cache sub-proyek pipeline-pertandan (2026-08-17) — semuanya REGENERABLE,
@@ -108,8 +108,8 @@ results/cache_relabel_damimas_*.joblib
 # menjalankan tectonic terlebih dahulu.
 metrics/*.tex
 
-# Konfigurasi agen. Skill kini dipasang global di ~/.claude/skills/ agar satu
-# salinan berlaku untuk seluruh proyek; substansi aturan bahasanya sudah
-# termuat penuh pada CLAUDE.md dan AGENTS.md yang tetap dilacak.
+# Konfigurasi agen. Skill dipasang global di ~/.claude/skills/ agar satu
+# salinan berlaku untuk seluruh proyek; seluruh aturan repositori dipusatkan
+# pada AGENTS.md (dengan CLAUDE.md sebagai pengarah singkat).
 .agents/
 .claude/

@@ -3,7 +3,7 @@
 Dokumen ini memuat sintesis, kronologi kerja, dan rekomendasi dari audit
 independen terhadap korpus dan pipeline `project-expertise`. Seluruh angka
 dihitung ulang dari data mentah; log eksperimen berformat *append-only* berada
-pada [`experiments/AUDIT-FORENSIK-2026-09-06.md`](../experiments/AUDIT-FORENSIK-2026-09-06.md)
+pada [`experiments/AUDIT-FORENSIK-2026-09-06.md`](../../experiments/AUDIT-FORENSIK-2026-09-06.md)
 dengan penomoran `AF-E-001` sampai `AF-E-014`.
 
 > [!NOTE]
@@ -251,4 +251,4 @@ pada jalur yang salah. Skor ordinal dengan dua ambang menghindari hal itu.
 | Bucket `ULM-DS-Lab/project-expertise-backup`, awalan `audit_forensik_2026-09-06/` | Bobot lima detektor, bobot pengklasifikasi *crop*, *dump* probabilitas |
 
 Prosedur reproduksi tercantum pada
-[`results/audit_forensik_2026-09-06/MANIFEST.md`](../results/audit_forensik_2026-09-06/MANIFEST.md).
+[`results/audit_forensik_2026-09-06/MANIFEST.md`](../../results/audit_forensik_2026-09-06/MANIFEST.md).

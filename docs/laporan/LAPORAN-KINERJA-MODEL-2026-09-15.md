@@ -10,7 +10,7 @@
 
 Laporan ini menilai kemampuan model menemukan tandan pada foto, mengenali tandan yang sama dari beberapa sisi, menentukan kelas kematangan, dan menghitung jumlahnya. Konfigurasi acuan mencapai *F1* deteksi tandan 0,8387 pada dataset RGB 953 dan 0,8534 pada dataset Depth 763. Akurasi kelas pada tandan yang berhasil dicocokkan mencapai 74,42% dan 81,62%, sedangkan makro-*F1* seluruh sistem mencapai 0,6034 dan 0,6519. Ketepatan jumlah per kelas masih menjadi keterbatasan utama. Manfaat tambahan sensor kedalaman belum terkonfirmasi secara konsisten pada pengujian yang tersedia.
 
-Angka dalam laporan berasal dari berkas hasil eksperimen yang tersimpan di repositori. Penyusunan laporan ini tidak mencakup pelatihan ulang atau pengujian ulang model. Pemeriksaan aritmetika dan sumber gambar tersedia pada [berkas verifikasi](assets/monev-2026-09-15/verifikasi_angka.json). Sebutan "terbaik" mengacu pada nilai tertinggi yang tercatat untuk tugas dan kelompok data yang sebanding. Nilai tersebut belum tentu lebih tinggi secara signifikan daripada seluruh konfigurasi lain dan belum membuktikan kesiapan penggunaan di lapangan.
+Angka dalam laporan berasal dari berkas hasil eksperimen yang tersimpan di repositori. Penyusunan laporan ini tidak mencakup pelatihan ulang atau pengujian ulang model. Pemeriksaan aritmetika dan sumber gambar tersedia pada [berkas verifikasi](../assets/monev-2026-09-15/verifikasi_angka.json). Sebutan "terbaik" mengacu pada nilai tertinggi yang tercatat untuk tugas dan kelompok data yang sebanding. Nilai tersebut belum tentu lebih tinggi secara signifikan daripada seluruh konfigurasi lain dan belum membuktikan kesiapan penggunaan di lapangan.
 
 Dataset **Depth 763** berisi data dari kamera yang merekam citra warna dan kedalaman. Namun, detektor `combined1716` yang digunakan dalam konfigurasi acuan hanya menerima citra warna RGB. Karena itu, hasil pada dataset ini tidak dengan sendirinya menunjukkan manfaat sensor kedalaman. Percobaan yang menggunakan kanal sensor kedalaman dibahas terpisah pada §6. Hasil eksperimen terdahulu memiliki keterbatasan karena penggunaan ulang data uji, catatan pelatihan yang belum lengkap, dan kendala pengulangan eksperimen (§10).
 
@@ -32,7 +32,7 @@ Dataset **Depth 763** berisi data dari kamera yang merekam citra warna dan kedal
 
 ## 1. Tahapan Sistem dan Arti Ukuran Kinerja
 
-![Rangkaian sistem](assets/monev-2026-09-15/00_rangkaian_sistem.png)
+![Rangkaian sistem](../assets/monev-2026-09-15/00_rangkaian_sistem.png)
 
 Sistem mengolah empat foto dari sisi berbeda pada setiap pohon. Sistem kemudian mencocokkan hasil deteksi yang merujuk pada tandan yang sama agar satu tandan tidak dihitung berulang. Beberapa eksperimen menambahkan kedalaman sebagai masukan detektor, informasi untuk klasifikasi dan pemeringkatan deteksi, atau koordinat untuk pencocokan antarfoto. Diagram menunjukkan tahapan sistem; penggunaan kedalaman berbeda pada setiap konfigurasi.
 
@@ -68,11 +68,11 @@ Perbandingan hasil perlu memperhitungkan tiga perbedaan data berikut.
 
 1. **Komposisi kelas berbeda.** B3 mencakup 52,3% kotak pada 953, sedangkan Depth didominasi B2 (35,0%) dan B3 (38,3%) dengan B4 hanya 7,3%.
 2. **Kepadatan berbeda.** Rerata tandan per pohon uji adalah 9,94 (953) dan 5,08 (763). Penautan pada 953 lebih sulit: sekitar 235 pasangan kandidat per pohon (4% benar) dibanding 28 pasangan (21% benar) pada 352 (`PT-E-011`).
-3. **Jumlah label, komposisi kelas, dan ukuran kotak pembatas berbeda antarperiode pengambilan data.** Audit pada 352 pohon yang difoto Mei dan Juli mencatat perubahan jumlah tandan per pohon dari 9,89 menjadi 3,99, proporsi sisi tanpa kotak dari 1,1% menjadi 14,2%, kenaikan B1 sekitar 66%, dan penurunan B4 sekitar 85%. Angka ini merupakan bukti perbedaan data. Pengaruh pedoman anotasi, kelengkapan label, perubahan biologis, kamera, dan cara pengambilan gambar belum dapat ditentukan secara terpisah. Karena itu, selisih hasil antardataset belum dapat dianggap sebagai akibat penggunaan sensor kedalaman. [Audit dan koreksi interpretasi](research_2026-09-06/report-source.md).
+3. **Jumlah label, komposisi kelas, dan ukuran kotak pembatas berbeda antarperiode pengambilan data.** Audit pada 352 pohon yang difoto Mei dan Juli mencatat perubahan jumlah tandan per pohon dari 9,89 menjadi 3,99, proporsi sisi tanpa kotak dari 1,1% menjadi 14,2%, kenaikan B1 sekitar 66%, dan penurunan B4 sekitar 85%. Angka ini merupakan bukti perbedaan data. Pengaruh pedoman anotasi, kelengkapan label, perubahan biologis, kamera, dan cara pengambilan gambar belum dapat ditentukan secara terpisah. Karena itu, selisih hasil antardataset belum dapat dianggap sebagai akibat penggunaan sensor kedalaman. [Audit dan koreksi interpretasi](../analisis/research_2026-09-06/report-source.md).
 
 Dataset Combined-1716 memuat 1.716 entri pohon dari dua sumber, dengan 352 identitas yang berulang antarsesi. Jumlah pohon fisik unik adalah 953 + 763 − 352 = **1.364**. Pada pembagian dataset gabungan, rekaman dengan identitas pohon yang sama dikelompokkan bersama. Namun, saat model diuji kembali pada dataset asal, daftar data pelatihannya tetap perlu diperiksa untuk memastikan pohon uji tidak pernah digunakan dalam pelatihan.
 
-Evaluasi detektor RGB 953 mencakup 141 pohon dan 588 citra. Konfigurasi empat sisi memakai 135 pohon, sehingga populasinya tidak identik dengan evaluasi detektor. Pipeline Panen historis memakai 132 pohon; audit menemukan tiga pohon kosong yang tidak disertakan. Evaluasi Depth 763 mencakup 110 pohon dan 440 citra. Dataset 352 adalah rilis lebih awal dengan 55 pohon uji, bukan nama lain untuk partisi uji 763. [Spesifikasi dataset 763](NEW763_BASELINE.md), [komposisi gabungan](EDA-COMBINED1716.md), [audit populasi](research_2026-09-06/report-source.md).
+Evaluasi detektor RGB 953 mencakup 141 pohon dan 588 citra. Konfigurasi empat sisi memakai 135 pohon, sehingga populasinya tidak identik dengan evaluasi detektor. Pipeline Panen historis memakai 132 pohon; audit menemukan tiga pohon kosong yang tidak disertakan. Evaluasi Depth 763 mencakup 110 pohon dan 440 citra. Dataset 352 adalah rilis lebih awal dengan 55 pohon uji, bukan nama lain untuk partisi uji 763. [Spesifikasi dataset 763](../analisis/NEW763_BASELINE.md), [komposisi gabungan](../analisis/EDA-COMBINED1716.md), [audit populasi](../analisis/research_2026-09-06/report-source.md).
 
 ---
 
@@ -80,17 +80,17 @@ Evaluasi detektor RGB 953 mencakup 141 pohon dan 588 citra. Konfigurasi empat si
 
 | Komponen | Status | Bukti |
 |---|---|---|
-| Data RGB dan kedalaman Orbbec + kalibrasi | Sudah | Pada diagnosis dataset 352, 95,1% piksel di dalam kotak tandan memiliki nilai kedalaman yang valid ([DIAGNOSIS-DEPTH.md](DIAGNOSIS-DEPTH.md)) |
-| Reproyeksi kedalaman ke citra RGB | Sudah | Pergeseran median 29 piksel dikoreksi ([NEW763_RGBD4_RESULTS.md](NEW763_RGBD4_RESULTS.md)) |
+| Data RGB dan kedalaman Orbbec + kalibrasi | Sudah | Pada diagnosis dataset 352, 95,1% piksel di dalam kotak tandan memiliki nilai kedalaman yang valid ([DIAGNOSIS-DEPTH.md](../analisis/DIAGNOSIS-DEPTH.md)) |
+| Reproyeksi kedalaman ke citra RGB | Sudah | Pergeseran median 29 piksel dikoreksi ([NEW763_RGBD4_RESULTS.md](../analisis/NEW763_RGBD4_RESULTS.md)) |
 | Tiga detektor | Sudah | RF-DETR-L mempunyai *mAP50* tertinggi pada tabel perbandingan utama; perbandingan berpasangan pada dataset 763 dan gabungan dilaporkan signifikan (`V2-E-038`) |
 | Detektor RGB+D dan fusi prediksi | Sudah | Manfaat belum konsisten (§6) |
-| WBF + *re-ranker* | Sudah | +0,0108 mAP50 signifikan (953); −0,0139 tidak signifikan (763) ([CI_SUMMARY.md](../results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md)) |
+| WBF + *re-ranker* | Sudah | +0,0108 mAP50 signifikan (953); −0,0139 tidak signifikan (763) ([CI_SUMMARY.md](../../results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md)) |
 | Pencocokan tandan antarfoto | Sudah | *Prior* arah putar: F1 0,398 → 0,649 (`PT-E-008`) |
 | Kelas per tandan | Sudah, belum memadai | Akurasi pada tandan yang ditemukan 74,42–81,62% |
 | Pencacahan per kelas | Sudah, bias besar | Rerata mutlak bias 18,78–19,62% |
-| Evaluasi uji + selang kepercayaan | Sudah | Bootstrap 2.000 ulangan ([recap.md §5](../metrics/recap.md)) |
-| Pemeriksaan kualitas foto | Belum | [HANDOFF.md](../HANDOFF.md) |
-| Pelaporan tingkat keyakinan prediksi | Belum final | [HANDOFF.md](../HANDOFF.md) |
+| Evaluasi uji + selang kepercayaan | Sudah | Bootstrap 2.000 ulangan ([recap.md §5](../../metrics/recap.md)) |
+| Pemeriksaan kualitas foto | Belum | [HANDOFF.md](../arsitektur/HANDOFF.md) |
+| Pelaporan tingkat keyakinan prediksi | Belum final | [HANDOFF.md](../arsitektur/HANDOFF.md) |
 | Uji pada pohon baru | Belum | Partisi uji sudah dibaca berulang (§10) |
 | Pengulangan lengkap konfigurasi terbaik | Sebagian | Solver GSP MILP tidak ditemukan; `V2-E-046` tidak tereproduksi |
 | Waktu pemrosesan pada perangkat sasaran | Belum terukur dalam sumber yang diperiksa | Kinerja komputasi pada perangkat mobile tidak dinilai dalam laporan ini |
@@ -109,12 +109,12 @@ Evaluasi detektor RGB 953 mencakup 141 pohon dan 588 citra. Konfigurasi empat si
 
 | AP50 per kelas | B1 | B2 | B3 | B4 | mAP50 |
 |---|---:|---:|---:|---:|---:|
-| YOLO26l, uji 953 ([boot_sel6_vs_sel5.json](../results/boot_sel6_vs_sel5.json)) | 0,7708 | 0,4479 | 0,6051 | 0,3506 | 0,5436 |
-| YOLO26s, uji 763 ([detector_matrix.json](../results/audit_forensik_2026-09-06/detector_matrix.json)) | 0,7268 | 0,6057 | 0,6480 | 0,2476 | 0,5570 |
+| YOLO26l, uji 953 ([boot_sel6_vs_sel5.json](../../results/boot_sel6_vs_sel5.json)) | 0,7708 | 0,4479 | 0,6051 | 0,3506 | 0,5436 |
+| YOLO26s, uji 763 ([detector_matrix.json](../../results/audit_forensik_2026-09-06/detector_matrix.json)) | 0,7268 | 0,6057 | 0,6480 | 0,2476 | 0,5570 |
 
 Pada uji RGB 953 dan Depth 763, skor lokalisasi tertinggi masing-masing 0,8419 dan 0,8783, sementara *mAP50* empat kelas tertinggi 0,6012 dan 0,6711. Nilai terbaik pada kedua tugas berasal dari konfigurasi yang berbeda. Selisih kedua skor tersebut tidak dapat digunakan untuk menghitung besarnya kesalahan klasifikasi pada satu model. Pola kesalahan kelas yang lebih spesifik disajikan melalui matriks kesalahan klasifikasi konfigurasi tetap pada §5.
 
-Angka RF-DETR-L 953 sebesar 0,6012 merupakan hasil historis. Bobot aslinya tidak tersedia dalam audit reproduksi; pelatihan ulang menghasilkan 0,5965. Nilai historis dipertahankan sebagai rekaman, tanpa disamakan dengan hasil bobot pengganti. [Hasil pelatihan ulang](../results/rfdetr_l_v2repro_953_retrain_2026-09-07.json).
+Angka RF-DETR-L 953 sebesar 0,6012 merupakan hasil historis. Bobot aslinya tidak tersedia dalam audit reproduksi; pelatihan ulang menghasilkan 0,5965. Nilai historis dipertahankan sebagai rekaman, tanpa disamakan dengan hasil bobot pengganti. [Hasil pelatihan ulang](../../results/rfdetr_l_v2repro_953_retrain_2026-09-07.json).
 
 ### 4.2 Perbandingan tiga arsitektur pada dataset masing-masing
 
@@ -126,9 +126,9 @@ Angka RF-DETR-L 953 sebesar 0,6012 merupakan hasil historis. Bobot aslinya tidak
 | RGB 763, pelatihan pada dataset 763 | 0,5163 | 0,5580 | 0,6129 |
 | RGB Combined-1716, uji gabungan | 0,5389 | 0,5745 | 0,5960 |
 
-Seluruh nilai merupakan *mAP50* empat kelas. Perbandingan arsitektur dibaca dalam satu baris; perbedaan antarbaris mencakup perbedaan pohon yang dievaluasi, jumlah data, atau jenis masukan model. Sumber daya dan pengaturan pelatihan tidak sama pada seluruh arsitektur. Sumber: [hasil awal 953](../results/perkelas_pycoco_v2repro.json), [hasil awal 352](LAPORAN-AKHIR.md), [hasil 763](NEW763_BASELINE.md), dan [rekap gabungan](../metrics/recap.md).
+Seluruh nilai merupakan *mAP50* empat kelas. Perbandingan arsitektur dibaca dalam satu baris; perbedaan antarbaris mencakup perbedaan pohon yang dievaluasi, jumlah data, atau jenis masukan model. Sumber daya dan pengaturan pelatihan tidak sama pada seluruh arsitektur. Sumber: [hasil awal 953](../../results/perkelas_pycoco_v2repro.json), [hasil awal 352](LAPORAN-AKHIR.md), [hasil 763](../analisis/NEW763_BASELINE.md), dan [rekap gabungan](../../metrics/recap.md).
 
-Pada dataset 763, RF-DETR-L menghasilkan *mAP50* 0,4460 pada DAMIMAS (52 pohon), 0,5182 pada MARIHAT (11 pohon), dan 0,6369 pada TOPAZ (47 pohon). RT-DETR-L mencatat 0,5380 pada MARIHAT. RF-DETR-L memperoleh skor tertinggi pada keseluruhan data, tetapi RT-DETR-L lebih tinggi pada MARIHAT. Selang kepercayaan untuk selisih skor per kelompok pengambilan data belum tersedia. [Hasil per kelompok pengambilan data](NEW763_BASELINE.md).
+Pada dataset 763, RF-DETR-L menghasilkan *mAP50* 0,4460 pada DAMIMAS (52 pohon), 0,5182 pada MARIHAT (11 pohon), dan 0,6369 pada TOPAZ (47 pohon). RT-DETR-L mencatat 0,5380 pada MARIHAT. RF-DETR-L memperoleh skor tertinggi pada keseluruhan data, tetapi RT-DETR-L lebih tinggi pada MARIHAT. Selang kepercayaan untuk selisih skor per kelompok pengambilan data belum tersedia. [Hasil per kelompok pengambilan data](../analisis/NEW763_BASELINE.md).
 
 ### 4.3 Kinerja seluruh sistem pada setiap pohon
 
@@ -148,9 +148,9 @@ Konfigurasi acuan tanggal 28 Agustus 2026 menggunakan tiga detektor `combined171
 | Rerata mutlak bias per kelas | 18,78% | 19,62% |
 | Tandan acuan per pohon | 9,94 | 5,08 |
 
-Selang kepercayaan 95% pada konfigurasi ini dihitung dengan bootstrap tingkat pohon sebanyak 2.000 ulangan ([953](../results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json), [Depth](../results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json), [recap.md §5](../metrics/recap.md)).
+Selang kepercayaan 95% pada konfigurasi ini dihitung dengan bootstrap tingkat pohon sebanyak 2.000 ulangan ([953](../../results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json), [Depth](../../results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json), [recap.md §5](../../metrics/recap.md)).
 
-![Ketepatan pencacahan](assets/monev-2026-09-15/01_ketepatan_pencacahan.png)
+![Ketepatan pencacahan](../assets/monev-2026-09-15/01_ketepatan_pencacahan.png)
 
 *Gambar 1. Ketepatan pencacahan per pohon.*
 
@@ -166,7 +166,7 @@ Perbedaan hasil pada kedua dataset belum menunjukkan pengaruh sensor kedalaman. 
 | GSP MILP (acuan) | 763 | **0,8534** | **81,6%** | **0,773** | **85,45%** | 19,62% |
 | *Prior* rotasi + Ridge (`V2-E-045`) | 763 | 0,8069 | 80,3% | 0,891 | 80,91% | **13,93%** |
 
-Konfigurasi acuan mempunyai skor *F1* deteksi tandan yang lebih tinggi dan MAE yang lebih rendah daripada konfigurasi lain pada tabel. Namun, hasil penghitungan ulang `V2-E-045` mempunyai bias jumlah per kelas yang lebih kecil. Pipeline Panen menggunakan jumlah pohon evaluasi yang berbeda. Sebagian nilai bias juga sedikit berbeda dari catatan awal karena dihitung ulang. Oleh karena itu, tabel ini belum membuktikan keunggulan satu konfigurasi pada semua ukuran kinerja. [Pemeriksaan ulang bias jumlah](../results/class_bias_v2e045_2026-09-07.json).
+Konfigurasi acuan mempunyai skor *F1* deteksi tandan yang lebih tinggi dan MAE yang lebih rendah daripada konfigurasi lain pada tabel. Namun, hasil penghitungan ulang `V2-E-045` mempunyai bias jumlah per kelas yang lebih kecil. Pipeline Panen menggunakan jumlah pohon evaluasi yang berbeda. Sebagian nilai bias juga sedikit berbeda dari catatan awal karena dihitung ulang. Oleh karena itu, tabel ini belum membuktikan keunggulan satu konfigurasi pada semua ukuran kinerja. [Pemeriksaan ulang bias jumlah](../../results/class_bias_v2e045_2026-09-07.json).
 
 Pengujian berpasangan tingkat pohon memberikan bukti peningkatan yang lebih spesifik:
 
@@ -178,7 +178,7 @@ Pengujian berpasangan tingkat pohon memberikan bukti peningkatan yang lebih spes
 | Pengurangan MAE, Depth | +0,1182 tandan | [−0,0364; +0,2636] | Belum signifikan |
 | Proporsi jumlah tepat, Depth | +10,91 poin persentase | [+0,89; +21,82] poin persentase | Signifikan |
 
-Analisis perbedaan menggunakan 5.000 pengambilan sampel ulang. Pada setiap ulangan, kedua konfigurasi dinilai menggunakan sampel pohon yang sama. Analisis ini berbeda dari penghitungan selang kepercayaan masing-masing konfigurasi dengan 2.000 ulangan pada tabel sebelumnya. Selang kepercayaan 95% untuk penurunan MAE mencakup nilai nol, sehingga penurunan tersebut belum signifikan secara statistik. [Hasil bootstrap berpasangan](../results/remote_eval_2026-08-28/ci_artifacts/e2e_paired_test.json).
+Analisis perbedaan menggunakan 5.000 pengambilan sampel ulang. Pada setiap ulangan, kedua konfigurasi dinilai menggunakan sampel pohon yang sama. Analisis ini berbeda dari penghitungan selang kepercayaan masing-masing konfigurasi dengan 2.000 ulangan pada tabel sebelumnya. Selang kepercayaan 95% untuk penurunan MAE mencakup nilai nol, sehingga penurunan tersebut belum signifikan secara statistik. [Hasil bootstrap berpasangan](../../results/remote_eval_2026-08-28/ci_artifacts/e2e_paired_test.json).
 
 ### 4.5 Hasil kandidat lain dan keterbatasan pengujiannya
 
@@ -195,7 +195,7 @@ Analisis perbedaan menggunakan 5.000 pengambilan sampel ulang. Pada setiap ulang
 
 ### 5.1 Tandan yang ditemukan terlewat dan salah diklasifikasikan
 
-![Jumlah tandan yang ditemukan dan diklasifikasikan dengan benar](assets/monev-2026-09-15/03_alur_kehilangan_tandan.png)
+![Jumlah tandan yang ditemukan dan diklasifikasikan dengan benar](../assets/monev-2026-09-15/03_alur_kehilangan_tandan.png)
 
 *Gambar 2. Jumlah tandan per tahap terhadap tandan acuan.*
 
@@ -204,7 +204,7 @@ Analisis perbedaan menggunakan 5.000 pengambilan sampel ulang. Pada setiap ulang
 
 ### 5.2 Kesalahan penentuan kelas kematangan
 
-![Matriks kesalahan klasifikasi per tandan](assets/monev-2026-09-15/04_matriks_konfusi.png)
+![Matriks kesalahan klasifikasi per tandan](../assets/monev-2026-09-15/04_matriks_konfusi.png)
 
 *Gambar 3. Matriks kesalahan klasifikasi per tandan acuan.*
 
@@ -216,7 +216,7 @@ Analisis perbedaan menggunakan 5.000 pengambilan sampel ulang. Pada setiap ulang
 
 ### 5.3 Jumlah total yang tepat belum menjamin ketepatan setiap kelas
 
-![Bias jumlah per kelas](assets/monev-2026-09-15/02_bias_kelas_rgb.png)
+![Bias jumlah per kelas](../assets/monev-2026-09-15/02_bias_kelas_rgb.png)
 
 *Gambar 4. Bias jumlah per kelas, RGB 953.*
 
@@ -230,13 +230,13 @@ Analisis perbedaan menggunakan 5.000 pengambilan sampel ulang. Pada setiap ulang
 
 Pada dataset 763, jumlah tandan acuan dalam matriks kesalahan klasifikasi adalah 558. Jumlah ini lebih kecil satu tandan daripada 559 yang digunakan dalam evaluasi deteksi tandan. Penyebab perbedaan tersebut belum diketahui.
 
-Jumlah total yang tepat belum menjamin bahwa sistem menghitung tandan yang benar. Pada 24 dari 37 pohon dengan jumlah tepat dalam dataset 953 dan 17 dari 49 pohon dalam dataset 763, tandan yang terlewat tergantikan oleh prediksi berlebih sehingga jumlah total tampak tepat. Galat ≥ 2 terjadi pada 49 dari 135 pohon (953) dan 16 dari 110 pohon (763). Pada dataset 763, sistem menghitung terlalu sedikit tandan pada 46 pohon dan terlalu banyak tandan pada 15 pohon ([`count_error_cancellation.json`](../results/audit_2026-09-06/count_error_cancellation.json)).
+Jumlah total yang tepat belum menjamin bahwa sistem menghitung tandan yang benar. Pada 24 dari 37 pohon dengan jumlah tepat dalam dataset 953 dan 17 dari 49 pohon dalam dataset 763, tandan yang terlewat tergantikan oleh prediksi berlebih sehingga jumlah total tampak tepat. Galat ≥ 2 terjadi pada 49 dari 135 pohon (953) dan 16 dari 110 pohon (763). Pada dataset 763, sistem menghitung terlalu sedikit tandan pada 46 pohon dan terlalu banyak tandan pada 15 pohon ([`count_error_cancellation.json`](../../results/audit_2026-09-06/count_error_cancellation.json)).
 
 ---
 
 ## 6. Kontribusi Sensor Kedalaman
 
-![Pengaruh penambahan kedalaman terhadap kinerja](assets/monev-2026-09-15/05_bukti_depth.png)
+![Pengaruh penambahan kedalaman terhadap kinerja](../assets/monev-2026-09-15/05_bukti_depth.png)
 
 *Gambar 5. Selisih berpasangan terhadap kontrol. Titik terisi menandakan selang kepercayaan 95% tidak mencakup nol.*
 
@@ -259,7 +259,7 @@ RGB+D berarti citra warna RGB ditambah data kedalaman; RGB+D4 menggunakan empat 
 
 1. **Bentuk permukaan yang terukur berkaitan dengan kelas kematangan.** Selisih kedalaman tandan terhadap sekitarnya berubah secara berurutan menurut kelas: +2,8 cm (B1) sampai −5,1 cm (B4); Kruskal–Wallis *H* = 99,8; *p* = 1,7 × 10⁻²¹.
 2. **Ketelitian nilai kedalaman per piksel terbatas.** Pada jarak 2,49 m, perubahan satu tingkat nilai kedalaman dalam format uint8 setara dengan 2,9 cm. Derau sensor berada di sekitar 2,5 cm, sedangkan rasio sinyal terhadap derau per piksel sekitar 0,3.
-3. **Persentase piksel valid dihitung pada wilayah yang berbeda.** Eksperimen RGB+D4 dataset 763 melaporkan piksel kedalaman valid sekitar 28,6–28,8% dari seluruh piksel citra warna. Diagnosis dataset 352 melaporkan 95,1% piksel valid di dalam kotak objek. Karena wilayah penghitungan dan datasetnya berbeda, kedua persentase tersebut tidak dapat dibandingkan langsung untuk menilai mutu sensor. [Protokol 763](NEW763_RGBD4_RESULTS.md), [diagnosis 352](DIAGNOSIS-DEPTH.md).
+3. **Persentase piksel valid dihitung pada wilayah yang berbeda.** Eksperimen RGB+D4 dataset 763 melaporkan piksel kedalaman valid sekitar 28,6–28,8% dari seluruh piksel citra warna. Diagnosis dataset 352 melaporkan 95,1% piksel valid di dalam kotak objek. Karena wilayah penghitungan dan datasetnya berbeda, kedua persentase tersebut tidak dapat dibandingkan langsung untuk menilai mutu sensor. [Protokol 763](../analisis/NEW763_RGBD4_RESULTS.md), [diagnosis 352](../analisis/DIAGNOSIS-DEPTH.md).
 4. **Belum terbukti bahwa informasi kedalaman seluruhnya sudah tersedia pada citra RGB.** Penambahan ringkasan statistik kedalaman menghasilkan akurasi yang sama dengan RGB saja pada pengklasifikasi yang diuji. Uji itu tidak membuktikan bahwa seluruh informasi kedalaman sudah terkandung dalam RGB atau tidak dapat dimanfaatkan oleh metode lain.
 
 ### 6.3 Kesimpulan pengujian sensor kedalaman
@@ -273,28 +273,28 @@ Bukti yang tersedia belum mendukung klaim peningkatan kinerja yang konsisten aki
 
 Uji 352 memuat 410 kotak pada 220 citra dari 55 pohon. Selang *mAP50* pada salah satu konfigurasi mempunyai lebar sekitar 0,12. Pengambilan sampel ulang pada eksperimen awal dilakukan per citra. Cara ini belum sepenuhnya memperhitungkan bahwa beberapa foto berasal dari pohon yang sama dan saling berkaitan. Laporan lama memperkirakan kebutuhan sekitar 4.000 kotak anotasi untuk mendeteksi selisih kinerja sebesar 0,03. Perkiraan tersebut bergantung pada asumsi perhitungan dan belum menjamin peluang 80% untuk mendeteksi peningkatan pada semua rancangan pengujian.
 
-Pada fusi prediksi 763, selisih estimasi titik YOLO26l adalah +0,0384 dan RT-DETR-L +0,0286. Nilai +0,0379 dan +0,0285 pada tabel merupakan rerata selisih hasil bootstrap. Selang kepercayaan 95% yang dilaporkan tidak mencakup nilai nol. Namun, pengaturan penggabungan prediksi dipilih menggunakan data validasi yang sama, sehingga hasilnya masih perlu dikonfirmasi pada data baru. Perbandingan dengan gabungan model RGB yang memakai sumber daya setara juga diperlukan. Tanpa pembanding tersebut, peningkatan akibat penggabungan beberapa model belum dapat dipisahkan dari manfaat kedalaman. [Hasil fusi](NEW763_RGBD4_RESULTS.md).
+Pada fusi prediksi 763, selisih estimasi titik YOLO26l adalah +0,0384 dan RT-DETR-L +0,0286. Nilai +0,0379 dan +0,0285 pada tabel merupakan rerata selisih hasil bootstrap. Selang kepercayaan 95% yang dilaporkan tidak mencakup nilai nol. Namun, pengaturan penggabungan prediksi dipilih menggunakan data validasi yang sama, sehingga hasilnya masih perlu dikonfirmasi pada data baru. Perbandingan dengan gabungan model RGB yang memakai sumber daya setara juga diperlukan. Tanpa pembanding tersebut, peningkatan akibat penggabungan beberapa model belum dapat dipisahkan dari manfaat kedalaman. [Hasil fusi](../analisis/NEW763_RGBD4_RESULTS.md).
 
 ---
 
 ## 7. Riwayat Pendekatan dan Hasil Eksperimen
 
-Riwayat eksperimen mencakup seri `V2-E`, `PT-E`, dan `AF-E`, serta 2.893 baris evaluasi pada gelombang validasi. Nomor ID tertinggi tidak diperlakukan sebagai jumlah eksperimen unik karena terdapat celah dan penggunaan ulang ID. Jumlah baris evaluasi juga tidak sama dengan jumlah replikasi independen. [Buku besar eksperimen](../metrics/07_buku_besar_eksperimen.md), [status gelombang validasi](../experiments/STATUS.md).
+Riwayat eksperimen mencakup seri `V2-E`, `PT-E`, dan `AF-E`, serta 2.893 baris evaluasi pada gelombang validasi. Nomor ID tertinggi tidak diperlakukan sebagai jumlah eksperimen unik karena terdapat celah dan penggunaan ulang ID. Jumlah baris evaluasi juga tidak sama dengan jumlah replikasi independen. [Buku besar eksperimen](../../metrics/07_buku_besar_eksperimen.md), [status gelombang validasi](../../experiments/STATUS.md).
 
 | Pendekatan | Varian | Hasil | ID eksperimen |
 |---|---|---|---|
 | Detektor | YOLO26l/s/m, RT-DETR-L, RF-DETR-L; 960–1.280 px | RF-DETR-L tertinggi pada tabel perbandingan utama; keunggulan statistik tercatat pada dataset 763 dan gabungan, bukan semua kondisi | `V2-E-001`, `017`, `034`–`038` |
 | Fusi kedalaman | Invers, Sobel `edge`, *mid-fusion*, monokular, lima kanal, RGBD4, *late fusion* | Belum terbukti meningkatkan kinerja secara konsisten pada data uji (§6) | `V2-E-005`–`011`, `024`, `027`–`032` |
-| Pascaproses deteksi | WBF, *re-ranker* 30–37 fitur, pengujian berbagai ambang dan resolusi | +0,0108 mAP50 signifikan (953); −0,0139 tidak signifikan (763) | `V2-E-019`, `039`; [MAP_BOOST.md](../results/remote_eval_2026-08-28/MAP_BOOST.md) |
+| Pascaproses deteksi | WBF, *re-ranker* 30–37 fitur, pengujian berbagai ambang dan resolusi | +0,0108 mAP50 signifikan (953); −0,0139 tidak signifikan (763) | `V2-E-019`, `039`; [MAP_BOOST.md](../../results/remote_eval_2026-08-28/MAP_BOOST.md) |
 | Pengklasifikasi | ConvNeXt, Swin, EfficientNetV2, ResNet-18, DINOv2; CE, CORAL, CORN; multi-tampak; model khusus untuk kelas kematangan berdekatan; MoE; *stacking*; ansambel | Akurasi per tandan 0,734–0,744; CORAL 0,3305 dan CORN 0,6983 | `PT-E-012`, `014`, `015`, `018`, `023`, `029`–`036`; `V2-E-015`, `044`, `046` |
-| Praproses warna | Hue, *sharpening*, CLAHE, *gray-world*, *white balance*, gamma, TTA | Tidak ada perbaikan menyeluruh | [HANDOFF.md](../HANDOFF.md) |
-| Resolusi citra terpotong (*crop*) | 32–320 px | Tidak ada peningkatan signifikan di atas acuan pada pengklasifikasi linear tanpa pelatihan ulang model pengekstraksi fitur | `V2-E-048` ([Pengujian pengaruh resolusi citra](ABLASI-ANGGARAN-PIKSEL.md)) |
+| Praproses warna | Hue, *sharpening*, CLAHE, *gray-world*, *white balance*, gamma, TTA | Tidak ada perbaikan menyeluruh | [HANDOFF.md](../arsitektur/HANDOFF.md) |
+| Resolusi citra terpotong (*crop*) | 32–320 px | Tidak ada peningkatan signifikan di atas acuan pada pengklasifikasi linear tanpa pelatihan ulang model pengekstraksi fitur | `V2-E-048` ([Pengujian pengaruh resolusi citra](../analisis/ABLASI-ANGGARAN-PIKSEL.md)) |
 | Pencocokan tandan antarfoto | Geometri, re-ID, GNN, *prior* arah putar, ExtraTrees, Hungarian, GSP MILP, *greedy*, 3D | *Prior* arah putar: F1 0,398 → 0,649; pelatihan menggunakan hasil deteksi: 0,1492 → 0,3788; metode 3D tidak menunjukkan manfaat | `PT-E-002`, `008`, `013`, `016`, `017`, `020`, `022`; `V2-E-043` |
 | Pencacahan | Ridge, CatBoost, meta-ansambel, rekonsiliasi | Perbaikan bergantung pada dataset, definisi jumlah, dan konfigurasi; MAE total tidak disamakan dengan makro-MAE kelas | `PT-E-004`, `026`, `028`; `V2-E-045` |
 | Data dan domain | Latih gabungan 953 + 352, Combined-1716, antarperiode pengambilan data | Model 763 pada uji 953: mAP50 0,1776 | `V2-E-021`, `035`, `040`–`042` |
 | Struktur pohon | Peringkat vertikal tandan (Spearman −0,616) | +0,0058 makro-F1 | `AF-E-003`, `009` |
 | Gelombang validasi | Pipeline V2, lintas lapis, *head* komposisi, *attention* | Tidak ada kandidat unggul di semua metrik | `V2-E-046`–`048` |
-| Pengujian ulang tanpa pelatihan tambahan | Pemeriksaan ulang kandidat pada potongan 384 px | mAP50 0,4470 terhadap 0,4647 (12 citra) | [val_12images.json](../results/verifikasi_lokal_beku_2026-09-08/val_12images.json) |
+| Pengujian ulang tanpa pelatihan tambahan | Pemeriksaan ulang kandidat pada potongan 384 px | mAP50 0,4470 terhadap 0,4647 (12 citra) | [val_12images.json](../../results/verifikasi_lokal_beku_2026-09-08/val_12images.json) |
 
 Penggunaan informasi arah pengambilan foto meningkatkan skor *F1* pencocokan tandan antarfoto sekitar 0,25 pada eksperimen terkait. Fusi dan pemeringkatan ulang memperbaiki sebagian metrik lokalisasi atau deteksi. Penggabungan empat kelas menjadi dua kelas menghasilkan tugas evaluasi yang lebih sederhana; selisih +0,2321 *mAP50* tidak dinilai sebagai peningkatan pada tugas empat kelas yang sama.
 
@@ -318,22 +318,22 @@ Pengaturan regularisasi, yang membatasi kerumitan pengklasifikasi, dipilih melal
 | Diubah langsung ke 288 × 288 piksel | 0,6510 | 0,6044 | Peningkatan makro-*F1* belum signifikan |
 | Diubah langsung ke 320 × 320 piksel | 0,6421 | 0,6047 | Peningkatan makro-*F1* belum signifikan |
 
-Selisih akurasi antara kondisi 96 dan 176 piksel adalah −0,0034, dengan selang kepercayaan 95% [−0,0240; +0,0184]. Selang ini mencakup nilai nol, sehingga selisihnya belum signifikan secara statistik. Hasil tersebut belum membuktikan bahwa kedua resolusi setara atau bahwa resolusi di atas 96 piksel tidak lagi bermanfaat. Kesimpulan hanya berlaku pada pengklasifikasi yang memakai ciri visual dari ConvNeXt-Tiny tanpa pelatihan ulang. Pengaruh resolusi ketika seluruh bobot model dilatih ulang belum diuji. [Laporan pengujian resolusi](ABLASI-ANGGARAN-PIKSEL.md), [data hasil pengujian](../results/ablasi_piksel_2026-09-10/ablasi_anggaran_piksel.json).
+Selisih akurasi antara kondisi 96 dan 176 piksel adalah −0,0034, dengan selang kepercayaan 95% [−0,0240; +0,0184]. Selang ini mencakup nilai nol, sehingga selisihnya belum signifikan secara statistik. Hasil tersebut belum membuktikan bahwa kedua resolusi setara atau bahwa resolusi di atas 96 piksel tidak lagi bermanfaat. Kesimpulan hanya berlaku pada pengklasifikasi yang memakai ciri visual dari ConvNeXt-Tiny tanpa pelatihan ulang. Pengaruh resolusi ketika seluruh bobot model dilatih ulang belum diuji. [Laporan pengujian resolusi](../analisis/ABLASI-ANGGARAN-PIKSEL.md), [data hasil pengujian](../../results/ablasi_piksel_2026-09-10/ablasi_anggaran_piksel.json).
 
 ---
 
 ## 8. Peluang Perbaikan Model dan Capaian pada Tugas yang Lebih Sederhana
 
-![Hasil model dan simulasi perbaikan dengan label acuan](assets/monev-2026-09-15/06_capaian_dan_diagnostik.png)
+![Hasil model dan simulasi perbaikan dengan label acuan](../assets/monev-2026-09-15/06_capaian_dan_diagnostik.png)
 
 *Gambar 6. mAP50 pada data uji 953. Batang berarsir menunjukkan hasil simulasi yang menggunakan label acuan untuk memperbaiki atau memilih prediksi. Nilainya belum dapat dicapai oleh sistem secara otomatis.*
 
 | Klaim | Bukti | Status |
 |---|---|---|
-| mAP50 empat kelas maksimal 0,6569 | Satu pengklasifikasi ConvNeXt (akurasi per foto 0,6612) pada kotak acuan ([exp_ceiling.log](../logs_ringkas/audit_forensik_2026-09-06/exp_ceiling.log)) | Belum terbukti |
+| mAP50 empat kelas maksimal 0,6569 | Satu pengklasifikasi ConvNeXt (akurasi per foto 0,6612) pada kotak acuan ([exp_ceiling.log](../../logs_ringkas/audit_forensik_2026-09-06/exp_ceiling.log)) | Belum terbukti |
 | Target mAP50 0,85 memerlukan akurasi klasifikasi 0,90 | Simulasi dengan skor buatan | Hanya berlaku pada simulasi |
 | Resolusi citra terpotong lebih tinggi membantu | Peningkatan tidak signifikan ketika bobot pengekstraksi fitur tidak dilatih ulang (§7.1) | Belum didukung dalam protokol ini |
-| Prediksi yang benar terdapat di antara kandidat hasil deteksi | Pemilihan prediksi menggunakan label acuan 0,9752; penggantian kelas 0,7944 ([BUKTI-BATAS-KOREKSI-MAP50.md](BUKTI-BATAS-KOREKSI-MAP50.md)) | Didukung; pemilihan otomatis belum tersedia |
+| Prediksi yang benar terdapat di antara kandidat hasil deteksi | Pemilihan prediksi menggunakan label acuan 0,9752; penggantian kelas 0,7944 ([BUKTI-BATAS-KOREKSI-MAP50.md](../analisis/BUKTI-BATAS-KOREKSI-MAP50.md)) | Didukung; pemilihan otomatis belum tersedia |
 | Pengujian ulang tanpa pelatihan tambahan membantu | 12 citra validasi: 0,4470 terhadap 0,4647 | Tidak lebih baik |
 | Ansambel dapat mencapai 0,80 per tandan | Rentang akurasi 0,734–0,744; *oracle* 0,8739; korelasi keyakinan +0,1185 | Label acuan dapat digunakan untuk memilih model yang jawabannya benar; cara pemilihan otomatis belum terbukti |
 
@@ -353,11 +353,11 @@ Target resmi dalam proposal hibah tidak ditemukan pada dokumen repositori yang d
 
 | Target | Sumber | Capaian | Status |
 |---|---|---|---|
-| mAP50 empat kelas ≥ 0,75 dan ≥ 0,85 | [BUKTI-BATAS-KOREKSI-MAP50.md](BUKTI-BATAS-KOREKSI-MAP50.md), [report-source.md](research_2026-09-06/report-source.md) | 0,6012 (953); 0,6711 (763) | Belum |
-| Akurasi kelas sekitar 75% | [HANDOFF.md](../HANDOFF.md) | 74,42% [71,12%; 77,35%] (953); 81,62% (763); hanya tandan yang ditemukan | 953 belum pasti; 763 tercapai |
-| Lokalisasi sekitar 90% | [HANDOFF.md](../HANDOFF.md) | AP50 0,8419 (953); 0,8783 (763) | Belum |
-| Akurasi per tandan 0,80 | [pipeline-pertandan/STATUS.md](../pipeline-pertandan/STATUS.md) | 0,7439 | Belum |
-| Konsistensi pencacahan > 95% | [report-source.md](research_2026-09-06/report-source.md) | Total ±1: 63,70% (953), 85,45% (763); B1 ±1: 97,0% | Hanya B1 |
+| mAP50 empat kelas ≥ 0,75 dan ≥ 0,85 | [BUKTI-BATAS-KOREKSI-MAP50.md](../analisis/BUKTI-BATAS-KOREKSI-MAP50.md), [report-source.md](../analisis/research_2026-09-06/report-source.md) | 0,6012 (953); 0,6711 (763) | Belum |
+| Akurasi kelas sekitar 75% | [HANDOFF.md](../arsitektur/HANDOFF.md) | 74,42% [71,12%; 77,35%] (953); 81,62% (763); hanya tandan yang ditemukan | 953 belum pasti; 763 tercapai |
+| Lokalisasi sekitar 90% | [HANDOFF.md](../arsitektur/HANDOFF.md) | AP50 0,8419 (953); 0,8783 (763) | Belum |
+| Akurasi per tandan 0,80 | [pipeline-pertandan/STATUS.md](../../pipeline-pertandan/STATUS.md) | 0,7439 | Belum |
+| Konsistensi pencacahan > 95% | [report-source.md](../analisis/research_2026-09-06/report-source.md) | Total ±1: 63,70% (953), 85,45% (763); B1 ±1: 97,0% | Hanya B1 |
 
 Akurasi kelas pada tandan yang ditemukan dalam dataset 953 berada di bawah 75%, tetapi selang kepercayaannya mencakup ambang tersebut. Karena itu, belum dapat dipastikan secara statistik apakah akurasi pada populasi yang diwakili data berada di atas atau di bawah 75%. Pada dataset Depth 763, nilai yang tercatat melampaui 75%, dengan keterbatasan data uji yang dijelaskan pada §10. Kedua angka hanya menilai tandan yang berhasil dicocokkan dengan acuan. Repositori tidak memuat kriteria penerimaan industri atau target resmi hibah yang dapat digunakan untuk menyatakan kelulusan sistem.
 
@@ -366,19 +366,19 @@ Akurasi kelas pada tandan yang ditemukan dalam dataset 953 berada di bawah 75%, 
 ## 10. Keterbatasan Data Pengujian dan Keandalan Kesimpulan
 
 1. **Data uji digunakan berulang.** Hasil menggambarkan kinerja pada pohon yang telah dievaluasi. Penggunaan data uji berulang dalam pengembangan membatasi kekuatannya sebagai bukti pada data yang belum pernah digunakan. Kinerja pada periode pengambilan data baru belum dipastikan.
-2. **Sebagian pohon uji Depth berpotensi masuk ke data pengembangan.** Pada skrip penyusunan dataset gabungan yang diperiksa, 39 pohon dari data uji Depth dimasukkan ke data latih dan 5 ke data validasi. Konfigurasi terbaik pada Depth menggunakan detektor `combined1716`. Namun, belum dapat dipastikan apakah bobot detektor yang dievaluasi dilatih menggunakan pohon-pohon tersebut ([report-source.md §4](research_2026-09-06/report-source.md)).
+2. **Sebagian pohon uji Depth berpotensi masuk ke data pengembangan.** Pada skrip penyusunan dataset gabungan yang diperiksa, 39 pohon dari data uji Depth dimasukkan ke data latih dan 5 ke data validasi. Konfigurasi terbaik pada Depth menggunakan detektor `combined1716`. Namun, belum dapat dipastikan apakah bobot detektor yang dievaluasi dilatih menggunakan pohon-pohon tersebut ([report-source.md §4](../analisis/research_2026-09-06/report-source.md)).
 3. **Sebagian data latih dan data uji pada eksperimen lama memuat pohon yang sama.** Sebanyak 122 dari 141 pohon uji 953 terpakai pada prapelatihan `agn953_full`; evaluasi lanjutan kemudian menggunakan 19 pohon yang tidak termasuk dalam prapelatihan tersebut. Sebanyak 44 dari 55 pohon uji 352 juga berada dalam partisi latih 953. Evaluasi lanjutan pada sebagian data tidak menghapus masalah kebocoran pada hasil pengujian sebelumnya (`V2-E-025`, `V2-E-033`).
 4. **Penyebab perbedaan antarperiode pengambilan data belum dipastikan.** Jumlah label, komposisi kelas, dan ukuran kotak berubah. Pengaruh pedoman anotasi, kelengkapan label, perubahan biologis, dan cara pengambilan gambar belum diukur secara terpisah (§2).
 5. **Program evaluasi masih memiliki keterbatasan.** Skor F1 deteksi tandan belum memeriksa apakah seluruh kotak dalam satu kelompok berasal dari tandan yang sama. Program evaluasi Pipeline Panen tidak menyertakan tiga pohon yang tercatat kosong. Program evaluasi juga mengalami galat ketika tidak ada prediksi.
-6. **Dampak kesalahan implementasi belum diukur.** Pemeriksaan kode menemukan masalah pada normalisasi skor WBF, pemeringkatan kelompok deteksi tanpa probabilitas dari modul klasifikasi, pemeriksaan identitas kandidat deteksi, penerapan bobot kelas ExtraTrees dua kali, serta normalisasi citra BGR menggunakan statistik RGB ([`implementation_probes.json`](../results/audit_2026-09-06/implementation_probes.json)).
+6. **Dampak kesalahan implementasi belum diukur.** Pemeriksaan kode menemukan masalah pada normalisasi skor WBF, pemeringkatan kelompok deteksi tanpa probabilitas dari modul klasifikasi, pemeriksaan identitas kandidat deteksi, penerapan bobot kelas ExtraTrees dua kali, serta normalisasi citra BGR menggunakan statistik RGB ([`implementation_probes.json`](../../results/audit_2026-09-06/implementation_probes.json)).
 7. **Sebagian hasil belum dapat diulang dengan lengkap.** Bobot asli RT-DETR-L dan RF-DETR-L pada dataset 953 tidak tersedia. Pelatihan ulang menghasilkan 0,5718 dan 0,5965, sedangkan hasil awalnya 0,5781 dan 0,6012. `link_global_setpartition.py` tidak ditemukan, dan `V2-E-046` tidak tereproduksi.
 8. **Definisi kelas tidak konsisten.** `DATASET.md` menyebut B1 lewat matang dan B2 matang optimal, sedangkan audit mengutip kartu dataset yang menyebut B1 tahap panen optimal dan B2 transisi. Definisi ini perlu dikonfirmasi ke pemilik data.
 9. **Beberapa dokumen memuat angka atau kesimpulan yang perlu dikoreksi.**
-   - [LAPORAN-AKHIR.md](LAPORAN-AKHIR.md) dan [README.md](../README.md) menulis "terbukti meningkatkan lokalisasi", padahal selang kepercayaan 95% untuk selisihnya mencakup nilai nol, sehingga peningkatannya belum signifikan secara statistik.
-   - [AUDIT-FORENSIK-2026-09-06.md §1](AUDIT-FORENSIK-2026-09-06.md) menulis target empat kelas "tidak terjangkau", padahal belum terbukti.
-   - [`metrics/07_buku_besar_eksperimen.md`](../metrics/07_buku_besar_eksperimen.md) mencantumkan selang `V2-E-030` dan `V2-E-031` yang berbeda dari sumber: [−0,0270; +0,0739] ([`results/boot_sel3_vs_sel1.json`](../results/boot_sel3_vs_sel1.json)) dan [−0,1038; −0,0015] ([`results/boot_sel4_vs_sel2.json`](../results/boot_sel4_vs_sel2.json)).
+   - [LAPORAN-AKHIR.md](LAPORAN-AKHIR.md) dan [README.md](../../README.md) menulis "terbukti meningkatkan lokalisasi", padahal selang kepercayaan 95% untuk selisihnya mencakup nilai nol, sehingga peningkatannya belum signifikan secara statistik.
+   - [AUDIT-FORENSIK-2026-09-06.md §1](../analisis/AUDIT-FORENSIK-2026-09-06.md) menulis target empat kelas "tidak terjangkau", padahal belum terbukti.
+   - [`metrics/07_buku_besar_eksperimen.md`](../../metrics/07_buku_besar_eksperimen.md) mencantumkan selang `V2-E-030` dan `V2-E-031` yang berbeda dari sumber: [−0,0270; +0,0739] ([`results/boot_sel3_vs_sel1.json`](../../results/boot_sel3_vs_sel1.json)) dan [−0,1038; −0,0015] ([`results/boot_sel4_vs_sel2.json`](../../results/boot_sel4_vs_sel2.json)).
    - ID `V2-E-048` dipakai dua kali (28 Agustus dan 10 September 2026).
-   - [README.md](../README.md) mencantumkan AP50 0,8372; nilai terkoreksi 0,8350.
+   - [README.md](../../README.md) mencantumkan AP50 0,8372; nilai terkoreksi 0,8350.
 
 ---
 
@@ -433,31 +433,31 @@ Penelitian telah menghasilkan sistem deteksi, klasifikasi, dan pencacahan besert
 | B3 | Matang awal | Ungu kemerahan kehitaman | 107 px |
 | B4 | Mentah | Hitam kehijauan, di sela pelepah | 93 px |
 
-Sumber: [DATASET.md](DATASET.md), [recap.md §4](../metrics/recap.md). Definisi B1 dan B2 perlu dikonfirmasi (§10 butir 8).
+Sumber: [DATASET.md](../panduan/DATASET.md), [recap.md §4](../../metrics/recap.md). Definisi B1 dan B2 perlu dikonfirmasi (§10 butir 8).
 
 ## Lampiran C Sumber Data dan Dokumen Pendukung
 
 | Sumber | Isi |
 |---|---|
-| [Konfigurasi acuan RGB 953](../results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json) | Metrik, matriks kesalahan klasifikasi, dan ringkasan 135 pohon |
-| [Konfigurasi acuan Depth 763](../results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json) | Metrik, matriks kesalahan klasifikasi, dan ringkasan 110 pohon |
-| [Rekap seluruh konfigurasi](../metrics/recap.md) | Perbandingan, bias kelas, dan audit reproduksi |
-| [Bootstrap konfigurasi berpasangan](../results/remote_eval_2026-08-28/ci_artifacts/e2e_paired_test.json) | Selisih terhadap V2-E-045; 5.000 ulangan |
-| [Bootstrap pemeringkat ulang](../results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md) | Selisih lokalisasi dan deteksi empat kelas |
-| [Kesalahan yang saling meniadakan pada jumlah total](../results/audit_2026-09-06/count_error_cancellation.json) | Pohon dengan jumlah tepat tetapi identitas tidak tepat |
-| [Bootstrap lokalisasi kedalaman](../results/bootstrap_lokalisasi.json) | Uji berpasangan pada 352 |
-| [Bootstrap deteksi kedalaman](../results/bootstrap_map_awal.json) | Deteksi empat kelas pada 352 |
-| [Uji monokular 953](../results/boot_sel6_vs_sel5.json) | RGB dengan kedalaman monokular terhadap RGB |
-| [Uji monokular 352](../results/boot_sel3_vs_sel1.json) | RGB dengan kedalaman monokular terhadap RGB |
-| [Uji lima kanal](../results/boot_sel4_vs_sel2.json) | Penambahan estimasi kedalaman dari RGB pada masukan yang sudah memakai sensor |
-| [Hasil RGB+D4](NEW763_RGBD4_RESULTS.md) | Fusi masukan dan fusi prediksi pada validasi 763 |
-| [Diagnosis kedalaman](DIAGNOSIS-DEPTH.md) | Karakteristik relief dan fitur pada dataset 352 |
-| [Matriks audit detektor](../results/audit_forensik_2026-09-06/detector_matrix.json) | Hasil empat, dua, dan satu kelas |
-| [Koreksi berbantuan anotasi](BUKTI-BATAS-KOREKSI-MAP50.md) | Simulasi perbaikan pada kumpulan prediksi yang sama dan keterbatasannya |
-| [Pengujian ulang tanpa pelatihan tambahan](../results/verifikasi_lokal_beku_2026-09-08/val_12images.json) | Pengujian terbatas pada 12 citra validasi |
-| [Pengujian pengaruh resolusi citra](ABLASI-ANGGARAN-PIKSEL.md) | Klasifikasi dengan variasi resolusi citra tanpa melatih ulang ConvNeXt-Tiny |
-| [Pemeriksaan metode evaluasi dan implementasi](research_2026-09-06/report-source.md) | Koreksi kesimpulan audit serta batas evaluator |
-| [Log eksperimen utama](../experiments/EKSPERIMEN.md) | Rekaman eksperimen V2-E |
-| [Log eksperimen per tandan](../pipeline-pertandan/EKSPERIMEN.md) | Rekaman eksperimen PT-E |
-| [Buku besar eksperimen](../metrics/07_buku_besar_eksperimen.md) | Indeks seri V2-E, PT-E, dan AF-E |
-| [Verifikasi angka laporan](assets/monev-2026-09-15/verifikasi_angka.json) | Aritmetika, hash sumber, dan selisih jumlah antarringkasan evaluasi |
+| [Konfigurasi acuan RGB 953](../../results/remote_eval_2026-08-28/gsp_artifacts/953/results_test_locked.json) | Metrik, matriks kesalahan klasifikasi, dan ringkasan 135 pohon |
+| [Konfigurasi acuan Depth 763](../../results/remote_eval_2026-08-28/gsp_artifacts/depth/results_test_locked.json) | Metrik, matriks kesalahan klasifikasi, dan ringkasan 110 pohon |
+| [Rekap seluruh konfigurasi](../../metrics/recap.md) | Perbandingan, bias kelas, dan audit reproduksi |
+| [Bootstrap konfigurasi berpasangan](../../results/remote_eval_2026-08-28/ci_artifacts/e2e_paired_test.json) | Selisih terhadap V2-E-045; 5.000 ulangan |
+| [Bootstrap pemeringkat ulang](../../results/remote_eval_2026-08-28/ci_artifacts/CI_SUMMARY.md) | Selisih lokalisasi dan deteksi empat kelas |
+| [Kesalahan yang saling meniadakan pada jumlah total](../../results/audit_2026-09-06/count_error_cancellation.json) | Pohon dengan jumlah tepat tetapi identitas tidak tepat |
+| [Bootstrap lokalisasi kedalaman](../../results/bootstrap_lokalisasi.json) | Uji berpasangan pada 352 |
+| [Bootstrap deteksi kedalaman](../../results/bootstrap_map_awal.json) | Deteksi empat kelas pada 352 |
+| [Uji monokular 953](../../results/boot_sel6_vs_sel5.json) | RGB dengan kedalaman monokular terhadap RGB |
+| [Uji monokular 352](../../results/boot_sel3_vs_sel1.json) | RGB dengan kedalaman monokular terhadap RGB |
+| [Uji lima kanal](../../results/boot_sel4_vs_sel2.json) | Penambahan estimasi kedalaman dari RGB pada masukan yang sudah memakai sensor |
+| [Hasil RGB+D4](../analisis/NEW763_RGBD4_RESULTS.md) | Fusi masukan dan fusi prediksi pada validasi 763 |
+| [Diagnosis kedalaman](../analisis/DIAGNOSIS-DEPTH.md) | Karakteristik relief dan fitur pada dataset 352 |
+| [Matriks audit detektor](../../results/audit_forensik_2026-09-06/detector_matrix.json) | Hasil empat, dua, dan satu kelas |
+| [Koreksi berbantuan anotasi](../analisis/BUKTI-BATAS-KOREKSI-MAP50.md) | Simulasi perbaikan pada kumpulan prediksi yang sama dan keterbatasannya |
+| [Pengujian ulang tanpa pelatihan tambahan](../../results/verifikasi_lokal_beku_2026-09-08/val_12images.json) | Pengujian terbatas pada 12 citra validasi |
+| [Pengujian pengaruh resolusi citra](../analisis/ABLASI-ANGGARAN-PIKSEL.md) | Klasifikasi dengan variasi resolusi citra tanpa melatih ulang ConvNeXt-Tiny |
+| [Pemeriksaan metode evaluasi dan implementasi](../analisis/research_2026-09-06/report-source.md) | Koreksi kesimpulan audit serta batas evaluator |
+| [Log eksperimen utama](../../experiments/EKSPERIMEN.md) | Rekaman eksperimen V2-E |
+| [Log eksperimen per tandan](../../pipeline-pertandan/EKSPERIMEN.md) | Rekaman eksperimen PT-E |
+| [Buku besar eksperimen](../../metrics/07_buku_besar_eksperimen.md) | Indeks seri V2-E, PT-E, dan AF-E |
+| [Verifikasi angka laporan](../assets/monev-2026-09-15/verifikasi_angka.json) | Aritmetika, hash sumber, dan selisih jumlah antarringkasan evaluasi |

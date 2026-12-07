@@ -229,9 +229,9 @@ def ubah(md: str, gambar_awalan: str) -> tuple[str, list[tuple[str, str]]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sumber", default="docs/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md")
+    ap.add_argument("--sumber", default="docs/laporan/LAPORAN-KINERJA-PENCACAHAN-2026-09-16.md")
     ap.add_argument("--keluaran", default="docs/assets/artefak/laporan.html")
-    ap.add_argument("--gambar-awalan", default="assets/")
+    ap.add_argument("--gambar-awalan", default="../laporan-pencacahan-2026-09-16/")
     arg = ap.parse_args()
 
     md = Path(arg.sumber).read_text(encoding="utf-8")

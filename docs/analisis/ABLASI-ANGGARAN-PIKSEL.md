@@ -77,7 +77,7 @@ sekadar interpolasi.
 
 ## 3. Temuan Empiris Terukur
 
-![Kurva ablasi anggaran piksel](../results/ablasi_piksel_2026-09-10/kurva_ablasi_anggaran_piksel.png)
+![Kurva ablasi anggaran piksel](../../results/ablasi_piksel_2026-09-10/kurva_ablasi_anggaran_piksel.png)
 
 Seluruh selisih dihitung berpasangan terhadap kondisi acuan `A176`, yang meniru
 konfigurasi `ftS`. Selang kepercayaan berasal dari 2.000 ulangan bootstrap yang
@@ -205,8 +205,8 @@ python scripts/ablasi_anggaran_piksel.py probe    # probe linear + bootstrap
 
 | Artefak | Kandungan |
 |---|---|
-| [`scripts/ablasi_anggaran_piksel.py`](../scripts/ablasi_anggaran_piksel.py) | Skrip tiga tahap, seluruhnya CPU |
-| [`results/ablasi_piksel_2026-09-10/ablasi_anggaran_piksel.json`](../results/ablasi_piksel_2026-09-10/ablasi_anggaran_piksel.json) | Metrik seluruh kondisi, $C$ terpilih, skor lipatan silang, selang kepercayaan |
-| [`results/ablasi_piksel_2026-09-10/sisi_crop_native.json`](../results/ablasi_piksel_2026-09-10/sisi_crop_native.json) | Distribusi sisi citra terpotong resolusi asli |
-| [`results/ablasi_piksel_2026-09-10/distribusi_ukuran_kotak.json`](../results/ablasi_piksel_2026-09-10/distribusi_ukuran_kotak.json) | Distribusi sisi kotak pembatas per partisi dan per kelas |
-| [`results/ablasi_piksel_2026-09-10/kurva_ablasi_anggaran_piksel.png`](../results/ablasi_piksel_2026-09-10/kurva_ablasi_anggaran_piksel.png) | Kurva kedua percobaan |
+| [`scripts/ablasi_anggaran_piksel.py`](../../scripts/ablasi_anggaran_piksel.py) | Skrip tiga tahap, seluruhnya CPU |
+| [`results/ablasi_piksel_2026-09-10/ablasi_anggaran_piksel.json`](../../results/ablasi_piksel_2026-09-10/ablasi_anggaran_piksel.json) | Metrik seluruh kondisi, $C$ terpilih, skor lipatan silang, selang kepercayaan |
+| [`results/ablasi_piksel_2026-09-10/sisi_crop_native.json`](../../results/ablasi_piksel_2026-09-10/sisi_crop_native.json) | Distribusi sisi citra terpotong resolusi asli |
+| [`results/ablasi_piksel_2026-09-10/distribusi_ukuran_kotak.json`](../../results/ablasi_piksel_2026-09-10/distribusi_ukuran_kotak.json) | Distribusi sisi kotak pembatas per partisi dan per kelas |
+| [`results/ablasi_piksel_2026-09-10/kurva_ablasi_anggaran_piksel.png`](../../results/ablasi_piksel_2026-09-10/kurva_ablasi_anggaran_piksel.png) | Kurva kedua percobaan |

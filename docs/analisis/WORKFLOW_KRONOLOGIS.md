@@ -95,8 +95,8 @@ timeline
   | RF-DETR-L | 35,7 juta | **0,6012** | 0,6038 | $−0,0026$ | **0,2747** |
 
 - **Keputusan Metodologis**: Konfigurasi arsitektur divalidasi dan diresmikan sebagai *baseline* pembanding deteksi visual RGB untuk seluruh fase berikutnya.
-- **Batasan Validitas & Audit**: Bobot checkpoint disimpan di [`models/yolo26l_e60_i1280_v2repro/best.pt`](file:///D:/Work/Assisten-Dosen/project-expertise/models/yolo26l_e60_i1280_v2repro/best.pt).
-- **Artefak Data & Log Pendukung**: [`results/perkelas_pycoco_v2repro.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/perkelas_pycoco_v2repro.json) · [`scripts/eval_all_pycoco_v2repro.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/eval_all_pycoco_v2repro.py)
+- **Batasan Validitas & Audit**: Bobot checkpoint disimpan di [`models/yolo26l_e60_i1280_v2repro/best.pt`](../../models/yolo26l_e60_i1280_v2repro/best.pt).
+- **Artefak Data & Log Pendukung**: [`results/perkelas_pycoco_v2repro.json`](../../results/perkelas_pycoco_v2repro.json) · [`scripts/eval_all_pycoco_v2repro.py`](../../scripts/eval_all_pycoco_v2repro.py)
 
 ---
 
@@ -107,7 +107,7 @@ timeline
   RF-DETR-L mencatat $\text{Tree }\pm 1\text{ Acc}$ tertinggi (**36,17%**) dan *Macro MAE* terendah (**0,993**), disusul RT-DETR-L ($0,997$) dan YOLO26l ($1,090$). Namun, tidak ada model yang melampaui $\text{Class }\pm 1\text{ Acc}$ *baseline* YOLO26m ($77,48\%$).
 - **Keputusan Metodologis**: Menetapkan bahwa detektor terbaik secara $mAP50$ belum tentu otomatis menghasilkan akurasi pencacahan terbaik.
 - **Batasan Validitas & Audit**: Kelas matang awal B3 tetap menjadi kelas terlemah di semua detektor ($\text{Class }\pm 1\text{ Acc} = 48,2\%\text{--}60,3\%$).
-- **Artefak Data & Log Pendukung**: [`results/counting_v2repro.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/counting_v2repro.json)
+- **Artefak Data & Log Pendukung**: [`results/counting_v2repro.json`](../../results/counting_v2repro.json)
 
 ---
 
@@ -116,7 +116,7 @@ timeline
 - **Rancangan Eksperimen**: Pelatihan 3 arsitektur detektor pada dataset SawitMVC-Depth (352 pohon: 245 latih / 52 validasi / 55 uji; 1.408 citra, resolusi $1.280 \times 800$) modalitas RGB murni.
 - **Temuan Empiris Terukur**: Urutan performa relatif konsisten: RF-DETR-L ($mAP50 = \mathbf{0,4544}$) > RT-DETR-L ($0,4343$) > YOLO26l ($0,3606$). Nilai absolut lebih rendah akibat ukuran dataset yang lebih kecil.
 - **Keputusan Metodologis**: Ditetapkan sebagai *baseline* pembanding modalitas RGB untuk subset 352 pohon.
-- **Batasan Validitas & Audit**: [`results/perkelas_pycoco_rgb352.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/perkelas_pycoco_rgb352.json)
+- **Batasan Validitas & Audit**: [`results/perkelas_pycoco_rgb352.json`](../../results/perkelas_pycoco_rgb352.json)
 
 ---
 
@@ -125,7 +125,7 @@ timeline
 - **Rancangan Eksperimen**: Evaluasi pencacahan *Ridge +* $F_{all}$ pada split uji 55 pohon SawitMVC-Depth RGB.
 - **Temuan Empiris Terukur**: RT-DETR-L mencatat $\text{Class }\pm 1\text{ Acc}$ tertinggi (**90,91%**) dan *Macro MAE* terendah (**0,532**), mengungguli YOLO26l ($89,55\%$) dan RF-DETR-L ($88,18\%$).
 - **Keputusan Metodologis**: Memperkuat temuan bahwa pemeringkatan deteksi tidak berbanding lurus dengan pencacahan.
-- **Batasan Validitas & Audit**: [`results/counting_rgb352.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/counting_rgb352.json)
+- **Batasan Validitas & Audit**: [`results/counting_rgb352.json`](../../results/counting_rgb352.json)
 
 ---
 
@@ -135,7 +135,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Penambahan depth 4-kanal konvensional **mengalami penurunan performa** pada RT-DETR-L ($mAP50 = 0,3877$ vs $0,4343$, $\Delta = \mathbf{−0,0466}$) dan RF-DETR-L ($mAP50 = 0,4186$ vs $0,4544$, $\Delta = \mathbf{−0,0358}$). Hanya YOLO26l yang mengalami sedikit kenaikan ($mAP50 = 0,3919$ vs $0,3606$, $\Delta = +0,0313$).
 - **Keputusan Metodologis**: Metode *early fusion* invers konvensional dinyatakan **gugur**.
-- **Batasan Validitas & Audit**: [`results/perkelas_pycoco_rgbd352.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/perkelas_pycoco_rgbd352.json)
+- **Batasan Validitas & Audit**: [`results/perkelas_pycoco_rgbd352.json`](../../results/perkelas_pycoco_rgbd352.json)
 
 ---
 
@@ -145,7 +145,7 @@ timeline
 - **Temuan Empiris Terukur**:
   $\text{Class }\pm 1\text{ Acc}$ turun pada YOLO26l ($87,73\%$ vs $89,55\%$) dan RT-DETR-L ($88,64\%$ vs $90,91\%$), serta konstan pada RF-DETR-L ($88,18\%$). Bootstrap menunjukkan selang kepercayaan mencakup nilai nol ($P(\text{RGBD} > \text{RGB}) = 5,6\%\text{--}47,3\%$).
 - **Keputusan Metodologis**: Membuktikan bahwa perbaikan minor deteksi YOLO26l tidak bertransfer ke perbaikan pencacahan.
-- **Batasan Validitas & Audit**: [`results/counting_rgbd352.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/counting_rgbd352.json) · [`results/bootstrap_ci_352.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/bootstrap_ci_352.json)
+- **Batasan Validitas & Audit**: [`results/counting_rgbd352.json`](../../results/counting_rgbd352.json) · [`results/bootstrap_ci_352.json`](../../results/bootstrap_ci_352.json)
 
 ---
 
@@ -157,7 +157,7 @@ timeline
   2. *Early fusion* naif depth 4-kanal tidak efektif dan mendegradasi deteksi transformer.
   3. Kelas tandan mentah B4 paling rentan terhadap variasi derau depth pada fusi konvensional.
 - **Keputusan Metodologis**: Menutup Fase 4 dan menetapkan arah Fase 5 untuk mengeksplorasi representasi depth alternatif non-linier.
-- **Batasan Validitas & Audit**: [`results/matrix_compiled.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/matrix_compiled.json)
+- **Batasan Validitas & Audit**: [`results/matrix_compiled.json`](../../results/matrix_compiled.json)
 
 ---
 
@@ -168,7 +168,7 @@ timeline
 - **Rancangan Eksperimen**: Penyaringan awal cepat ($\le 15$ *epoch*, *patience* 3) membandingkan 4 representasi: `dropout`, `edge` (Sobel), `clipped`, dan `valid_mask` pada YOLO26l 352 pohon.
 - **Temuan Empiris Terukur**: Kandidat `edge` mencapai $mAP50$ validasi tertinggi (**0,3777**), mengungguli `valid_mask` (0,3321), `clipped` (0,3221), dan `dropout` (0,3168).
 - **Keputusan Metodologis**: Kandidat `edge` dipromosikan ke pelatihan penuh 60 *epoch*.
-- **Batasan Validitas & Audit**: [`scripts/create_depth_edge_dataset.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/create_depth_edge_dataset.py)
+- **Batasan Validitas & Audit**: [`scripts/create_depth_edge_dataset.py`](../../scripts/create_depth_edge_dataset.py)
 
 ---
 
@@ -177,7 +177,7 @@ timeline
 - **Rancangan Eksperimen**: Memindahkan kanal depth ke cabang konvolusi terpisah dengan fusi aditif ber-gerbang skalar $\gamma$ (inisialisasi taknol $0,02$) pada layer 4 YOLO26l.
 - **Temuan Empiris Terukur**: Performa mengalami stagnasi dan penurunan setelah *epoch* 3 ($mAP50$ validasi terbaik hanya **0,2087**; penghentian dini pada *epoch* 6).
 - **Keputusan Metodologis**: Hipotesis arsitektur *mid-fusion* ber-gerbang dinyatakan **gugur** dan tidak dipromosikan.
-- **Batasan Validitas & Audit**: [`runs/yolo26l_screening_midfusion352/hasil.json`](file:///D:/Work/Assisten-Dosen/project-expertise/runs/yolo26l_screening_midfusion352/hasil.json)
+- **Batasan Validitas & Audit**: `runs/yolo26l_screening_midfusion352/hasil.json` *(artefak pelatihan eksternal, diabaikan Git sesuai `.gitignore`)*
 
 ---
 
@@ -187,7 +187,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Mencatat $mAP50$ uji **0,4316** ($mAP50\text{--}95 = 0,1441$), menghasilkan peningkatan relatif **$+10,1\%$** atas representasi `inverse` ($0,3919$) dan $+19,7\%$ atas garis dasar pembanding (*baseline*) RGB ($0,3606$). Kenaikan terbesar terjadi pada kelas B4 ($\Delta = +0,1139$).
 - **Keputusan Metodologis**: Representasi `edge` ditetapkan sebagai format masukan multimodal standar proyek.
-- **Batasan Validitas & Audit**: [`results/perkelas_pycoco_rgbd352.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/perkelas_pycoco_rgbd352.json)
+- **Batasan Validitas & Audit**: [`results/perkelas_pycoco_rgbd352.json`](../../results/perkelas_pycoco_rgbd352.json)
 
 ---
 
@@ -197,7 +197,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Uji bootstrap menghasilkan selisih $\text{Class }\pm 1\text{ Acc}$ sebesar $+3,18\text{ pp}$ dengan selang kepercayaan 95% $[−0,50; +7,30]$ ($P = 94,3\%$). Selang kepercayaan masih mencakup nilai nol, sehingga secara ketat disimpulkan **tidak signifikan secara statistik**.
 - **Keputusan Metodologis**: Menegaskan bahwa perbaikan deteksi visual tidak serta merta memberikan keunggulan pasti pada pencacahan tanpa garis dasar pembanding yang stabil.
-- **Batasan Validitas & Audit**: [`results/bootstrap_ci_352.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/bootstrap_ci_352.json)
+- **Batasan Validitas & Audit**: [`results/bootstrap_ci_352.json`](../../results/bootstrap_ci_352.json)
 
 ---
 
@@ -209,7 +209,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Kesenjangan performa terkonsentrasi penuh pada dua kelas yang populasinya menyusut drastis di dataset 352: B3 menyusut 34 kali ($7.333 \to 215$ sampel latih; $AP50 = 0,6050 \to 0,2001$) dan B4 menyusut 26 kali ($2.513 \to 98$ sampel; $AP50 = 0,3506 \to 0,1299$). Kelas B1 dan B2 relatif stabil.
 - **Keputusan Metodologis**: Menetapkan bahwa perbandingan lintas-dataset 953 vs 352 tidak valid dijadikan ukuran efektivitas model.
-- **Batasan Validitas & Audit**: [`scripts/probe_depth_signal.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/probe_depth_signal.py)
+- **Batasan Validitas & Audit**: [`scripts/probe_depth_signal.py`](../../scripts/probe_depth_signal.py)
 
 ---
 
@@ -219,7 +219,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Lokalisasi murni mencapai $AP50 = \mathbf{0,6677}$, sementara deteksi 4-kelas hanya $0,3707$. Sebanyak **$44,5\%$ kemampuan model terbuang akibat kesalahan klasifikasi kelas** pada kotak yang posisinya sudah terdeteksi dengan benar. Seluruh kesalahan klasifikasi bersifat ordinal (menukar kelas bertetangga).
 - **Keputusan Metodologis**: Merancang pemisahan tugas deteksi menjadi lokalisasi murni diikuti klasifikasi terpisah pada citra terpotong (*crop*).
-- **Batasan Validitas & Audit**: [`scripts/eval_twostage.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/eval_twostage.py)
+- **Batasan Validitas & Audit**: [`scripts/eval_twostage.py`](../../scripts/eval_twostage.py)
 
 ---
 
@@ -231,7 +231,7 @@ timeline
   2. **Relief lokal** (median kedalaman cincin latar minus median kotak objek) terbukti monoton sempurna terhadap tingkat kematangan: B1 ($+2,8\text{ cm}$), B2 ($0,0\text{ cm}$), B3 ($−1,5\text{ cm}$), B4 ($−5,1\text{ cm}$) dengan Kruskal-Wallis $H = 99,8$ ($p = 1,7 \times 10^{−21}$).
   3. Rasio sinyal terhadap derau (*SNR*) per piksel sangat rendah ($\approx 0,3$), sehingga sinyal relief hanya pulih setelah agregasi spasial (*spatial pooling*) tingkat wilayah objek ($AUC = 0,592 \to 0,730$).
 - **Keputusan Metodologis**: Menetapkan bahwa sinyal kedalaman harus diproses **setelah agregasi spasial pada jalur klasifikasi**, bukan melalui *early fusion* pada *stem* resolusi tinggi.
-- **Batasan Validitas & Audit**: [`results/probe_fitur_depth.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/probe_fitur_depth.json)
+- **Batasan Validitas & Audit**: [`results/probe_fitur_depth.json`](../../results/probe_fitur_depth.json)
 
 ---
 
@@ -240,7 +240,7 @@ timeline
 - **Rancangan Eksperimen**: Melatih model pengklasifikasi kematangan ConvNeXt-Tiny hybrid (CE + fungsi rugi ordinal CORAL) dengan input 4-kanal (RGB + mask kotak pembatas) pada 1.517 citra terpotong (*crop*) SawitMVC-Depth, didahului prapelatihan pada 846 pohon 953 bebas bocor.
 - **Temuan Empiris Terukur**: Model pengklasifikasi *crop* mencapai akurasi uji **$63,09\% \pm 2,03\%$**, mengungguli klasifikasi detektor satu-tahap ($46,59\%$) sebesar $+16,5\text{ pp}$ absolut.
 - **Keputusan Metodologis**: Mengadopsi arsitektur ConvNeXt *crop classifier* sebagai kepala klasifikasi Tahap 2.
-- **Batasan Validitas & Audit**: [`scripts/train_crop_classifier.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/train_crop_classifier.py)
+- **Batasan Validitas & Audit**: [`scripts/train_crop_classifier.py`](../../scripts/train_crop_classifier.py)
 
 ---
 
@@ -250,7 +250,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Fitur statistik depth mandiri mencapai akurasi $37,56\%$. Namun, saat digabungkan dengan fitur visual RGB ($64,15\%$), akurasi gabungan tetap persis **$64,15\%$** ($\Delta = +0,0000$). Diperoleh konfirmasi matematis bahwa $I(Y; D) > 0$ namun $I(Y; D \mid \text{RGB}) \approx 0$.
 - **Keputusan Metodologis**: Menolak penggunaan depth pada model klasifikasi kematangan karena informasinya redundan terhadap RGB.
-- **Batasan Validitas & Audit**: [`results/probe_fitur_depth.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/probe_fitur_depth.json)
+- **Batasan Validitas & Audit**: [`results/probe_fitur_depth.json`](../../results/probe_fitur_depth.json)
 
 ---
 
@@ -260,7 +260,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Model prapelatihan `agn953_full` mencatat $AP50$ validasi **0,8101**. Pada split uji kanonik, lokalisasi 352 pohon (`agn352_ft`) mencapai $AP50 = \mathbf{0,7330}$, setara dengan dataset 953 pohon ($0,7374$) yang memiliki 9,8 kali lebih banyak sampel latih.
 - **Keputusan Metodologis**: Rencana memperbesar model ke YOLO26x dibatalkan karena lokalisasi visual RGB telah menyentuh batas saturasi resep.
-- **Batasan Validitas & Audit**: [`results/fase6_ringkas.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/fase6_ringkas.json)
+- **Batasan Validitas & Audit**: [`results/fase6_ringkas.json`](../../results/fase6_ringkas.json)
 
 ---
 
@@ -270,7 +270,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Model dengan *patience* 45 (`agn352_ft3`) mencapai $AP50$ puncak validasi $0,7473$, setara dengan model prapelatihan pendek ($0,7522$). Keunggulan domain 953 tidak bertransfer otomatis akibat perbedaan karakteristik kamera (HP portrait vs Orbbec landscape).
 - **Keputusan Metodologis**: Mengunci protokol *fine-tuning* dengan *patience* longgar ($\ge 45$) untuk menghindari penghentian dini sebelum fase peluruhan konvergensi.
-- **Batasan Validitas & Audit**: [`runs/agn352_ft3/results.csv`](file:///D:/Work/Assisten-Dosen/project-expertise/runs/agn352_ft3/results.csv)
+- **Batasan Validitas & Audit**: `runs/agn352_ft3/results.csv` *(artefak pelatihan eksternal, diabaikan Git sesuai `.gitignore`)*
 
 ---
 
@@ -280,7 +280,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Penggabungan WBF `agn352_ft` + `agn352_ft3` meningkatkan $AP50$ lokalisasi validasi menjadi **0,7577** (naik $+2,1\text{ pp}$ dari model tunggal $0,7370$) pada resolusi 1.280 piksel dan NMS IoU $0,5$.
 - **Keputusan Metodologis**: Konfigurasi WBF lokalisasi agnostik diadopsi sebagai modul Tahap 1 pipeline dua-tahap.
-- **Batasan Validitas & Audit**: [`scripts/pilih_detektor.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/pilih_detektor.py) · [`scripts/sweep_inferensi.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/sweep_inferensi.py)
+- **Batasan Validitas & Audit**: [`scripts/pilih_detektor.py`](../../scripts/pilih_detektor.py) · [`scripts/sweep_inferensi.py`](../../scripts/sweep_inferensi.py)
 
 ---
 
@@ -290,7 +290,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Pipeline Dua-Tahap v4 mencapai $mAP50$ uji **0,4500** (B1: 0,7366; B2: 0,4683; B3: 0,3212; B4: 0,2738), mengungguli YOLO26l satu-tahap ($0,3711$) sebesar $+21,3\%$ relatif dan menyamai rekor RF-DETR-L ($0,4544$).
 - **Keputusan Metodologis**: Membuktikan keunggulan pemisahan modular tugas deteksi dan klasifikasi kematangan.
-- **Batasan Validitas & Audit**: [`results/twostage_final_v4.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/twostage_final_v4.json)
+- **Batasan Validitas & Audit**: [`results/twostage_final_v4.json`](../../results/twostage_final_v4.json)
 
 ---
 
@@ -299,7 +299,7 @@ timeline
 - **Rancangan Eksperimen**: Melatih pengklasifikasi *crop* pada korpus gabungan 953+352 ($18.059\text{ citra terpotong (*crop*)}$) untuk mengatasi kelangkaan kelas B3/B4.
 - **Temuan Empiris Terukur**: Pelatihan gabungan mencatat akurasi validasi tinggi ($0,6953$) namun turun di data uji ($0,6724$). Pada evaluasi akhir, konfigurasi v4 unggul di $mAP50$ ($0,4500$), sedangkan v3 unggul di pencacahan ($\text{Class }\pm 1\text{ Acc} = 88,18\%$).
 - **Keputusan Metodologis**: Menegaskan divergensi objektif: optimasi $mAP50$ (pemeringkatan probabilitas) tidak identik dengan optimasi pencacahan (keputusan tegas argmax).
-- **Batasan Validitas & Audit**: [`results/counting_twostage.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/counting_twostage.json)
+- **Batasan Validitas & Audit**: [`results/counting_twostage.json`](../../results/counting_twostage.json)
 
 ---
 
@@ -309,7 +309,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Dataset SawitMVC-YOLO direkam 30 April – 16 Mei 2026, sedangkan SawitMVC-Depth direkam 28–29 Juli 2026 (terpisah **$\sim 80\text{ hari}$** / $5\text{--}11$ rotasi panen). Pada 1.408 citra ber-ID sama, proporsi B3 bergeser dari **$55,3\%$ (3.604 kotak) menjadi $14,0\%$ (321 kotak)**, sementara B1+B2 meningkat dari $25,5\%$ menjadi $79,6\%$.
 - **Keputusan Metodologis**: Menyatakan secara formal bahwa **perbandingan performa deteksi 4-kelas lintas-dataset 953 vs 352 tidak sah** karena mengukur populasi kematangan buah yang berbeda secara biologis.
-- **Batasan Validitas & Audit**: [`results/pergeseran_temporal.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/pergeseran_temporal.json)
+- **Batasan Validitas & Audit**: [`results/pergeseran_temporal.json`](../../results/pergeseran_temporal.json)
 
 ---
 
@@ -319,7 +319,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Lebar selang kepercayaan $mAP50$ pada split uji 352 mencapai **$\pm 0,058$** (rentang total $0,1167$). Selisih performa antara Dua-Tahap v4 ($0,4500$) dan RF-DETR-L ($0,4544$) sebesar $0,0044$ adalah **26 kali lebih kecil dari lebar selang kepercayaan**, sehingga seluruh varian model Fase 6 secara statistik berada dalam selang ketidakpastian yang sama.
 - **Keputusan Metodologis**: Menetapkan batas henti penelitian pada split 352 karena penambahan variasi resep tidak lagi dapat dibedakan dari fluktuasi statistik.
-- **Batasan Validitas & Audit**: [`results/bootstrap_map_awal.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/bootstrap_map_awal.json)
+- **Batasan Validitas & Audit**: [`results/bootstrap_map_awal.json`](../../results/bootstrap_map_awal.json)
 
 ---
 
@@ -329,7 +329,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Model 4-kanal mencapai $AP50$ uji **0,7636** (CI95 $[0,7144; 0,8123]$) dibandingkan kontrol RGB **0,7358** (CI95 $[0,6820; 0,7917]$). Selisih berpasangan sebesar **$+0,0278$** ($P(\Delta > 0) = 92,1\%$) membuktikan bahwa **modalitas depth terbukti meningkatkan lokalisasi**, menembus batas semu 0,733 yang sebelumnya dikira sebagai limit dataset.
 - **Keputusan Metodologis**: Menyimpulkan bahwa kontribusi sejati sinyal kedalaman terletak pada **lokalisasi objek**, bukan penentuan tingkat kematangan.
-- **Batasan Validitas & Audit**: [`results/bootstrap_lokalisasi.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/bootstrap_lokalisasi.json)
+- **Batasan Validitas & Audit**: [`results/bootstrap_lokalisasi.json`](../../results/bootstrap_lokalisasi.json)
 
 ---
 
@@ -339,7 +339,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Partisi `test_penuh` (141 pohon) ternyata memuat **122 pohon ($87\%$) yang ikut terpakai saat prapelatihan** ($AP50 = 0,8090$, *train-on-test*). Evaluasi pada partisi uji bersih (`test_bersih`, 19 pohon / 316 kotak tak tersentuh) menghasilkan skor riil **$AP50 = \mathbf{0,7702}$**.
 - **Keputusan Metodologis**: Menarik angka $0,8090$ dari klaim generalisasi dan menetapkan $0,7702$ sebagai nilai acuan valid.
-- **Batasan Validitas & Audit**: [`results/test953_bersih.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/test953_bersih.json)
+- **Batasan Validitas & Audit**: [`results/test953_bersih.json`](../../results/test953_bersih.json)
 
 ---
 
@@ -349,7 +349,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Dua-Tahap v4 mereplikasi performa persis $mAP50 = \mathbf{0,44999}$ (CI95 $[0,4054; 0,5188]$). Selisih terhadap model `edge` ($0,4270$) adalah $+0,0230$ (CI95 $[−0,0286; +0,0663]$, $P = 0,789$, tidak signifikan secara statistik).
 - **Keputusan Metodologis**: Mengonfirmasi kesimpulan akhir Fase 6 dan menutup pengumpulan metrik pada dataset 352.
-- **Batasan Validitas & Audit**: [`results/bootstrap_map.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/bootstrap_map.json)
+- **Batasan Validitas & Audit**: [`results/bootstrap_map.json`](../../results/bootstrap_map.json)
 
 ---
 
@@ -360,16 +360,16 @@ timeline
 - **Rancangan Eksperimen**: Menguji penambahan peta kedalaman estimasi monokular (`yolo26l-depth.pt`) sebagai kanal ke-4 pada dataset SawitMVC 953 pohon (split uji 2.612 kotak pembatas).
 - **Temuan Empiris Terukur**: Menambahkan depth monokular menyebabkan penurunan performa deteksi sebesar **$−0,0475$** pada split uji ($mAP50 = \mathbf{0,4960}$ vs garis dasar pembanding RGB Sel 5 $\mathbf{0,5436}$). Penurunan terjadi konsisten di keempat kelas kematangan.
 - **Keputusan Metodologis**: Menolak hipotesis keunggulan depth monokular pada dataset 953 pohon.
-- **Batasan Validitas & Audit**: [`logs_ringkas/latih_sel6_953_rgbmono.log`](file:///D:/Work/Assisten-Dosen/project-expertise/logs_ringkas/latih_sel6_953_rgbmono.log) · [`logs_ringkas/eval_sel6_953_rgbmono.log`](file:///D:/Work/Assisten-Dosen/project-expertise/logs_ringkas/eval_sel6_953_rgbmono.log)
+- **Batasan Validitas & Audit**: [`logs_ringkas/latih_sel6_953_rgbmono.log`](../../logs_ringkas/latih_sel6_953_rgbmono.log) · [`logs_ringkas/eval_sel6_953_rgbmono.log`](../../logs_ringkas/eval_sel6_953_rgbmono.log)
 
 ---
 
 ### Simpul V2-E-028: Audit 39 Citra TIFF Korup pada Dataset Turunan (15 Agustus 2026)
 
-- **Rancangan Eksperimen**: Pemindaian integritas data turunan multi-kanal menggunakan skrip [`scripts/perbaiki_tiff_korup.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/perbaiki_tiff_korup.py).
+- **Rancangan Eksperimen**: Pemindaian integritas data turunan multi-kanal menggunakan skrip [`scripts/perbaiki_tiff_korup.py`](../../scripts/perbaiki_tiff_korup.py).
 - **Temuan Empiris Terukur**: Ditemukan 39 berkas TIFF korup pada partisi turunan yang terlewati diam-diam oleh *dataloader* Ultralytics. Berkas berhasil dibangun ulang dan diverifikasi nol korup.
 - **Keputusan Metodologis**: Menetapkan aturan verifikasi pembacaan berkas citra sebelum proses pelatihan dijalankan.
-- **Batasan Validitas & Audit**: [`results/tiff_korup_setelah_perbaikan.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/tiff_korup_setelah_perbaikan.json)
+- **Batasan Validitas & Audit**: [`results/tiff_korup_setelah_perbaikan.json`](../../results/tiff_korup_setelah_perbaikan.json)
 
 ---
 
@@ -379,7 +379,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Selisih performa $\Delta = \mathbf{−0,0476}$ dengan selang kepercayaan 95% **$[−0,0671; −0,0274]$** ($P(\Delta > 0) = 0,000$). Penurunan performa terbukti **signifikan secara statistik**.
 - **Keputusan Metodologis**: Menolak secara tegas penggunaan estimasi depth monokular sebagai kanal *early fusion*.
-- **Batasan Validitas & Audit**: [`results/boot_sel6_vs_sel5.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/boot_sel6_vs_sel5.json)
+- **Batasan Validitas & Audit**: [`results/boot_sel6_vs_sel5.json`](../../results/boot_sel6_vs_sel5.json)
 
 ---
 
@@ -389,7 +389,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Mencatat $mAP50$ uji $0,3943$ (vs garis dasar pembanding RGB $0,3677$, $\Delta = +0,0266$, CI95 $[−0,0270; +0,0739]$, tidak signifikan). Peringkat data validasi ($1 > 3 > 2$) terbukti terbalik terhadap data uji ($2 > 3 > 1$).
 - **Keputusan Metodologis**: Menetapkan larangan memeringkat model hanya berdasarkan skor validasi split kecil.
-- **Batasan Validitas & Audit**: [`logs_ringkas/latih_sel3_352_rgbmono.log`](file:///D:/Work/Assisten-Dosen/project-expertise/logs_ringkas/latih_sel3_352_rgbmono.log) · [`results/boot_sel3_vs_sel1.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/boot_sel3_vs_sel1.json)
+- **Batasan Validitas & Audit**: [`logs_ringkas/latih_sel3_352_rgbmono.log`](../../logs_ringkas/latih_sel3_352_rgbmono.log) · [`results/boot_sel3_vs_sel1.json`](../../results/boot_sel3_vs_sel1.json)
 
 ---
 
@@ -399,7 +399,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Menambahkan depth monokular di atas depth fisik menurunkan performa sebesar **$−0,0504$** ($mAP50 = 0,3766$ vs Sel 2 $\mathbf{0,4270}$, CI95 $[−0,1038; −0,0015]$, $P = 0,022$, **penurunan signifikan secara statistik**).
 - **Keputusan Metodologis**: Membuktikan bahwa kanal kelima mengencerkan sinyal diskriminatif yang sudah dibawa sensor kedalaman fisik.
-- **Batasan Validitas & Audit**: [`logs_ringkas/latih_sel4_352_rgbedgemono.log`](file:///D:/Work/Assisten-Dosen/project-expertise/logs_ringkas/latih_sel4_352_rgbedgemono.log) · [`results/boot_sel4_vs_sel2.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/boot_sel4_vs_sel2.json)
+- **Batasan Validitas & Audit**: [`logs_ringkas/latih_sel4_352_rgbedgemono.log`](../../logs_ringkas/latih_sel4_352_rgbedgemono.log) · [`results/boot_sel4_vs_sel2.json`](../../results/boot_sel4_vs_sel2.json)
 
 ---
 
@@ -409,7 +409,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Depth monokular tidak menunjukkan keunggulan signifikan pada 5 perbandingan dan mengalami penurunan performa signifikan pada 2 perbandingan. Kanal kedalaman sensor fisik riil (`edge`) tetap merupakan modalitas masukan terbaik ($mAP50 = \mathbf{0,4270}$).
 - **Keputusan Metodologis**: Menutup eksplorasi modalitas depth monokular.
-- **Batasan Validitas & Audit**: [`experiments/EKSPERIMEN.md`](file:///D:/Work/Assisten-Dosen/project-expertise/experiments/EKSPERIMEN.md) §V2-E-032
+- **Batasan Validitas & Audit**: [`experiments/EKSPERIMEN.md`](../../experiments/EKSPERIMEN.md) §V2-E-032
 
 ---
 
@@ -419,7 +419,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Ditemukan bahwa **44 dari 55 pohon pada split uji 352 termuat di dalam split latih 953**. Rantai transfer prapelatihan 953 ke 352 terbukti mengalami kebocoran silsilah pohon.
 - **Keputusan Metodologis**: Menetapkan batasan audit: hasil agnostik hanya sah dikutip dari `test_bersih`, dan transfer 953 ke 352 tidak memiliki split uji bersih yang cukup besar.
-- **Batasan Validitas & Audit**: [`experiments/STATUS.md`](file:///D:/Work/Assisten-Dosen/project-expertise/experiments/STATUS.md)
+- **Batasan Validitas & Audit**: [`experiments/STATUS.md`](../../experiments/STATUS.md)
 
 ---
 
@@ -432,7 +432,7 @@ timeline
   1. *Lolos Gerbang G0 (PT-E-001)*: Agregasi multi-tampak model batas atas teoretis (*oracle*) meningkatkan akurasi kematangan sebesar **$+4,36\text{ pp}$** (CI95 $[+2,33; +6,25]$) dengan aturan ordinal $R4$.
   2. *Terobosan Prior Arah Rotasi (PT-E-008)*: Fotografer merekam pohon secara memutar **searah jarum jam (*clockwise*)**. Pasangan tandan yang sama bergerak konsisten ke kanan pada sudut $+90^\circ$ ($98,6\%$) dan ke kiri pada sudut $+270^\circ$ ($99,7\%$). Menerapkan pergeseran posisi bertanda menaikkan skor $F1$ penaut dari $0,3979$ ke $\mathbf{0,6486}$ (**Gerbang G1 Lolos**) dan akurasi end-to-end menjadi $0,7179$ (**Gerbang G2 Lolos**).
 - **Keputusan Metodologis**: Mengadopsi prior arah putar topologis sebagai modul wajib penaut graf.
-- **Batasan Validitas & Audit**: [`pipeline-pertandan/results/harapan_geser.json`](file:///D:/Work/Assisten-Dosen/project-expertise/pipeline-pertandan/results/harapan_geser.json) · [`pipeline-pertandan/results/pt_e_001_oracle.json`](file:///D:/Work/Assisten-Dosen/project-expertise/pipeline-pertandan/results/pt_e_001_oracle.json)
+- **Batasan Validitas & Audit**: [`pipeline-pertandan/results/harapan_geser.json`](../../pipeline-pertandan/results/harapan_geser.json) · [`pipeline-pertandan/results/pt_e_001_oracle.json`](../../pipeline-pertandan/results/pt_e_001_oracle.json)
 
 ---
 
@@ -443,7 +443,7 @@ timeline
   1. *Koreksi Kepadatan Adegan (PT-E-011)*: Presisi detektor 953 dan 352 setara ($0,584$ vs $0,639$). Kepadatan objek riil (4,44 vs 1,86 kotak/citra) menyebabkan asosiasi pada 953 lima kali lebih sulit secara kombinatorik (~235 pasangan kandidat vs ~28 pasangan).
   2. *Pemalsuan Rekonstruksi 3D (PT-E-013)*: Rekonstruksi 3D menghasilkan $AUC = 0,4511\text{--}0,5083$ (tidak lebih baik dari acak) akibat variasi orientasi kamera genggam.
 - **Keputusan Metodologis**: Menolak rekonstruksi geometri kaku 3D dan mempertahankan penaut berbasis graf topologis.
-- **Batasan Validitas & Audit**: [`pipeline-pertandan/results/pt_e_010_uji_352.json`](file:///D:/Work/Assisten-Dosen/project-expertise/pipeline-pertandan/results/pt_e_010_uji_352.json)
+- **Batasan Validitas & Audit**: [`pipeline-pertandan/results/pt_e_010_uji_352.json`](../../pipeline-pertandan/results/pt_e_010_uji_352.json)
 
 ---
 
@@ -456,7 +456,7 @@ timeline
   3. *Keunggulan fungsi rugi CORN (PT-E-030)*: fungsi rugi ordinal CORN mencapai akurasi uji **$69,83\%$**, mengatasi keruntuhan model CORAL ($33,05\%$) sebesar $+36,8\text{ pp}$.
   4. *Ensembel Terbobot (PT-E-029)*: Rata-rata terbobot mencapai akurasi uji **$74,39\%$** (CI95 $[−0,15; +3,55]$). Batas teoretis penggabungan terbukti mencapai batas saturasi pada $75,23\%$.
 - **Keputusan Metodologis**: Mengunci pipeline produksi DAMIMAS menggunakan kombinasi Penaut Proposal Unik + Propagasi Multi-View + Ensembel ConvNeXt/Set-Transformer + Aturan $R4$.
-- **Batasan Validitas & Audit**: [`pipeline-pertandan/results/damimas_ensemble_classifier_all.json`](file:///D:/Work/Assisten-Dosen/project-expertise/pipeline-pertandan/results/damimas_ensemble_classifier_all.json) · [`pipeline-pertandan/logs_ringkas/pt_e_031_spesialis_batas.log`](file:///D:/Work/Assisten-Dosen/project-expertise/pipeline-pertandan/logs_ringkas/pt_e_031_spesialis_batas.log)
+- **Batasan Validitas & Audit**: [`pipeline-pertandan/results/damimas_ensemble_classifier_all.json`](../../pipeline-pertandan/results/damimas_ensemble_classifier_all.json) · [`pipeline-pertandan/logs_ringkas/pt_e_031_spesialis_batas.log`](../../pipeline-pertandan/logs_ringkas/pt_e_031_spesialis_batas.log)
 
 ---
 
@@ -468,7 +468,7 @@ timeline
 - **Temuan Empiris Terukur**:
   RF-DETR-L mencapai $mAP50 = \mathbf{0,6129}$ ($mAP50\text{--}95 = 0,2335$), mengungguli RT-DETR-L ($0,5580$) dan YOLO26l ($0,5163$). Model paling unggul pada kampanye TOPAZ ($0,6369$) dan terlemah pada DAMIMAS ($0,4460$).
 - **Keputusan Metodologis**: Menetapkan RF-DETR-L sebagai detektor terbaik pada korpus 763 pohon.
-- **Batasan Validitas & Audit**: [`results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log`](file:///D:/Work/Assisten-Dosen/project-expertise/results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log) · [`results/new763_summary.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/new763_summary.json)
+- **Batasan Validitas & Audit**: [`results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log`](../../results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log) · [`results/new763_summary.json`](../../results/new763_summary.json)
 
 ---
 
@@ -478,17 +478,17 @@ timeline
 - **Temuan Empiris Terukur**:
   RF-DETR-L mencapai $mAP50 = \mathbf{0,5960}$ ($mAP50\text{--}95 = 0,2522$), mengungguli RT-DETR-L ($0,5746$) dan YOLO26l ($0,5389$). Urutan performa arsitektur terbukti stabil dan konsisten.
 - **Keputusan Metodologis**: Memvalidasi performa detektor pada korpus gabungan terbesar tanpa kebocoran partisi silsilah pohon.
-- **Batasan Validitas & Audit**: [`results/combined1716/runner.log`](file:///D:/Work/Assisten-Dosen/project-expertise/results/combined1716/runner.log) · [`docs/EDA-COMBINED1716.md`](file:///D:/Work/Assisten-Dosen/project-expertise/docs/EDA-COMBINED1716.md)
+- **Batasan Validitas & Audit**: [`results/combined1716/runner.log`](../../results/combined1716/runner.log) · [`docs/EDA-COMBINED1716.md`](EDA-COMBINED1716.md)
 
 ---
 
 ### Simpul V2-E-036: Rekor Plafon Lokalisasi Agnostik Model Tunggal (0,7951) (23 Agustus 2026)
 
-- **Rancangan Eksperimen**: Evaluasi performa lokalisasi murni 1-kelas (*class-agnostic*) pada *dump* prediksi uji keenam model baru tanpa pelatihan ulang melalui skrip [`scripts/eval_agnostic_from_npz.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/eval_agnostic_from_npz.py).
+- **Rancangan Eksperimen**: Evaluasi performa lokalisasi murni 1-kelas (*class-agnostic*) pada *dump* prediksi uji keenam model baru tanpa pelatihan ulang melalui skrip [`scripts/eval_agnostic_from_npz.py`](../../scripts/eval_agnostic_from_npz.py).
 - **Temuan Empiris Terukur**:
   RF-DETR-L new763 mencetak rekor lokalisasi model tunggal tertinggi di seluruh proyek dengan **$AP50 = \mathbf{0,7951}$** ($AP50\text{--}95 = 0,3003$ pada 440 citra uji) dan $AP50 = 0,7850$ pada Combined-1716 (1.052 citra uji), mengungguli seluruh rekor terdahulu yang sah ($0,7702$ pada V2-E-025).
 - **Keputusan Metodologis**: Menetapkan RF-DETR-L sebagai model lokalisasi tunggal terkuat.
-- **Batasan Validitas & Audit**: [`results/agnostic_ap50_sesi2026-08.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/agnostic_ap50_sesi2026-08.json)
+- **Batasan Validitas & Audit**: [`results/agnostic_ap50_sesi2026-08.json`](../../results/agnostic_ap50_sesi2026-08.json)
 
 ---
 
@@ -498,7 +498,7 @@ timeline
 - **Temuan Empiris Terukur**:
   RF-DETR-L new763 mencatat akurasi klasifikasi bersyarat **$77,85\%$**. Kehilangan performa akibat salah kelas hanya berkisar antara $22,9\%\text{--}27,9\%$ dari plafon lokalisasi, jauh lebih baik dibanding model lama 352 ($44,5\%$).
 - **Keputusan Metodologis**: Mengonfirmasi bahwa korpus multi-kampanye baru memiliki separabilitas kelas yang lebih tinggi.
-- **Batasan Validitas & Audit**: [`results/confusion_analysis_sesi2026-08.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/confusion_analysis_sesi2026-08.json)
+- **Batasan Validitas & Audit**: [`results/confusion_analysis_sesi2026-08.json`](../../results/confusion_analysis_sesi2026-08.json)
 
 ---
 
@@ -511,7 +511,7 @@ timeline
   - combined1716: RF-DETR-L mengungguli YOLO26l sebesar $+0,0571$ (CI95 $[+0,0420; +0,0721]$, $P = 0,000$).
   - combined1716: RF-DETR-L mengungguli RT-DETR-L sebesar $+0,0214$ (CI95 $[+0,0064; +0,0377]$, $P = 0,004$).
 - **Keputusan Metodologis**: Menegaskan bahwa keunggulan arsitektur RF-DETR-L adalah efek nyata dan bukan derau statistik.
-- **Batasan Validitas & Audit**: [`results/bootstrap_map_sesi2026-08.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/bootstrap_map_sesi2026-08.json)
+- **Batasan Validitas & Audit**: [`results/bootstrap_map_sesi2026-08.json`](../../results/bootstrap_map_sesi2026-08.json)
 
 ---
 
@@ -524,7 +524,7 @@ timeline
   - Pada korpus new763: $AP50\text{ agnostik} = \mathbf{0,8039}$ ($80,39\%$).
   Namun, pada deteksi 4-kelas, WBF per-kelas menurunkan performa ($mAP50 = 0,5538$ vs model tunggal $0,5960$) karena memecah pemungutan suara pada objek yang terdeteksi dengan beda label.
 - **Keputusan Metodologis**: Mengunci rekor lokalisasi agnostik $81,06\%$ sebagai batas performa deteksi fisik tandan sawit saat ini.
-- **Batasan Validitas & Audit**: [`results/extra_metrics_sesi2026-08.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/extra_metrics_sesi2026-08.json)
+- **Batasan Validitas & Audit**: [`results/extra_metrics_sesi2026-08.json`](../../results/extra_metrics_sesi2026-08.json)
 
 ---
 
@@ -534,7 +534,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Saat diuji pada domain kamera asing (SawitMVC 953), RT-DETR-L mengalami degradasi terparah ($−80,1\%$, $mAP50$ menurun drastis dari $0,5580 \to 0,1110$), sedangkan YOLO26l terbukti paling tangguh (*robust*, retensi $45,1\%$, $mAP50 = 0,2331$). Model Combined-1716 mempertahankan performa $98,9\%\text{--}100,2\%$ karena data latihnya telah mencakup kedua domain kamera.
 - **Keputusan Metodologis**: Menetapkan pedoman deployment: arsitektur konvolusi murni (YOLO26l) wajib dipilih jika perangkat keras kamera di lapangan bersifat heterogen.
-- **Batasan Validitas & Audit**: [`results/cross_eval/`](file:///D:/Work/Assisten-Dosen/project-expertise/results/cross_eval/)
+- **Batasan Validitas & Audit**: [`results/cross_eval/`](../../results/cross_eval/)
 
 ---
 
@@ -544,7 +544,7 @@ timeline
 - **Temuan Empiris Terukur**:
   Mengonfirmasi temuan V2-E-040: RT-DETR-L unggul di dalam domain latih ($mAP50 = 0,6070$), namun menurun drastis $−71\%$ di luar domain ($0,1463$). YOLO26x terbukti paling stabil pada evaluasi 4-kelas gabungan ($mAP50 = 0,2742$).
 - **Keputusan Metodologis**: Memvalidasi ketangguhan arsitektur konvolusional terhadap pergeseran domain visual melalui *toolchain* independen.
-- **Batasan Validitas & Audit**: [`results/local_eval_combined1716_no_lonsum/summary.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/local_eval_combined1716_no_lonsum/summary.json)
+- **Batasan Validitas & Audit**: [`results/local_eval_combined1716_no_lonsum/summary.json`](../../results/local_eval_combined1716_no_lonsum/summary.json)
 
 ---
 
@@ -557,7 +557,7 @@ timeline
   3. Pada pipeline empat sisi `combined1716`, F1 deteksi fisik adalah 0,6140 (Depth) dan 0,5327 (SawitMVC-YOLO); MAE pencacahan masing-masing 4,52 dan 14,99 tandan per pohon. Akurasi pencacahan ±1 hanya 18,18% dan 0%.
 - **Keputusan Metodologis**: Menggunakan `combined1716` sebagai kandidat detektor utama lintas kamera dan RF-DETR-L sebagai model tunggal utama. WBF agnostik dipertahankan sebagai pembuat proposal; pipeline empat sisi belum dikunci sebagai modul pencacahan produksi karena duplikasi klaster masih dominan.
 - **Batasan Validitas & Audit**: Hasil ini merupakan verifikasi engineering pada folder test lokal, bukan klaim hold-out publikasi baru. Audit irisan `tree_id` antara split latih `combined1716` dan test lokal belum selesai. Enam pohon delapan sisi SawitMVC-YOLO dikeluarkan dari metrik multi-tampak, tetapi tetap masuk metrik image-level.
-- **Artefak**: [`results/remote_eval_2026-08-27/README.md`](../results/remote_eval_2026-08-27/README.md) · [`results/remote_eval_2026-08-27/MANIFEST.md`](../results/remote_eval_2026-08-27/MANIFEST.md) · [`scripts/eval_remote_pipeline_postprocess.py`](../scripts/eval_remote_pipeline_postprocess.py)
+- **Artefak**: [`results/remote_eval_2026-08-27/README.md`](../../results/remote_eval_2026-08-27/README.md) · [`results/remote_eval_2026-08-27/MANIFEST.md`](../../results/remote_eval_2026-08-27/MANIFEST.md) · [`scripts/eval_remote_pipeline_postprocess.py`](../../scripts/eval_remote_pipeline_postprocess.py)
 
 ---
 
@@ -571,7 +571,7 @@ timeline
   linked-cluster turun dari 4,518 menjadi 0,818 dan dari 14,993 menjadi 1,644.
 - **Batasan Validitas**: Parameter dipilih langsung dari test untuk mencari
   batas atas engineering; belum merupakan estimasi hold-out produksi.
-- **Artefak**: [`results/remote_eval_2026-08-27/OPTIMIZED_PIPELINE.md`](../results/remote_eval_2026-08-27/OPTIMIZED_PIPELINE.md) · [`metrics/pipeline_combined1716_greedy_test_tuned.json`](../results/remote_eval_2026-08-27/metrics/pipeline_combined1716_greedy_test_tuned.json)
+- **Artefak**: [`results/remote_eval_2026-08-27/OPTIMIZED_PIPELINE.md`](../../results/remote_eval_2026-08-27/OPTIMIZED_PIPELINE.md) · [`metrics/pipeline_combined1716_greedy_test_tuned.json`](../../results/remote_eval_2026-08-27/metrics/pipeline_combined1716_greedy_test_tuned.json)
 
 ### Simpul V2-E-044: Uji pengklasifikasi citra terpotong RGB 5 epoch pada proposal remote (27 Agustus 2026)
 
@@ -584,7 +584,7 @@ timeline
   dengan F1 fisik 0,8296 dan MAE 1,644.
 - **Keputusan Metodologis**: C2-only ditolak; blend 25% disimpan sebagai
   kandidat engineering test 953, bukan keputusan produksi.
-- **Artefak**: [`results/remote_eval_2026-08-27/classifier_c2/`](../results/remote_eval_2026-08-27/classifier_c2/) · [`results/remote_eval_2026-08-27/sweeps/`](../results/remote_eval_2026-08-27/sweeps/)
+- **Artefak**: [`results/remote_eval_2026-08-27/classifier_c2/`](../../results/remote_eval_2026-08-27/classifier_c2/) · [`results/remote_eval_2026-08-27/sweeps/`](../../results/remote_eval_2026-08-27/sweeps/)
 
 ---
 
@@ -612,25 +612,25 @@ graph TD
 
 | ID Simpul | Tanggal | Hipotesis Utama | Metrik Utama Terukur | Putusan Ilmiah | Tautan Log / Berkas Bukti |
 |---|---|---|---|---|---|
-| **V2-E-001** | 09 Agu 2026 | Replikasi 3 arsitektur pada SawitMVC 953 | RF-DETR-L $mAP50 = \mathbf{0,6012}$ | **Terkonfirmasi** | [`results/perkelas_pycoco_v2repro.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/perkelas_pycoco_v2repro.json) |
-| **V2-E-005** | 09 Agu 2026 | *Early fusion* depth 4ch menaikkan deteksi | RT-DETR-L $\Delta = −0,0466$ | **Gugur** | [`results/matrix_compiled.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/matrix_compiled.json) |
-| **V2-E-010** | 11 Agu 2026 | Representasi depth Sobel `edge` unggul | YOLO26l $mAP50 = \mathbf{0,4316}$ ($+10,1\%$) | **Terkonfirmasi** | [`results/perkelas_pycoco_rgbd352.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/perkelas_pycoco_rgbd352.json) |
-| **V2-E-014** | 11 Agu 2026 | Sinyal depth = relief lokal ordinal | Kruskal-Wallis $H = 99,8$, $p = 1,7 \times 10^{−21}$ | **Terkonfirmasi** | [`scripts/probe_depth_signal.py`](file:///D:/Work/Assisten-Dosen/project-expertise/scripts/probe_depth_signal.py) |
-| **V2-E-016** | 11 Agu 2026 | Depth menambah informasi kematangan | Akurasi RGB = RGBD = $\mathbf{0,6415}$ | **Gugur (Redundan)** | [`results/probe_fitur_depth.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/probe_fitur_depth.json) |
-| **V2-E-017** | 12 Agu 2026 | Batas atas lokalisasi agnostik 1-kelas | `agn953_full` validasi $\mathbf{0,8101}$, uji $\mathbf{0,7330}$ | **Terkonfirmasi** | [`results/fase6_ringkas.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/fase6_ringkas.json) |
-| **V2-E-020** | 12 Agu 2026 | Pipeline dua-tahap mengungguli satu-tahap | Dua-Tahap v4 $mAP50 = \mathbf{0,4500}$ | **Terkonfirmasi** | [`results/twostage_final_v4.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/twostage_final_v4.json) |
-| **V2-E-022** | 12 Agu 2026 | Dataset 953 dan 352 sebanding | Jeda akuisisi $\mathbf{\sim 80\text{ hari}}$, B3 bergeser $55\% \to 14\%$ | **Gugur (Domain Shift)** | [`results/pergeseran_temporal.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/pergeseran_temporal.json) |
-| **V2-E-024** | 12 Agu 2026 | Depth menaikkan performa lokalisasi | `agn352_4ch` $AP50 = \mathbf{0,7636}$ ($+0,0278$) | **Positif (Belum Sig.)** | [`results/bootstrap_lokalisasi.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/bootstrap_lokalisasi.json) |
-| **V2-E-025** | 12 Agu 2026 | Audit partisi bersih lokalisasi agnostik | Partisi bersih $AP50 = \mathbf{0,7702}$ (ditarik $0,8090$) | **Terkonfirmasi** | [`results/test953_bersih.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/test953_bersih.json) |
-| **V2-E-027** | 15 Agu 2026 | Depth monokular menaikkan performa | Sel 6 $mAP50 = 0,4960$ vs $0,5436$ ($−0,0476$) | **Gugur (Degradasi Sig.)** | [`logs_ringkas/eval_sel6_953_rgbmono.log`](file:///D:/Work/Assisten-Dosen/project-expertise/logs_ringkas/eval_sel6_953_rgbmono.log) |
-| **PT-E-008** | 17 Agu 2026 | Prior arah putar kamera memangkas kandidat | Penaut $F1 = \mathbf{0,6486}$, G1 & G2 lolos | **Terkonfirmasi (Krusial)** | [`pipeline-pertandan/results/harapan_geser.json`](file:///D:/Work/Assisten-Dosen/project-expertise/pipeline-pertandan/results/harapan_geser.json) |
-| **PT-E-030** | 18 Agu 2026 | *Loss* ordinal CORN mengatasi CORAL | Akurasi uji CORN **69,83%** vs CORAL 33,05% | **Terkonfirmasi** | [`pipeline-pertandan/results/damimas_classifier_corn_s42.json`](file:///D:/Work/Assisten-Dosen/project-expertise/pipeline-pertandan/results/damimas_classifier_corn_s42.json) |
-| **V2-E-034** | 22 Agu 2026 | Evaluasi garis dasar pembanding SawitMVC-Depth v2.0.0 | RF-DETR-L $mAP50 = \mathbf{0,6129}$ (new763) | **Terkonfirmasi** | [`results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log`](file:///D:/Work/Assisten-Dosen/project-expertise/results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log) |
-| **V2-E-035** | 23 Agu 2026 | Garis dasar pembanding korpus gabungan Combined-1716 | RF-DETR-L $mAP50 = \mathbf{0,5960}$ (1716) | **Terkonfirmasi** | [`results/combined1716/runner.log`](file:///D:/Work/Assisten-Dosen/project-expertise/results/combined1716/runner.log) |
-| **V2-E-036** | 23 Agu 2026 | Rekor lokalisasi model tunggal | RF-DETR-L $AP50 = \mathbf{0,7951}$ (new763) | **Terkonfirmasi** | [`results/agnostic_ap50_sesi2026-08.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/agnostic_ap50_sesi2026-08.json) |
-| **V2-E-038** | 23 Agu 2026 | Signifikansi peringkat arsitektur | RF-DETR-L vs YOLO26l $P = 0,000$ di 763 & 1716 | **Terkonfirmasi Sig.** | [`results/bootstrap_map_sesi2026-08.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/bootstrap_map_sesi2026-08.json) |
-| **V2-E-039** | 23 Agu 2026 | Rekor lokalisasi agnostik WBF ensembel | WBF Combined-1716 $AP50 = \mathbf{0,8106}$ ($81,06\%$) | **Terkonfirmasi (Rekor)** | [`results/extra_metrics_sesi2026-08.json`](file:///D:/Work/Assisten-Dosen/project-expertise/results/extra_metrics_sesi2026-08.json) |
-| **V2-E-040** | 23 Agu 2026 | Generalisasi performa lintas-domain | YOLO26l retensi 45,1% vs RT-DETR-L 19,9% | **Terkonfirmasi** | [`results/cross_eval/`](file:///D:/Work/Assisten-Dosen/project-expertise/results/cross_eval/) |
+| **V2-E-001** | 09 Agu 2026 | Replikasi 3 arsitektur pada SawitMVC 953 | RF-DETR-L $mAP50 = \mathbf{0,6012}$ | **Terkonfirmasi** | [`results/perkelas_pycoco_v2repro.json`](../../results/perkelas_pycoco_v2repro.json) |
+| **V2-E-005** | 09 Agu 2026 | *Early fusion* depth 4ch menaikkan deteksi | RT-DETR-L $\Delta = −0,0466$ | **Gugur** | [`results/matrix_compiled.json`](../../results/matrix_compiled.json) |
+| **V2-E-010** | 11 Agu 2026 | Representasi depth Sobel `edge` unggul | YOLO26l $mAP50 = \mathbf{0,4316}$ ($+10,1\%$) | **Terkonfirmasi** | [`results/perkelas_pycoco_rgbd352.json`](../../results/perkelas_pycoco_rgbd352.json) |
+| **V2-E-014** | 11 Agu 2026 | Sinyal depth = relief lokal ordinal | Kruskal-Wallis $H = 99,8$, $p = 1,7 \times 10^{−21}$ | **Terkonfirmasi** | [`scripts/probe_depth_signal.py`](../../scripts/probe_depth_signal.py) |
+| **V2-E-016** | 11 Agu 2026 | Depth menambah informasi kematangan | Akurasi RGB = RGBD = $\mathbf{0,6415}$ | **Gugur (Redundan)** | [`results/probe_fitur_depth.json`](../../results/probe_fitur_depth.json) |
+| **V2-E-017** | 12 Agu 2026 | Batas atas lokalisasi agnostik 1-kelas | `agn953_full` validasi $\mathbf{0,8101}$, uji $\mathbf{0,7330}$ | **Terkonfirmasi** | [`results/fase6_ringkas.json`](../../results/fase6_ringkas.json) |
+| **V2-E-020** | 12 Agu 2026 | Pipeline dua-tahap mengungguli satu-tahap | Dua-Tahap v4 $mAP50 = \mathbf{0,4500}$ | **Terkonfirmasi** | [`results/twostage_final_v4.json`](../../results/twostage_final_v4.json) |
+| **V2-E-022** | 12 Agu 2026 | Dataset 953 dan 352 sebanding | Jeda akuisisi $\mathbf{\sim 80\text{ hari}}$, B3 bergeser $55\% \to 14\%$ | **Gugur (Domain Shift)** | [`results/pergeseran_temporal.json`](../../results/pergeseran_temporal.json) |
+| **V2-E-024** | 12 Agu 2026 | Depth menaikkan performa lokalisasi | `agn352_4ch` $AP50 = \mathbf{0,7636}$ ($+0,0278$) | **Positif (Belum Sig.)** | [`results/bootstrap_lokalisasi.json`](../../results/bootstrap_lokalisasi.json) |
+| **V2-E-025** | 12 Agu 2026 | Audit partisi bersih lokalisasi agnostik | Partisi bersih $AP50 = \mathbf{0,7702}$ (ditarik $0,8090$) | **Terkonfirmasi** | [`results/test953_bersih.json`](../../results/test953_bersih.json) |
+| **V2-E-027** | 15 Agu 2026 | Depth monokular menaikkan performa | Sel 6 $mAP50 = 0,4960$ vs $0,5436$ ($−0,0476$) | **Gugur (Degradasi Sig.)** | [`logs_ringkas/eval_sel6_953_rgbmono.log`](../../logs_ringkas/eval_sel6_953_rgbmono.log) |
+| **PT-E-008** | 17 Agu 2026 | Prior arah putar kamera memangkas kandidat | Penaut $F1 = \mathbf{0,6486}$, G1 & G2 lolos | **Terkonfirmasi (Krusial)** | [`pipeline-pertandan/results/harapan_geser.json`](../../pipeline-pertandan/results/harapan_geser.json) |
+| **PT-E-030** | 18 Agu 2026 | *Loss* ordinal CORN mengatasi CORAL | Akurasi uji CORN **69,83%** vs CORAL 33,05% | **Terkonfirmasi** | [`pipeline-pertandan/results/damimas_classifier_corn_s42.json`](../../pipeline-pertandan/results/damimas_classifier_corn_s42.json) |
+| **V2-E-034** | 22 Agu 2026 | Evaluasi garis dasar pembanding SawitMVC-Depth v2.0.0 | RF-DETR-L $mAP50 = \mathbf{0,6129}$ (new763) | **Terkonfirmasi** | [`results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log`](../../results/logs_ringkas/new763_rfdetr_l_rgb_s42_i1280.log) |
+| **V2-E-035** | 23 Agu 2026 | Garis dasar pembanding korpus gabungan Combined-1716 | RF-DETR-L $mAP50 = \mathbf{0,5960}$ (1716) | **Terkonfirmasi** | [`results/combined1716/runner.log`](../../results/combined1716/runner.log) |
+| **V2-E-036** | 23 Agu 2026 | Rekor lokalisasi model tunggal | RF-DETR-L $AP50 = \mathbf{0,7951}$ (new763) | **Terkonfirmasi** | [`results/agnostic_ap50_sesi2026-08.json`](../../results/agnostic_ap50_sesi2026-08.json) |
+| **V2-E-038** | 23 Agu 2026 | Signifikansi peringkat arsitektur | RF-DETR-L vs YOLO26l $P = 0,000$ di 763 & 1716 | **Terkonfirmasi Sig.** | [`results/bootstrap_map_sesi2026-08.json`](../../results/bootstrap_map_sesi2026-08.json) |
+| **V2-E-039** | 23 Agu 2026 | Rekor lokalisasi agnostik WBF ensembel | WBF Combined-1716 $AP50 = \mathbf{0,8106}$ ($81,06\%$) | **Terkonfirmasi (Rekor)** | [`results/extra_metrics_sesi2026-08.json`](../../results/extra_metrics_sesi2026-08.json) |
+| **V2-E-040** | 23 Agu 2026 | Generalisasi performa lintas-domain | YOLO26l retensi 45,1% vs RT-DETR-L 19,9% | **Terkonfirmasi** | [`results/cross_eval/`](../../results/cross_eval/) |
 
 ---
 *Dokumen ini disusun secara otomatis dan diverifikasi penuh terhadap seluruh log eksekusi, hash integritas data, dan repositori artefak eksperimen.*

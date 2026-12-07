@@ -147,9 +147,9 @@ repo tetap ringan. Artefak utama:
 
 - [`README.md`](README.md), garis dasar pembanding dan protokol awal;
 - [`MANIFEST.md`](MANIFEST.md), sumber model dan checksum;
-- [`Small RGB natural`](/workspace/model_artifacts/project-expertise/proposal_head_953_rgb_small_natural224), head Small RGB natural;
-- [`test_final_standard_head.json`](/workspace/model_artifacts/project-expertise/test_final_standard_head.json), hasil test utama;
-- [`test_final_classpriority.json`](/workspace/model_artifacts/project-expertise/test_final_classpriority.json), kompromi performa class-priority;
-- [`profile_sweep_regsmall_rankcount_val.json`](../../../model_artifacts/project-expertise/eval_2026-08-27/profile_sweep_regsmall_rankcount_val.json), sweep profile/count/rank;
-- [`crop_ctx125_e2e_val.json`](../../../model_artifacts/project-expertise/crop_ctx125_e2e_val.json), context TTA;
-- [`test_final_fit_standard.json`](../../../model_artifacts/project-expertise/test_final_fit_standard.json), diagnostic final-fit.
+- `Small RGB natural` (`/workspace/model_artifacts/project-expertise/proposal_head_953_rgb_small_natural224`, penyimpanan eksternal di luar Git), head Small RGB natural;
+- `test_final_standard_head.json` (`/workspace/model_artifacts/project-expertise/test_final_standard_head.json`, penyimpanan eksternal di luar Git), hasil test utama;
+- `test_final_classpriority.json` (`/workspace/model_artifacts/project-expertise/test_final_classpriority.json`, penyimpanan eksternal di luar Git), kompromi performa class-priority;
+- `profile_sweep_regsmall_rankcount_val.json` (`/workspace/model_artifacts/project-expertise/eval_2026-08-27/profile_sweep_regsmall_rankcount_val.json`, penyimpanan eksternal di luar Git), sweep profile/count/rank;
+- `crop_ctx125_e2e_val.json` (`/workspace/model_artifacts/project-expertise/crop_ctx125_e2e_val.json`, penyimpanan eksternal di luar Git), context TTA;
+- `test_final_fit_standard.json` (`/workspace/model_artifacts/project-expertise/test_final_fit_standard.json`, penyimpanan eksternal di luar Git), diagnostic final-fit.

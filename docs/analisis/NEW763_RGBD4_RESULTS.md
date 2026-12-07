@@ -116,18 +116,18 @@ di seluruh arsitektur.
 
 | Jenis | Lokasi |
 |---|---|
-| Ringkasan JSON/CSV | [`results/new763_rgbd4/`](../results/new763_rgbd4/) |
-| Hasil YOLO JSON | [`results/new763_yolo26l_rgbd4_val.json`](../results/new763_yolo26l_rgbd4_val.json) |
-| Bootstrap YOLO JSON | [`results/new763_yolo26l_rgbd4_val_bootstrap.json`](../results/new763_yolo26l_rgbd4_val_bootstrap.json) |
-| Hasil RF JSON | [`results/new763_rfdetr_l_rgbd4_val.json`](../results/new763_rfdetr_l_rgbd4_val.json) |
-| Bootstrap RF JSON | [`results/new763_rfdetr_l_rgbd4_val_bootstrap.json`](../results/new763_rfdetr_l_rgbd4_val_bootstrap.json) |
-| Hasil RT JSON | [`results/new763_rtdetr_l_rgbd4_val.json`](../results/new763_rtdetr_l_rgbd4_val.json) |
-| Bootstrap RT JSON | [`results/new763_rtdetr_l_rgbd4_val_bootstrap.json`](../results/new763_rtdetr_l_rgbd4_val_bootstrap.json) |
-| Fixed late-fusion JSON | [`results/new763_rgbd4/`](../results/new763_rgbd4/), berkas `*_late_fusion_val.json` dan bootstrap terkait |
-| Audit RT checkpoint | [`results/new763_rgbd4/rtdetr_l_rgbd4_checkpoint_audit.json`](../results/new763_rgbd4/rtdetr_l_rgbd4_checkpoint_audit.json) |
-| Grafik agregat | [`results/figures/new763_rgbd4_val_comparison.png`](../results/figures/new763_rgbd4_val_comparison.png) |
-| Grafik per kelas | [`results/figures/new763_rgbd4_per_class_delta.png`](../results/figures/new763_rgbd4_per_class_delta.png) |
-| Script builder/training/eval/CI | [`scripts/`](../scripts/) dengan nama `*new763_rgbd4*` |
+| Ringkasan JSON/CSV | [`results/new763_rgbd4/`](../../results/new763_rgbd4/) |
+| Hasil YOLO JSON | [`results/new763_yolo26l_rgbd4_val.json`](../../results/new763_yolo26l_rgbd4_val.json) |
+| Bootstrap YOLO JSON | [`results/new763_yolo26l_rgbd4_val_bootstrap.json`](../../results/new763_yolo26l_rgbd4_val_bootstrap.json) |
+| Hasil RF JSON | [`results/new763_rfdetr_l_rgbd4_val.json`](../../results/new763_rfdetr_l_rgbd4_val.json) |
+| Bootstrap RF JSON | [`results/new763_rfdetr_l_rgbd4_val_bootstrap.json`](../../results/new763_rfdetr_l_rgbd4_val_bootstrap.json) |
+| Hasil RT JSON | [`results/new763_rtdetr_l_rgbd4_val.json`](../../results/new763_rtdetr_l_rgbd4_val.json) |
+| Bootstrap RT JSON | [`results/new763_rtdetr_l_rgbd4_val_bootstrap.json`](../../results/new763_rtdetr_l_rgbd4_val_bootstrap.json) |
+| Fixed late-fusion JSON | [`results/new763_rgbd4/`](../../results/new763_rgbd4/), berkas `*_late_fusion_val.json` dan bootstrap terkait |
+| Audit RT checkpoint | [`results/new763_rgbd4/rtdetr_l_rgbd4_checkpoint_audit.json`](../../results/new763_rgbd4/rtdetr_l_rgbd4_checkpoint_audit.json) |
+| Grafik agregat | [`results/figures/new763_rgbd4_val_comparison.png`](../../results/figures/new763_rgbd4_val_comparison.png) |
+| Grafik per kelas | [`results/figures/new763_rgbd4_per_class_delta.png`](../../results/figures/new763_rgbd4_per_class_delta.png) |
+| Script builder/training/eval/CI | [`scripts/`](../../scripts/) dengan nama `*new763_rgbd4*` |
 
 Checkpoint besar tidak dimasukkan ke GitHub. Best model sudah diunggah
 langsung ke bucket Hugging Face:
@@ -137,7 +137,7 @@ langsung ke bucket Hugging Face:
 - `hf://buckets/ULM-DS-Lab/project-expertise-backup/runs/new763_rgbd4/yolo26l_rgbd4_s42_i1280_best.pt`
 
 Hash dan ukuran ketiga model tercantum dalam
-[`results/new763_rgbd4/new763_rgbd4_summary.json`](../results/new763_rgbd4/new763_rgbd4_summary.json).
+[`results/new763_rgbd4/new763_rgbd4_summary.json`](../../results/new763_rgbd4/new763_rgbd4_summary.json).
 Dataset TIFF RGBD4 sekitar 6,9 GiB juga sengaja tidak dimasukkan ke GitHub;
 manifest, konfigurasi, metrics training, prediction *dump* VALID, dan seluruh
 JSON hasil sudah dicatat di repository.
